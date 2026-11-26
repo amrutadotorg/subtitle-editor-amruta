@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MutableRefObject } from "react";
 import type { SubtitleTimingEntry } from "@/context/subtitle/types";
 import {
   resolveResumeUuid,
@@ -29,7 +28,6 @@ interface UseResumeCursorParams {
   resumeTarget: ResumeCandidate | null;
   clearResumeTarget: () => void;
   setPlaybackTime: (time: number) => void;
-  pendingSeekRef: MutableRefObject<number | null>;
   requestScroll: (uuid: string, opts?: { instant?: boolean }) => void;
   editingSubtitleUuid: string | null;
   activeTrackId: string | null;
@@ -54,7 +52,6 @@ export function useResumeCursor({
   resumeTarget,
   clearResumeTarget,
   setPlaybackTime,
-  pendingSeekRef,
   requestScroll,
   editingSubtitleUuid,
   activeTrackId,
@@ -190,8 +187,9 @@ export function useResumeCursor({
     }, RESTORE_SUPPRESSION_MS);
 
     if (resumeTarget.time > 0) {
+      // `playbackTime` is the seek contract: a media file loaded later mounts
+      // with `seekTime > 0` and the player seeks before reporting its frame.
       setPlaybackTime(resumeTarget.time);
-      pendingSeekRef.current = resumeTarget.time;
     }
 
     if (uuid) {
@@ -204,7 +202,6 @@ export function useResumeCursor({
     resumeTarget,
     subtitleTimings,
     setPlaybackTime,
-    pendingSeekRef,
     requestScroll,
     clearResumeTarget,
   ]);

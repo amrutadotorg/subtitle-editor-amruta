@@ -24,6 +24,12 @@ Global state is split across **six React contexts** in `context/subtitle/` so th
 - Settings are persisted independently from the session snapshot.
 - "Clear autosave" restores the initial state; it does **not** clear the waveform peaks cache (different data, expensive to rebuild).
 
+## Fresh import vs restored session
+
+- Every successful import arms a one-shot **first-cue jump** — `useSubtitleFileLoader` is the single seam, so header Load, drop, pickers and URL imports all behave the same. `useAutoJumpToFirstSubtitle` then sets `playbackTime` to the imported track's first cue start and centres/focuses the row.
+- The jump goes through `playbackTime`, never a deferred seek. A media file loaded afterwards therefore mounts with `seekTime > 0`, and VideoPlayer's initial-seek guard keeps the frame at time 0 from overwriting the target (the black-first-frame bug).
+- A restored session uses the **remembered cue** instead (`lastPosition` → `resumeTarget`); the two intents are mutually exclusive. Any user action that moves the playhead (cue click, arrows, seek) naturally cancels a pending first-cue jump because it overwrites `playbackTime`.
+
 ## Waveform peaks cache
 
 For local media larger than 100 MB (`.mp4`, `.m4a`, `.mov`):

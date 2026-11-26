@@ -8,7 +8,7 @@ import {
   parseVTT,
 } from "@/lib/subtitle-operations";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
-import { useCallback } from "react";
+import { useCallback, type MutableRefObject } from "react";
 
 /** Per-call options for a single import. */
 export interface SubtitleFileLoadOptions {
@@ -38,6 +38,11 @@ interface UseSubtitleFileLoaderOptions {
   onImported?: (report: OverlapReport, trackId: string) => void;
   /** Default zero-cue callback for every load; a call-level callback wins. */
   onEmpty?: () => void;
+  /**
+   * Armed for every successful import, whatever the path. The editor consumes
+   * it once the new cues render and jumps to the imported track's first cue.
+   */
+  shouldJumpToFirstRef?: MutableRefObject<boolean>;
 }
 
 /**
@@ -70,6 +75,7 @@ export const useSubtitleFileLoader = ({
   setInitialSubtitles,
   onImported,
   onEmpty,
+  shouldJumpToFirstRef,
 }: UseSubtitleFileLoaderOptions) => {
   const loadSubtitleFile = useCallback(
     async (file: File, options?: SubtitleFileLoadOptions) => {
@@ -89,6 +95,12 @@ export const useSubtitleFileLoader = ({
       if (parsedSubtitles.length === 0) {
         (options?.onEmpty ?? onEmpty)?.();
         return;
+      }
+
+      // Arm the one-shot jump before the cues are written: the effect that
+      // consumes it runs after the render these updates produce.
+      if (shouldJumpToFirstRef) {
+        shouldJumpToFirstRef.current = true;
       }
 
       let resultTrackId: string | null = null;
@@ -135,6 +147,7 @@ export const useSubtitleFileLoader = ({
       tracks,
       onImported,
       onEmpty,
+      shouldJumpToFirstRef,
     ],
   );
 

@@ -204,6 +204,9 @@ const SubtitleItem = memo(function SubtitleItem({
             {/* biome-ignore lint/a11y/noStaticElementInteractions: Interactive div */}
             <div
               id={`subtitle-${subtitle.uuid}`}
+              // Programmatic focus only (never in the Tab order); enables the
+              // cue that the playhead jumps to to receive real DOM focus.
+              tabIndex={-1}
               data-current={isCurrent ? "true" : undefined}
               data-resume={isResumeTarget ? "true" : undefined}
               data-overlap={overlapPartners.length > 0 ? "true" : undefined}

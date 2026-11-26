@@ -91,7 +91,6 @@ function MainContent() {
   const videoPlayerRef = useRef<VideoPlayerHandle | null>(null);
   const hasImportedRef = useRef(false);
   const shouldJumpToFirstRef = useRef(false);
-  const pendingSeekRef = useRef<number | null>(null);
   const { tracks, activeTrackId, setActiveTrackId, playInBackground } =
     useSubtitleState();
   const subtitles = useSubtitles();
@@ -186,7 +185,6 @@ function MainContent() {
       resumeTarget,
       clearResumeTarget,
       setPlaybackTime,
-      pendingSeekRef,
       requestScroll,
       editingSubtitleUuid,
       activeTrackId,
@@ -241,19 +239,19 @@ function MainContent() {
     setInitialSubtitles,
     onImported: handleImportedReport,
     onEmpty: handleEmptyImport,
+    shouldJumpToFirstRef,
   });
 
   // Load shared file from URL query parameter (e.g. ?import=final_subtitles_xyz.vtt)
   useSharedSubtitleUrlLoader({
     loadSubtitleFile,
-    shouldJumpToFirstRef,
   });
 
   // After import: jump to first subtitle (seek + scroll + focus, no auto-play)
   useAutoJumpToFirstSubtitle({
     subtitles,
     shouldJumpToFirstRef,
-    pendingSeekRef,
+    setPlaybackTime,
     requestScroll,
   });
 
@@ -336,7 +334,6 @@ function MainContent() {
     // The waveform region map spans every track, so this works before the switch lands.
     waveformRef.current?.scrollToRegion(uuid);
     setPlaybackTime(previewTime);
-    pendingSeekRef.current = previewTime;
     recordInteraction(uuid);
     clearResumeHighlight();
   };
@@ -444,16 +441,10 @@ function MainContent() {
                   waveformRef.current?.setWaveformTime(time);
                 }}
                 onPlayPause={(playing) => setIsPlaying(playing)}
-                onDuration={(duration) => {
-                  setDuration(duration);
-                  // Apply pending seek from import (after video is loaded)
-                  if (pendingSeekRef.current !== null) {
-                    const targetTime = pendingSeekRef.current;
-                    setPlaybackTime(targetTime);
-                    waveformRef.current?.setWaveformTime(targetTime);
-                    pendingSeekRef.current = null;
-                  }
-                }}
+                // Seeks are driven by `playbackTime` (the player treats it as
+                // `seekTime`); the player reports the reached frame through
+                // `onProgress`, which also syncs the waveform.
+                onDuration={setDuration}
                 seekTime={playbackTime}
                 isPlaying={isPlaying}
                 playbackRate={playbackRate}

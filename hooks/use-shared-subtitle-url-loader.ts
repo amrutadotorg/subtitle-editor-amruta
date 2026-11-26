@@ -3,10 +3,8 @@ import { warnDev, errorDev } from "@/lib/log";
 
 export function useSharedSubtitleUrlLoader({
   loadSubtitleFile,
-  shouldJumpToFirstRef,
 }: {
   loadSubtitleFile: (file: File) => void;
-  shouldJumpToFirstRef: React.MutableRefObject<boolean>;
 }) {
   const hasImportedRef = useRef(false);
 
@@ -41,7 +39,7 @@ export function useSharedSubtitleUrlLoader({
             fileName = lang ? `${ytid}.${lang}.vtt` : `${ytid}.vtt`;
           }
           const file = new File([text], fileName, { type: "text/vtt" });
-          shouldJumpToFirstRef.current = true;
+          // The file loader arms the first-cue jump for every import path.
           loadSubtitleFile(file);
 
           // Clean up URL query parameters to avoid duplicate imports on re-renders
@@ -57,5 +55,5 @@ export function useSharedSubtitleUrlLoader({
           hasImportedRef.current = false;
         });
     }
-  }, [loadSubtitleFile, shouldJumpToFirstRef]);
+  }, [loadSubtitleFile]);
 }

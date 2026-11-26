@@ -21,7 +21,7 @@ import {
 } from "../lib/local-session";
 import type { OverlapReport } from "../lib/overlap-report";
 import type { Subtitle } from "../types/subtitle";
-import { createElement, useCallback, useRef, useState } from "react";
+import { createElement, useCallback, useState } from "react";
 
 const overlappingSrt = [
   "1",
@@ -306,8 +306,7 @@ function PickerHarness() {
 
 function UrlHarness() {
   const { tracks, report, setReport, loadSubtitleFile } = useImportHarness();
-  const shouldJumpToFirstRef = useRef(false);
-  useSharedSubtitleUrlLoader({ loadSubtitleFile, shouldJumpToFirstRef });
+  useSharedSubtitleUrlLoader({ loadSubtitleFile });
 
   return createElement(
     "div",

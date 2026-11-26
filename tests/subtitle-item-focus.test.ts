@@ -16,7 +16,7 @@ const subtitle: Subtitle = {
 
 test.afterEach(() => cleanup());
 
-test("SubtitleItem row does not have tabIndex and does not seek on focus", () => {
+test("SubtitleItem row is programmatically focusable and does not seek on focus", () => {
   let seeks: number[] = [];
   let scrolledToRegion: string | null = null;
 
@@ -49,8 +49,17 @@ test("SubtitleItem row does not have tabIndex and does not seek on focus", () =>
   const row = view.container.querySelector("#subtitle-test-sub-630");
   assert.ok(row, "Subtitle row element must exist");
 
-  // Row should NOT have tabIndex=-1 so it doesn't trap focus or scroll back on window focus
-  assert.equal(row.getAttribute("tabIndex"), null);
+  // tabIndex=-1 means programmatic focus only: the row never enters the Tab
+  // order, but the playhead jump can move real DOM focus onto it.
+  assert.equal(row.getAttribute("tabIndex"), "-1");
+
+  (row as HTMLElement).focus();
+  assert.equal(
+    document.activeElement,
+    row,
+    "Row must accept programmatic focus",
+  );
+  assert.equal(seeks.length, 0, "Focusing the row must not seek");
 
   // Focus event (such as window focus restore) must NOT trigger a seek
   fireEvent.focus(row);
