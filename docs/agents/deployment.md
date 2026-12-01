@@ -31,7 +31,7 @@ docker exec nginx nginx -t && docker exec nginx nginx -s reload
 uv run --project ~/SCRIPTS/py_amr -m waf.purge_cache --host subtitle-editor.amruta.org
 ```
 
-- **`--pull` is not optional.** BuildKit resolves `node:26.13.1-alpine` to whatever digest it has cached; without `--pull` a rebuild silently reuses the old base and still reports success.
+- **`--pull` is not optional.** BuildKit resolves `node:26.14.0-alpine` to whatever digest it has cached; without `--pull` a rebuild silently reuses the old base and still reports success.
 - The nginx reload is required after recreating the container so the proxy drops cached upstream resolution. `nginx -s reload` is zero-downtime; a full `docker restart nginx` is not needed and should be avoided.
 - Do not `docker restart subtitle_editor` right after `up -d` — the container was just created.
 - Purge Cloudflare after the container is healthy, otherwise users keep the old assets.

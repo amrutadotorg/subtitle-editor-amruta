@@ -19,10 +19,10 @@ CI resolves its Node version from `.nvmrc`, so a mismatch elsewhere surfaces lat
 
 | File                            | Holds                                         | Changes on                              |
 | ------------------------------- | --------------------------------------------- | --------------------------------------- |
-| `.nvmrc`                        | `26.13.1` (also CI's `node-version-file`)     | every bump                              |
+| `.nvmrc`                        | `26.14.0` (also CI's `node-version-file`)     | every bump                              |
 | `package.json` → `engines.node` | `>=26`                                        | major only                              |
-| `Dockerfile.prod`               | `FROM node:26.13.1-alpine` in **both** stages | every bump                              |
-| `Dockerfile.dev`                | `FROM node:26.13.1-alpine`                    | every bump                              |
+| `Dockerfile.prod`               | `FROM node:26.14.0-alpine` in **both** stages | every bump                              |
+| `Dockerfile.dev`                | `FROM node:26.14.0-alpine`                    | every bump                              |
 | `package.json` → `@types/node`  | `^26.6.6`                                     | major only (patch/minor via Dependabot) |
 | `Dockerfile.prod` builder       | `RUN npm install -g npm@12`                   | only if bundled npm must be overridden  |
 

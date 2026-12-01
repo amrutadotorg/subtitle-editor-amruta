@@ -7,7 +7,7 @@ This file is the entry point. Read it fully; open a linked file only when your t
 ## Ground rules
 
 - **Package manager: npm.** `package-lock.json` is authoritative — use `npm ci`, never yarn/pnpm.
-- **Node 26** (`.nvmrc` → `26.13.1`). Run `nvm use` before anything else.
+- **Node 26** (`.nvmrc` → `26.14.0`). Run `nvm use` before anything else.
 - **Local env:** `.env.local` must contain `SSO_SALT` (HMAC secret for the SSO cookie). Nothing else is required.
 
 ## Commands
