@@ -17,6 +17,7 @@ Plan jest generalnie dobry i spójny z istniejącą architekturą. Poniżej list
 Plan zakłada format `{id}.{lang}.vtt` gdzie `lang` to dokładnie **2 znaki** (`[a-z]{2}`), ale pliki w repo mogą mieć kod języka `yue` (3 litery).
 
 **Poprawka:** Użyć bardziej elastycznego regexu:
+
 ```
 /^[a-zA-Z0-9_\-]+\.[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]+)*\.vtt$/
 ```
@@ -36,6 +37,7 @@ Plan zakłada format `{id}.{lang}.vtt` gdzie `lang` to dokładnie **2 znaki** (`
 `path.resolve(process.cwd(), "../git/captions")` → `/home/admin/containers/git/captions` — nie istnieje.
 
 **Poprawka:**
+
 ```typescript
 path.resolve(process.cwd(), "../../git/captions");
 // = /home/admin/git/captions ✅
@@ -121,6 +123,7 @@ export async function GET(request: NextRequest) {
 ### `components/editor/editor-app.tsx` — minimalne zmiany
 
 Linia ~189 — rozszerzyć warunek:
+
 ```typescript
 const sharedFile = searchParams.get("import");
 const captionFile = searchParams.get("caption");  // DODAJ
@@ -128,6 +131,7 @@ if ((sharedFile || captionFile) && !hasImportedRef.current) {  // ZMIEŃ
 ```
 
 Linia ~200 — wybrać endpoint:
+
 ```typescript
 const fetchUrl = captionFile
   ? `/api/load-captions?file=${encodeURIComponent(captionFile)}`
@@ -136,11 +140,13 @@ fetch(fetchUrl);
 ```
 
 Linia ~208 — użyć captionFile jeśli dostępna:
+
 ```typescript
 let fileName = captionFile ?? sharedFile ?? "";
 ```
 
 Linia ~271 — dodać cleanup:
+
 ```typescript
 url.searchParams.delete("import");
 url.searchParams.delete("vimeo_id");
@@ -161,6 +167,7 @@ npm run build
 ```
 
 Następnie:
+
 ```bash
 docker compose build subtitle_editor
 docker compose up -d subtitle_editor

@@ -12,10 +12,12 @@
 ## 1. Cel i motywacja
 
 Funkcja „Clear” („Wyczyść”) w sekcji „Local autosave” w oknie ustawień edytora ([`settings-dialog.tsx`](file:///home/admin/containers/subtitle-editor/components/app-header/settings-dialog.tsx)) czyści obecnie:
+
 1. Snapshot sesji w `localStorage` (`subtitle-editor:autosave:v1`),
 2. Pozycję wznowienia pracy w `localStorage` (`subtitle-editor:position:v1`).
 
 Jednocześnie aplikacja korzysta (lub korzystała) z baz danych **IndexedDB**:
+
 - **Aktywna baza:** `subtitle-editor-waveform-cache` (object store: `peaks` w [`lib/waveform-peaks-cache.ts`](file:///home/admin/containers/subtitle-editor/lib/waveform-peaks-cache.ts)) — przechowuje obliczone piki audio dla załadowanych plików wideo/audio.
 - **Baza archiwalna/osierocona:** `subtitle-editor-vimeo-cache` (object store: `files`) — baza po usuniętej integracji Vimeo, która u istniejących użytkowników może nadal zajmować setki megabajtów na dysku w przeglądarce.
 
@@ -40,6 +42,7 @@ pików (`subtitle-editor-waveform-cache`) **nie jest** czyszczony — patrz decy
 ### 2.1. Warstwa bazy danych (`lib/indexed-db-cache.ts`)
 
 Utworzymy dedykowany moduł pomocniczy do usuwania osieroconej bazy Vimeo:
+
 - `deleteDatabaseSafely(dbName: string)` — usuwa wskazaną bazę, odpornie na `onblocked`/błędy,
 - `clearLegacyVimeoCache()` — usuwa wyłącznie `subtitle-editor-vimeo-cache`.
 
@@ -112,10 +115,12 @@ oznaczałoby minuty ponownej ekstrakcji bez powodu (D6 w planie cache'u pików).
 Cel: implementacja odpornego na błędy modułu czyszczącego bazy IndexedDB dla edytora napisów.
 
 **Pliki:**
+
 - Utworzenie: `lib/indexed-db-cache.ts`
 - Utworzenie: `tests/indexed-db-cache.test.ts`
 
 Kroki:
+
 - [x] **Step 1:** Zaimplementuj funkcję `deleteDatabaseSafely(dbName: string): Promise<boolean>` z obsługą `onsuccess`, `onerror`, `onblocked` oraz `try/catch`.
 - [x] **Step 2:** Zaimplementuj funkcję `clearLegacyVimeoCache(): Promise<void>`, która:
   - sprawdza dostępność `indexedDB` (`typeof indexedDB === "undefined"` → ciche zakończenie),
@@ -134,11 +139,13 @@ Kroki:
 Cel: usunięcie bazy Vimeo bez udziału użytkownika — także u tych, którzy nigdy nie otworzą ustawień.
 
 **Pliki:**
+
 - Utworzenie: `hooks/use-legacy-cache-cleanup.ts`
 - Utworzenie: `tests/legacy-cache-cleanup.test.ts`
 - Modyfikacja: `components/editor/editor-app.tsx`
 
 Kroki:
+
 - [x] **Step 1:** Zaimplementuj hook `useLegacyCacheCleanup()`:
   - `useEffect` z `void clearLegacyVimeoCache()`,
   - osłona `useRef(false)`, aby jedno montowanie = jedna próba (Strict Mode nie dubluje wywołania),
@@ -156,12 +163,14 @@ Kroki:
 Cel: powiązanie operacji `clearLocalSession` z usunięciem osieroconej bazy Vimeo.
 
 **Pliki:**
+
 - Modyfikacja: `context/subtitle/types.ts`
 - Modyfikacja: `context/subtitle/provider.tsx`
 - Modyfikacja: `hooks/use-local-session-orchestration.ts`
 - Modyfikacja: `tests/local-session.test.ts`
 
 Kroki:
+
 - [x] **Step 1:** W `context/subtitle/types.ts` zaktualizuj typ `clearLocalSession` w interfejsie `LocalSessionValue` do `() => Promise<void> | void;`.
 - [x] **Step 2:** W `hooks/use-local-session-orchestration.ts`:
   - Zaimportuj `clearLegacyVimeoCache`.
@@ -178,10 +187,12 @@ Kroki:
 Cel: zapewnienie płynnego feedbacku użytkownikowi podczas czyszczenia danych.
 
 **Pliki:**
+
 - Modyfikacja: `components/app-header/settings-dialog.tsx`
 - Modyfikacja: `components/local-session-recovery.tsx` (opcjonalnie, jeśli asynchroniczne)
 
 Kroki:
+
 - [x] **Step 1:** W `components/app-header/settings-dialog.tsx`:
   - Dodaj lokalny stan `isClearing` (`useState(false)`).
   - W `handleClearLocalSession`:
@@ -199,9 +210,11 @@ Kroki:
 Cel: upewnienie się, że zachowanie jest udokumentowane w `AGENTS.md` oraz przejście pełnego łańcucha weryfikacji.
 
 **Pliki:**
+
 - Modyfikacja: `AGENTS.md`
 
 Kroki:
+
 - [x] **Step 1:** W sekcji **State Management** w `AGENTS.md` dopisz informację, że `clearLocalSession` czyści `localStorage` (`autosave` + `position`) oraz osieroconą bazę IndexedDB `subtitle-editor-vimeo-cache`, natomiast **nie** usuwa `subtitle-editor-waveform-cache` (cache pików).
 - [x] **Step 2:** Wykonaj pełny Verification Workflow (`lint`, `format`, `format:check`, `test`, `knip`, `build`).
 

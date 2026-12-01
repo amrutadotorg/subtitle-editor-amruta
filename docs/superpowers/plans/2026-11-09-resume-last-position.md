@@ -239,17 +239,17 @@ wygrywa rekord z klucza (świeższy zapis pozycji), a gdy oba są `null`/niepopr
 - Zmodyfikuj: `lib/local-session.ts` (eksport `LocalSessionStorage`, żeby nie duplikować interfejsu)
 
 - [ ] **Step 1:** Wyeksportuj `LocalSessionStorage` z `lib/local-session.ts`
-  (`export interface LocalSessionStorage { ... }`).
+      (`export interface LocalSessionStorage { ... }`).
 - [ ] **Step 2:** Zaimplementuj `lib/last-position.ts` zgodnie z modelem danych. Walidacja jak
-  w `parseLocalSessionSnapshot`: `isRecord`, `Number.isFinite`, odrzucanie niepoprawnych wpisów
-  **per wpis** (jeden zepsuty rekord nie psuje całego store'a).
+      w `parseLocalSessionSnapshot`: `isRecord`, `Number.isFinite`, odrzucanie niepoprawnych wpisów
+      **per wpis** (jeden zepsuty rekord nie psuje całego store'a).
 - [ ] **Step 3:** Zaimplementuj `selectResumeTrackId` jako **czystą** funkcję (N4): brak zależności
-  od Reacta/providera, wejście tylko `tracks` + kandydat + fallback. Przy okazji dopisz komentarz
-  o invariancie przy `resolveResumeUuid` („timings = jedna, aktywna ścieżka”).
+      od Reacta/providera, wejście tylko `tracks` + kandydat + fallback. Przy okazji dopisz komentarz
+      o invariancie przy `resolveResumeUuid` („timings = jedna, aktywna ścieżka”).
 - [ ] **Step 4:** `pruneLastPositionStore` usuwa wpisy starsze niż `LAST_POSITION_MAX_AGE_MS`
-  i przycina do `LAST_POSITION_MAX_ENTRIES` najnowszych `updatedAt`.
+      i przycina do `LAST_POSITION_MAX_ENTRIES` najnowszych `updatedAt`.
 - [ ] **Step 5:** `writeLastPosition` czyta istniejący store, dokłada/aktualizuje wpis, przycina,
-  zapisuje w `try/catch` (quota exceeded → `false`, jak w `local-session.ts`).
+      zapisuje w `try/catch` (quota exceeded → `false`, jak w `local-session.ts`).
 - [ ] **Step 6:** Uruchom `npx tsc --noEmit` (albo `npm run build` później) — brak błędów typów.
 
 ### Zadanie 2: snapshot
@@ -260,12 +260,12 @@ wygrywa rekord z klucza (świeższy zapis pozycji), a gdy oba są `null`/niepopr
 
 - [ ] **Step 1:** Dodaj do `LocalSessionSnapshot`: `lastPosition?: ResumeCandidate`.
 - [ ] **Step 2:** `CreateLocalSessionSnapshotInput` dostaje `lastPosition?: ResumeCandidate`;
-  `createLocalSessionSnapshot` przepisuje go **klonem** (bez referencji do obiektu z zewnątrz).
+      `createLocalSessionSnapshot` przepisuje go **klonem** (bez referencji do obiektu z zewnątrz).
 - [ ] **Step 3:** `parseLocalSessionSnapshot` waliduje `lastPosition` przez `parseResumeCandidate`
-  (wyeksportuj go z `lib/last-position.ts`); **niepoprawne pole → `undefined`, nie odrzucenie sesji**.
-  `schemaVersion` zostaje `1` (pole opcjonalne, stare snapshoty nadal parsują się bez zmian).
+      (wyeksportuj go z `lib/last-position.ts`); **niepoprawne pole → `undefined`, nie odrzucenie sesji**.
+      `schemaVersion` zostaje `1` (pole opcjonalne, stare snapshoty nadal parsują się bez zmian).
 - [ ] **Step 4:** Dodaj komentarz przy `getLocalSessionSignature`:
-  „`lastPosition` celowo poza sygnaturą — patrz plan 2026-11-09, sekcja Architektura”.
+      „`lastPosition` celowo poza sygnaturą — patrz plan 2026-11-09, sekcja Architektura”.
 
 ### Zadanie 3: orkiestracja sesji
 
@@ -276,8 +276,8 @@ wygrywa rekord z klucza (świeższy zapis pozycji), a gdy oba są `null`/niepopr
 - Zmodyfikuj: `context/subtitle/provider.tsx`
 
 - [ ] **Step 1:** `createCurrentLocalSession` dokłada
-  `lastPosition: readLastPosition(currentWorkspaceKey) ?? undefined`. Klucz wyliczaj przez
-  `useMemo` z `buildWorkspaceKey({ vimeoVideoId, trackName: nazwa aktywnej ścieżki ?? pierwszej })`.
+      `lastPosition: readLastPosition(currentWorkspaceKey) ?? undefined`. Klucz wyliczaj przez
+      `useMemo` z `buildWorkspaceKey({ vimeoVideoId, trackName: nazwa aktywnej ścieżki ?? pierwszej })`.
 - [ ] **Step 2:** `restoreLocalSession()` — kolejność jest istotna (invariant z N4):
   1. wylicz klucz workspace z **przywróconego** snapshotu,
   2. `const merged = resolveResumeCandidate(readLastPosition(key), snapshot.lastPosition, snapshot.savedAt)`,
@@ -294,15 +294,15 @@ wygrywa rekord z klucza (świeższy zapis pozycji), a gdy oba są `null`/niepopr
   ```
 
 - [ ] **Step 4:** Dodaj do interfejsu `LocalSessionOrchestrationResult` i do obiektu zwracanego
-  przez hook: `resumeTarget`, `clearResumeTarget`. Rozszerz `LocalSessionValue`
-  (`context/subtitle/types.ts:47-57`) o `resumeTarget: ResumeCandidate | null` i
-  `clearResumeTarget: () => void`.
+      przez hook: `resumeTarget`, `clearResumeTarget`. Rozszerz `LocalSessionValue`
+      (`context/subtitle/types.ts:47-57`) o `resumeTarget: ResumeCandidate | null` i
+      `clearResumeTarget: () => void`.
 - [ ] **Step 5:** `discardLocalSession()` → `clearLastPosition(key)` + `setResumeTarget(null)`.
-  `clearLocalSession()` → `clearLastPosition()` (bez argumentu = czyści cały store) +
-  `setResumeTarget(null)`.
+      `clearLocalSession()` → `clearLastPosition()` (bez argumentu = czyści cały store) +
+      `setResumeTarget(null)`.
 - [ ] **Step 6:** Podłącz nowe pola w `provider.tsx`: destrukturyzacja w liniach 113-122,
-  wpis w `localSessionValue` (`useMemo`, linie 235-258) razem z tablicą zależności
-  (`resumeTarget`, `clearResumeTarget`).
+      wpis w `localSessionValue` (`useMemo`, linie 235-258) razem z tablicą zależności
+      (`resumeTarget`, `clearResumeTarget`).
 
 ### Zadanie 4: hook zbierający pozycję
 
@@ -326,16 +326,16 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
 ```
 
 - [ ] **Step 1:** Efekt „pauza/seek”: gdy `!isPlaying`, `enabled` i `!suppressed`, znajdź indeks
-  przez `findActiveSubtitleIndex(subtitleTimings, playbackTime, -1)`. `index < 0` → **nic nie rób**
-  (nie nadpisuj ostatniej pozycji luką między napisami).
+      przez `findActiveSubtitleIndex(subtitleTimings, playbackTime, -1)`. `index < 0` → **nic nie rób**
+      (nie nadpisuj ostatniej pozycji luką między napisami).
 - [ ] **Step 2:** Guard początkowy: nie zapisuj, gdy `playbackTime === 0 && !hasMedia`
-  (inaczej pusty edytor zapisze cue #1 przed przywróceniem sesji).
+      (inaczej pusty edytor zapisze cue #1 przed przywróceniem sesji).
 - [ ] **Step 3:** `recordInteraction(uuid)` buduje kandydata z `cueIndex`,
-  `cueStart` i `time = getCuePreviewSeekTime(start, end)` (`lib/subtitle-playback.ts`).
+      `cueStart` i `time = getCuePreviewSeekTime(start, end)` (`lib/subtitle-playback.ts`).
 - [ ] **Step 4:** Zapis przez `setTimeout` 500 ms, kasowany przy kolejnej zmianie (debounce);
-  `flush()` zapisuje natychmiast i czyści timer.
+      `flush()` zapisuje natychmiast i czyści timer.
 - [ ] **Step 5:** `window.addEventListener("pagehide", flush)` + cleanup. `visibilitychange`
-  nie jest potrzebne (`playInBackground` obsługuje pauzę, a `pagehide` pokrywa zamknięcie karty).
+      nie jest potrzebne (`playInBackground` obsługuje pauzę, a `pagehide` pokrywa zamknięcie karty).
 
 ### Zadanie 5: podłączenie w edytorze
 
@@ -344,12 +344,12 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
 - Zmodyfikuj: `components/editor/editor-app.tsx`
 
 - [ ] **Step 1:** `const { resumeTarget, clearResumeTarget } = useLocalSession();`
-  `const workspaceKey = useMemo(() => buildWorkspaceKey({ vimeoVideoId, trackName: activeTrack?.name ?? null }), [...])`.
+      `const workspaceKey = useMemo(() => buildWorkspaceKey({ vimeoVideoId, trackName: activeTrack?.name ?? null }), [...])`.
 - [ ] **Step 2:** Dodaj do importu z `@/context/subtitle` symbol `useSubtitleTimings` (N2)
-  i w ciele komponentu: `const { list: subtitleTimings } = useSubtitleTimings();`.
-  Stan: `const [resumeUuid, setResumeUuid] = useState<string | null>(null)` +
-  `const resumeSuppressUntilRef = useRef(0)`. `<SubtitleListRef>`/`requestScroll` już są
-  dostępne — bez nowych zależności.
+      i w ciele komponentu: `const { list: subtitleTimings } = useSubtitleTimings();`.
+      Stan: `const [resumeUuid, setResumeUuid] = useState<string | null>(null)` +
+      `const resumeSuppressUntilRef = useRef(0)`. `<SubtitleListRef>`/`requestScroll` już są
+      dostępne — bez nowych zależności.
 - [ ] **Step 3:** Efekt po `resumeTarget`:
 
   ```ts
@@ -368,11 +368,11 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
   i zdejmij po 1500 ms (`setTimeout` w tym samym efekcie).
 - [ ] **Step 4:** Hook: `const { recordInteraction } = useResumeCursor({...})`.
 - [ ] **Step 5:** Efekt `useEffect(() => { if (editingSubtitleUuid) { recordInteraction(editingSubtitleUuid); setResumeUuid(null); } }, [editingSubtitleUuid])`
-  — to pokrywa fokus pola tekstowego, Ctrl+↑/↓ i dodanie/split cue.
+      — to pokrywa fokus pola tekstowego, Ctrl+↑/↓ i dodanie/split cue.
 - [ ] **Step 6:** `navigateToSubtitle(uuid)` → `recordInteraction(uuid); setResumeUuid(null);`
-  (klik w listę, klik regionu waveform, skok z panelu statystyk).
+      (klik w listę, klik regionu waveform, skok z panelu statystyk).
 - [ ] **Step 7:** `useEffect(() => setResumeUuid(null), [activeTrackId])` — przełączenie ścieżki
-  zdejmuje podświetlenie.
+      zdejmuje podświetlenie.
 - [ ] **Step 8:** Przekaż `resumeUuid` do `TrackTabs` (nowy prop), tylko dla aktywnej ścieżki.
 
 > **Uwaga (pułapka z audytu kodu):** `onTimeSync` w `editor-app.tsx:229` robi
@@ -389,10 +389,10 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
 - Zmodyfikuj: `app/globals.css`
 
 - [ ] **Step 1:** `TrackTabsProps` + `SubtitleListProps`: `resumeUuid: string | null`.
-  W `TrackTabs` przekazuj `resumeUuid={track.id === activeTrackId ? resumeUuid : null}`.
+      W `TrackTabs` przekazuj `resumeUuid={track.id === activeTrackId ? resumeUuid : null}`.
 - [ ] **Step 2:** `SubtitleItem`: prop `isResumeTarget: boolean`. Na wierszu:
-  `data-resume={isResumeTarget ? "true" : undefined}`. Opis dla czytnika ekranu umieść
-  **wewnątrz kontenera pierwszej kolumny** (N1), nie jako bezpośrednie dziecko `.subtitle-row`:
+      `data-resume={isResumeTarget ? "true" : undefined}`. Opis dla czytnika ekranu umieść
+      **wewnątrz kontenera pierwszej kolumny** (N1), nie jako bezpośrednie dziecko `.subtitle-row`:
 
   ```tsx
   <div className="text-sm font-mono">
@@ -414,7 +414,7 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
 
   Obwódka jest symetryczna, więc RTL nie wymaga osobnej reguły (inaczej niż `box-shadow`).
 - [ ] **Step 4:** Sprawdź wizualnie, że podświetlenie nie konkuruje z `data-current`
-  (tło + lewy pasek ścieżki zostają; obwódka rysuje się na krawędzi).
+      (tło + lewy pasek ścieżki zostają; obwódka rysuje się na krawędzi).
 
 ### Zadanie 7: i18n
 
@@ -428,7 +428,7 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
   - de: `"Zuletzt bearbeitete Stelle"`
   - yue: `"上次做到嘅位置"`
 - [ ] **Step 2:** `npm run test` — `tests/locale-parity.test.ts` musi przejść
-  (inne locale korzystają z fallbacku do `en`, więc ich nie ruszamy).
+      (inne locale korzystają z fallbacku do `en`, więc ich nie ruszamy).
 
 ### Zadanie 8: testy
 
@@ -446,24 +446,14 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
   4. `buildWorkspaceKey` preferuje `vimeo:` i normalizuje nazwę (`" My File.vtt "` → `track:my file.vtt`),
   5. `resolveResumeCandidate` wybiera świeższy rekord, obsługuje `null` po obu stronach,
   6. `resolveResumeUuid`: dokładny uuid → tolerancja `cueStart` → clamp `cueIndex` → `null`.
-- [ ] **Step 2:** `selectResumeTrackId` (N4 — sedno regresji, bez providera):
-  7. kandydat z innej ścieżki niż `fallbackActiveTrackId`, ale jego `uuid` istnieje w tej
-  ścieżce → zwraca `candidate.trackId` (pozycja wygrywa),
-  8. kandydat wskazuje istniejącą ścieżkę, ale `uuid` w niej **nie** istnieje → zwraca
-  `fallbackActiveTrackId`,
-  9. `candidate.trackId` nie istnieje w `tracks` (ścieżka usunięta) → `fallbackActiveTrackId`,
-  10. `candidate === null` → `fallbackActiveTrackId`; brak fallbacku → `tracks[0]?.id`;
-  puste `tracks` → `null`.
-- [ ] **Step 3:** `tests/local-session.test.ts`:
-  11. snapshot z `lastPosition` przechodzi round-trip,
-  12. snapshot **bez** `lastPosition` nadal się parsuje (kompatybilność wsteczna),
-  13. niepoprawny `lastPosition` jest pomijany, ale snapshot zostaje zaakceptowany,
-  14. **regresja:** `getLocalSessionSignature` nie zmienia się, gdy zmienia się wyłącznie
-  `lastPosition`.
+- [ ] **Step 2:** `selectResumeTrackId` (N4 — sedno regresji, bez providera): 7. kandydat z innej ścieżki niż `fallbackActiveTrackId`, ale jego `uuid` istnieje w tej
+      ścieżce → zwraca `candidate.trackId` (pozycja wygrywa), 8. kandydat wskazuje istniejącą ścieżkę, ale `uuid` w niej **nie** istnieje → zwraca
+      `fallbackActiveTrackId`, 9. `candidate.trackId` nie istnieje w `tracks` (ścieżka usunięta) → `fallbackActiveTrackId`, 10. `candidate === null` → `fallbackActiveTrackId`; brak fallbacku → `tracks[0]?.id`;
+      puste `tracks` → `null`.
+- [ ] **Step 3:** `tests/local-session.test.ts`: 11. snapshot z `lastPosition` przechodzi round-trip, 12. snapshot **bez** `lastPosition` nadal się parsuje (kompatybilność wsteczna), 13. niepoprawny `lastPosition` jest pomijany, ale snapshot zostaje zaakceptowany, 14. **regresja:** `getLocalSessionSignature` nie zmienia się, gdy zmienia się wyłącznie
+      `lastPosition`.
 - [ ] **Step 4:** `tests/subtitle-resume-highlight.test.ts` (wzór: `tests/subtitle-item-focus.test.ts`,
-  `createElement` + `renderWithIntl`, `.test.ts` bo `npm run test` łapie tylko `*.test.ts`):
-  15. `isResumeTarget` ustawia `data-resume="true"` i renderuje `sr-only` z tekstem z `en.json`,
-  16. bez flagi atrybutu nie ma.
+      `createElement` + `renderWithIntl`, `.test.ts` bo `npm run test` łapie tylko `*.test.ts`): 15. `isResumeTarget` ustawia `data-resume="true"` i renderuje `sr-only` z tekstem z `en.json`, 16. bez flagi atrybutu nie ma.
 
 ### Zadanie 9: dokumentacja
 
@@ -473,8 +463,8 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
 - Zmodyfikuj: `AGENTS.md` — dopisz jedno zdanie w „State Management”
 
 - [ ] **Step 1:** W `AGENTS.md` przy `Local session`: „Pozycja ostatniej pracy (pauza/interakcja)
-  jest trzymana w `subtitle-editor:position:v1` i dokładana do snapshotu jako `lastPosition`;
-  nie wchodzi do `getLocalSessionSignature()`.”
+      jest trzymana w `subtitle-editor:position:v1` i dokładana do snapshotu jako `lastPosition`;
+      nie wchodzi do `getLocalSessionSignature()`.”
 
 ---
 
