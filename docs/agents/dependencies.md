@@ -28,6 +28,8 @@ CI resolves its Node version from `.nvmrc`, so a mismatch elsewhere surfaces lat
 
 npm is pinned **floating** (`npm@12`) and only in the builder stage; the runtime uses the npm bundled in the base image. That asymmetry is intentional — the line affects the build, not production.
 
+Outside the repo, the host's nvm `default` alias must match: `.nvmrc` drives CI and the containers, nvm drives local `npm ci`/`next dev`/tests. Bump it in the same pass — `nvm install <ver> && nvm use && nvm alias default <ver>` (an install alone does not move the `default` alias when one already exists). nvm is the only Node on the host since 2026-12-01. Cross-stack rationale: `~/containers/docs/agents/diun.md`.
+
 ## Two update signals, two different actions
 
 **Dependabot `docker` PR** — the tag _string_ in the Dockerfiles changed (e.g. `26.13.0-alpine` → `26.14.0-alpine`). Merge, then deploy.
@@ -39,7 +41,7 @@ curl -s "https://hub.docker.com/v2/repositories/library/node/tags?page_size=100&
   | python3 -c "import sys,json;print('\n'.join(t['name'] for t in json.load(sys.stdin)['results']))"
 ```
 
-- **Newer version exists** → bump the pins above, merge, deploy.
+- **Newer version exists** → bump the pins above **and the host** (`nvm install <ver> && nvm use && nvm alias default <ver>`), merge, deploy.
 - **Same version** → no file changes, nothing to commit. Rebuild with `--pull` so the image picks up the refreshed base, then deploy.
 
 ## Node major upgrade (e.g. 26 → 28)
