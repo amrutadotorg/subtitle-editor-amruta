@@ -29,6 +29,7 @@ Global state is split across **six React contexts** in `context/subtitle/` so th
 - Every successful import arms a one-shot **first-cue jump** — `useSubtitleFileLoader` is the single seam, so header Load, drop, pickers and URL imports all behave the same. `useAutoJumpToFirstSubtitle` then sets `playbackTime` to the imported track's first cue start and centres/focuses the row.
 - The jump goes through `playbackTime`, never a deferred seek. A media file loaded afterwards therefore mounts with `seekTime > 0`, and VideoPlayer's initial-seek guard keeps the frame at time 0 from overwriting the target (the black-first-frame bug).
 - A restored session uses the **remembered cue** instead (`lastPosition` → `resumeTarget`); the two intents are mutually exclusive. Any user action that moves the playhead (cue click, arrows, seek) naturally cancels a pending first-cue jump because it overwrites `playbackTime`.
+- `?import=` / `?caption=` is a fresh import **before the first render**: `useLocalSessionOrchestration` checks `window.location.search` synchronously (`hasSubtitleUrlImport`) and starts with no restorable session, so the restore dialog never overlaps the incoming file. The loader strips these params after a successful load, so `ytid`/`lang` alone must never count as an import intent — otherwise a bookmarked post-import URL would silently swallow the autosave.
 
 ## Waveform peaks cache
 

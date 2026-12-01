@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { LOCAL_SESSION_STORAGE_KEY } from "@/lib/local-session";
 import { warnDev, errorDev } from "@/lib/log";
 
 export function useSharedSubtitleUrlLoader({
@@ -15,9 +16,10 @@ export function useSharedSubtitleUrlLoader({
     if ((sharedFile || captionFile) && !hasImportedRef.current) {
       hasImportedRef.current = true;
 
-      // Clear previous auto-saved session to prevent recovery dialog from overlapping newly loaded file
+      // A URL import is a fresh workspace: drop the stored session so a later
+      // reload (these params are stripped after load) cannot offer it again.
       try {
-        localStorage.removeItem("subtitle-editor:autosave:v1");
+        localStorage.removeItem(LOCAL_SESSION_STORAGE_KEY);
       } catch (err) {
         warnDev("Failed to clear local session storage:", err);
       }

@@ -26,11 +26,28 @@ import {
   selectResumeTrackId,
   type ResumeCandidate,
 } from "@/lib/last-position";
+import { hasSubtitleUrlImport } from "@/lib/subtitle-url-import";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
 
 const readRecoverableLocalSession = (): LocalSessionSnapshot | null => {
   const snapshot = readLocalSessionSnapshot();
   return snapshot && shouldAutosaveLocalSession(snapshot) ? snapshot : null;
+};
+
+/**
+ * A URL import (`?import=`/`?caption=`) is a fresh import: the incoming file
+ * replaces the workspace, so offering the stored session would be wrong. This
+ * must be decided synchronously during the first render — the URL loader strips
+ * the params once the fetch resolves.
+ */
+const readInitialRestorableSession = (): LocalSessionSnapshot | null => {
+  if (
+    typeof window !== "undefined" &&
+    hasSubtitleUrlImport(window.location.search)
+  ) {
+    return null;
+  }
+  return readRecoverableLocalSession();
 };
 
 interface UseLocalSessionOrchestrationParams {
@@ -67,9 +84,11 @@ export function useLocalSessionOrchestration({
   setHistorySnapshot,
 }: UseLocalSessionOrchestrationParams): LocalSessionOrchestrationResult {
   const [pendingLocalSession, setPendingLocalSession] =
-    useState<LocalSessionSnapshot | null>(() => readRecoverableLocalSession());
+    useState<LocalSessionSnapshot | null>(readInitialRestorableSession);
+  // The header/settings indicator follows the same decision: a URL import has
+  // no restorable session until its own workspace autosaves.
   const [hasLocalSession, setHasLocalSession] = useState(
-    () => readRecoverableLocalSession() !== null,
+    () => pendingLocalSession !== null,
   );
   const suppressedAutosaveSignatureRef = useRef<string | null>(null);
   const skipAutoRestoreRef = useRef(false);

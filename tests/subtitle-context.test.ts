@@ -92,6 +92,7 @@ const savedTracks = [
 
 test.beforeEach(() => {
   window.localStorage.clear();
+  window.history.replaceState({}, "", "/");
 });
 
 test.afterEach(() => {
@@ -384,6 +385,58 @@ test("provider exposes pending local session and restores it on request", async 
   assert.equal(result.current.subtitles.addSpaceOnMerge, true);
   assert.equal(result.current.subtitles.clampOverlaps, false);
   assert.equal(result.current.subtitles.playInBackground, true);
+});
+
+const seedSavedSession = () => {
+  const snapshot = createLocalSessionSnapshot({
+    tracks: savedTracks,
+    activeTrackId: "track-1",
+    preferences: {
+      showTrackLabels: true,
+      showSubtitleDuration: true,
+      addSpaceOnMerge: true,
+      clampOverlaps: false,
+      playInBackground: false,
+    },
+    now: () => 1234,
+  });
+  window.localStorage.setItem(
+    LOCAL_SESSION_STORAGE_KEY,
+    JSON.stringify(snapshot),
+  );
+};
+
+test("a URL import starts fresh and never offers the stored session", () => {
+  seedSavedSession();
+  window.history.replaceState(
+    {},
+    "",
+    "/?import=b69fe3a6%2FmJ7rpdD1f%5FE%2Evtt&ytid=mJ7rpdD1f%5FE&lang=pl&vimeo_id=1234753700",
+  );
+
+  const { result } = renderSubtitleSession();
+
+  assert.equal(result.current.localSession.pendingLocalSession, null);
+  assert.equal(result.current.localSession.hasLocalSession, false);
+});
+
+test("a caption URL import also starts fresh", () => {
+  seedSavedSession();
+  window.history.replaceState({}, "", "/?caption=mJ7rpdD1f_E.en.vtt");
+
+  const { result } = renderSubtitleSession();
+
+  assert.equal(result.current.localSession.pendingLocalSession, null);
+});
+
+test("a ytid/lang URL without an import still offers the stored session", () => {
+  seedSavedSession();
+  window.history.replaceState({}, "", "/?ytid=mJ7rpdD1f_E&lang=pl");
+
+  const { result } = renderSubtitleSession();
+
+  assert.ok(result.current.localSession.pendingLocalSession);
+  assert.equal(result.current.localSession.hasLocalSession, true);
 });
 
 test("provider discards and clears local autosave snapshots", async () => {
