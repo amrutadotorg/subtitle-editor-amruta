@@ -1,5 +1,6 @@
 "use client";
 
+import ShortcutList from "@/components/shortcut-list";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,9 +13,15 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { useLocalSession, useSubtitleState } from "@/context/subtitle";
+import { useScrollOverflow } from "@/hooks/use-scroll-overflow";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { IconMoon, IconSun, IconTrash } from "@tabler/icons-react";
+import {
+  IconChevronDown,
+  IconMoon,
+  IconSun,
+  IconTrash,
+} from "@tabler/icons-react";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
@@ -33,6 +40,7 @@ export default function SettingsDialog({
   const { resolvedTheme, setTheme } = useTheme();
   const { toast } = useToast();
   const { hasLocalSession, clearLocalSession } = useLocalSession();
+  const { ref: contentRef, hasOverflow } = useScrollOverflow<HTMLDivElement>();
   const [isThemeMounted, setIsThemeMounted] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const {
@@ -97,7 +105,7 @@ export default function SettingsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md max-h-[85dvh] flex flex-col">
         <DialogHeader>
           <DialogTitle>{t("dialog.settingsTitle")}</DialogTitle>
           <DialogDescription>
@@ -105,7 +113,7 @@ export default function SettingsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div ref={contentRef} className="space-y-4 overflow-y-auto min-h-0">
           <div className="flex items-center justify-between gap-4">
             <Label className="text-sm">{t("dialog.themeLabel")}</Label>
             <div
@@ -292,6 +300,8 @@ export default function SettingsDialog({
             </div>
           </div>
 
+          <div className="h-px bg-border my-2" />
+
           <div className="flex items-center justify-between gap-4">
             <div className="space-y-1">
               <Label className="text-sm">
@@ -314,7 +324,25 @@ export default function SettingsDialog({
                 : t("localSession.noAutosave")}
             </Button>
           </div>
+
+          <div className="h-px bg-border my-2" />
+
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">
+              {t("shortcuts.title")}
+            </h3>
+            <ShortcutList />
+          </div>
         </div>
+
+        {hasOverflow ? (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 flex h-14 items-end justify-center bg-linear-to-t from-background via-background/80 to-transparent pb-1"
+          >
+            <IconChevronDown className="h-4 w-4 animate-bounce text-muted-foreground motion-reduce:animate-none" />
+          </div>
+        ) : null}
       </DialogContent>
     </Dialog>
   );

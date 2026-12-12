@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Shortcuts",
+    "playbackGroup": "Playback and navigation",
+    "editingGroup": "Editing",
+    "deleteSubtitle": "to delete the current subtitle.",
+    "jumpBack": "to jump back by the jump duration;",
+    "jumpForward": "to jump forward by the jump duration.",
     "space": "to play/pause the video;",
     "shiftSpace": "to play/pause while editing a subtitle.",
     "tab": "to edit the current subtitle text.",
@@ -128,13 +133,13 @@
     "addSubtitle": "to add a new subtitle below when editing it.",
     "shiftAdd": "to add a 3-second subtitle.",
     "mergeSubtitle": "to merge the current subtitle with the previous one.",
+    "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
+    "trimEndHint": "Trim end to playhead (])",
     "switchTrack": "to switch subtitle tracks if you have multiple tracks.",
     "undoRedo": "to undo,",
     "undoRedoAction": "to redo."
   },
   "dialog": {
-    "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
-    "trimEndHint": "Trim end to playhead (])",
     "discardTitle": "Discard changes?",
     "discardDescription": "You have unsaved changes. Are you sure you want to discard them by loading a new subtitle file?",
     "switchTitle": "Switch language",
@@ -280,6 +285,8 @@
     "keyboardHint": "Space: play/pause · ←/→: scrub ±1s",
     "regionSummary": "Subtitle from {start} to {end} on track {track}",
     "regionAnnouncement": "Selected subtitle from {start} to {end} on track {track}.",
+    "generating": "Generating waveform: {percent}%",
+    "generatingLabel": "Generating waveform",
     "untitledTrack": "Untitled track"
   },
   "overlaps": {
@@ -287,8 +294,6 @@
     "tooltipPair": "Cue #{id} · {start} – {end} · overlap {value} s",
     "rowSr": "Overlaps cue #{id} ({start} – {end}) by {value} s.",
     "trackBadge": "{count, plural, =1 {1 overlap} other {# overlaps}}",
-    "generating": "Generating waveform: {percent}%",
-    "generatingLabel": "Generating waveform",
     "reportTitle": "Overlapping cues",
     "reportDescription": "The file was loaded. Nothing is blocked — click a cue number to jump to it and fix the timing when you can.",
     "trackCounts": "{overlaps, plural, =1 {1 overlap} other {# overlaps}} · {invalid, plural, =1 {1 invalid cue} other {# invalid cues}}",

@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "快捷键",
+    "playbackGroup": "播放与导航",
+    "editingGroup": "字幕编辑",
+    "deleteSubtitle": "删除当前字幕。",
+    "jumpBack": "按跳转时长后退；",
+    "jumpForward": "按跳转时长前进。",
     "space": "播放/暂停视频；",
     "shiftSpace": "编辑字幕时播放/暂停。",
     "tab": "编辑当前字幕文本。",
@@ -128,13 +133,13 @@
     "addSubtitle": "编辑时在下方添加新字幕。",
     "shiftAdd": "添加一条 3 秒的字幕。",
     "mergeSubtitle": "将当前字幕与前一条合并。",
+    "trimEnd": "将当前字幕的结束时间缩短到播放头位置（播放头必须位于字幕内）。",
+    "trimEndHint": "将结束时间缩短到播放头 (])",
     "switchTrack": "切换字幕轨道（如有多条轨道）。",
     "undoRedo": "撤销，",
     "undoRedoAction": "重做。"
   },
   "dialog": {
-    "trimEnd": "将当前字幕的结束时间缩短到播放头位置（播放头必须位于字幕内）。",
-    "trimEndHint": "将结束时间缩短到播放头 (])",
     "discardTitle": "放弃更改？",
     "discardDescription": "你有未保存的更改。确定要加载新的字幕文件并放弃这些更改吗？",
     "switchTitle": "切换语言",
@@ -279,6 +284,8 @@
     "keyboardHint": "空格: 播放/暂停 · ←/→: 前进/后退 ±1 秒",
     "regionSummary": "{start} 至 {end} 的字幕，位于轨道 {track}",
     "regionAnnouncement": "已选中 {start} 至 {end} 的字幕，位于轨道 {track}。",
+    "generating": "正在生成波形：{percent}%",
+    "generatingLabel": "正在生成波形",
     "untitledTrack": "未命名轨道"
   },
   "overlaps": {
@@ -286,8 +293,6 @@
     "tooltipPair": "字幕 #{id} · {start} – {end} · 重叠 {value} 秒",
     "rowSr": "与字幕 #{id}（{start} – {end}）重叠 {value} 秒。",
     "trackBadge": "{count} 个重叠",
-    "generating": "正在生成波形：{percent}%",
-    "generatingLabel": "正在生成波形",
     "reportTitle": "重叠的字幕",
     "reportDescription": "文件已加载。没有阻止任何操作——点击字幕编号即可跳转，方便时再修正时间。",
     "trackCounts": "{overlaps, plural, =1 {1 处重叠} other {# 处重叠}} · {invalid, plural, =1 {1 条无效字幕} other {# 条无效字幕}}",

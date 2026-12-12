@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Atajos de teclado",
+    "playbackGroup": "Reproducción y navegación",
+    "editingGroup": "Edición de subtítulos",
+    "deleteSubtitle": "para eliminar el subtítulo actual.",
+    "jumpBack": "para retroceder el intervalo de salto;",
+    "jumpForward": "para avanzar el intervalo de salto.",
     "space": "para reproducir/pausar el video;",
     "shiftSpace": "para reproducir/pausar mientras editas un subtítulo.",
     "tab": "para editar el texto del subtítulo actual.",
@@ -128,13 +133,13 @@
     "addSubtitle": "para agregar un nuevo subtítulo abajo al editarlo.",
     "shiftAdd": "para agregar un subtítulo de 3 segundos.",
     "mergeSubtitle": "para fusionar el subtítulo actual con el anterior.",
+    "trimEnd": "para recortar el final del subtítulo actual hasta la posición de reproducción (la posición debe estar dentro del subtítulo).",
+    "trimEndHint": "Recortar el final hasta la posición de reproducción (])",
     "switchTrack": "para cambiar de pista de subtítulos si tienes varias pistas.",
     "undoRedo": "para deshacer,",
     "undoRedoAction": "para rehacer."
   },
   "dialog": {
-    "trimEnd": "para recortar el final del subtítulo actual hasta la posición de reproducción (la posición debe estar dentro del subtítulo).",
-    "trimEndHint": "Recortar el final hasta la posición de reproducción (])",
     "discardTitle": "¿Descartar cambios?",
     "discardDescription": "Tienes cambios sin guardar. ¿Estás seguro de que deseas descartarlos cargando un nuevo archivo de subtítulos?",
     "switchTitle": "Cambiar idioma",
@@ -279,6 +284,8 @@
     "keyboardHint": "Espacio: reproducir/pausar · ←/→: desplazar ±1s",
     "regionSummary": "Subtítulo de {start} a {end} en la pista {track}",
     "regionAnnouncement": "Subtítulo seleccionado de {start} a {end} en la pista {track}.",
+    "generating": "Generando forma de onda: {percent}%",
+    "generatingLabel": "Generando forma de onda",
     "untitledTrack": "Pista sin título"
   },
   "overlaps": {
@@ -286,8 +293,6 @@
     "tooltipPair": "Subtítulo #{id} · {start} – {end} · superposición {value} s",
     "rowSr": "Se superpone con el subtítulo #{id} ({start} – {end}) durante {value} s.",
     "trackBadge": "{count, plural, =1 {1 superposición} other {# superposiciones}}",
-    "generating": "Generando forma de onda: {percent}%",
-    "generatingLabel": "Generando forma de onda",
     "reportTitle": "Subtítulos superpuestos",
     "reportDescription": "El archivo se cargó. Nada está bloqueado: haz clic en un número de subtítulo para ir a él y corrige el tiempo cuando puedas.",
     "trackCounts": "{overlaps, plural, =1 {1 superposición} other {# superposiciones}} · {invalid, plural, =1 {1 subtítulo no válido} other {# subtítulos no válidos}}",

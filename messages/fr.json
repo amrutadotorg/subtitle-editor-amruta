@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Raccourcis clavier",
+    "playbackGroup": "Lecture et navigation",
+    "editingGroup": "Édition du sous-titre",
+    "deleteSubtitle": "pour supprimer le sous-titre actuel.",
+    "jumpBack": "pour reculer de la durée de saut ;",
+    "jumpForward": "pour avancer de la durée de saut.",
     "space": "pour lire/mettre en pause la vidéo ;",
     "shiftSpace": "pour lire/mettre en pause pendant l'édition d'un sous-titre.",
     "tab": "pour modifier le texte du sous-titre actuel.",
@@ -128,13 +133,13 @@
     "addSubtitle": "pour ajouter un nouveau sous-titre en dessous lors de l'édition.",
     "shiftAdd": "pour ajouter un sous-titre de 3 secondes.",
     "mergeSubtitle": "pour fusionner le sous-titre actuel avec le précédent.",
+    "trimEnd": "pour raccourcir la fin du sous-titre actuel jusqu'à la position de lecture (la position doit se trouver dans le sous-titre).",
+    "trimEndHint": "Raccourcir la fin jusqu'à la position de lecture (])",
     "switchTrack": "pour changer de piste de sous-titres si vous avez plusieurs pistes.",
     "undoRedo": "pour annuler,",
     "undoRedoAction": "pour rétablir."
   },
   "dialog": {
-    "trimEnd": "pour raccourcir la fin du sous-titre actuel jusqu'à la position de lecture (la position doit se trouver dans le sous-titre).",
-    "trimEndHint": "Raccourcir la fin jusqu'à la position de lecture (])",
     "discardTitle": "Abandonner les modifications ?",
     "discardDescription": "Vous avez des modifications non enregistrées. Êtes-vous sûr de vouloir les abandonner en chargeant un nouveau fichier de sous-titres ?",
     "switchTitle": "Changer de langue",
@@ -279,6 +284,8 @@
     "keyboardHint": "Espace : lecture/pause · ←/→ : ±1s",
     "regionSummary": "Sous-titre de {start} à {end} sur la piste {track}",
     "regionAnnouncement": "Sous-titre sélectionné de {start} à {end} sur la piste {track}.",
+    "generating": "Génération de la forme d'onde : {percent} %",
+    "generatingLabel": "Génération de la forme d'onde",
     "untitledTrack": "Piste sans titre"
   },
   "overlaps": {
@@ -286,8 +293,6 @@
     "tooltipPair": "Sous-titre #{id} · {start} – {end} · chevauchement {value} s",
     "rowSr": "Chevauche le sous-titre #{id} ({start} – {end}) de {value} s.",
     "trackBadge": "{count, plural, =1 {1 chevauchement} other {# chevauchements}}",
-    "generating": "Génération de la forme d'onde : {percent} %",
-    "generatingLabel": "Génération de la forme d'onde",
     "reportTitle": "Sous-titres qui se chevauchent",
     "reportDescription": "Le fichier a été chargé. Rien n'est bloqué — cliquez sur un numéro de sous-titre pour y accéder et corrigez le timing quand vous pouvez.",
     "trackCounts": "{overlaps, plural, =1 {1 chevauchement} other {# chevauchements}} · {invalid, plural, =1 {1 sous-titre invalide} other {# sous-titres invalides}}",

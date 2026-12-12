@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Atalhos",
+    "playbackGroup": "Reprodução e navegação",
+    "editingGroup": "Edição da legenda",
+    "deleteSubtitle": "para excluir a legenda atual.",
+    "jumpBack": "para voltar o intervalo de salto;",
+    "jumpForward": "para avançar o intervalo de salto.",
     "space": "para reproduzir/pausar o vídeo;",
     "shiftSpace": "para reproduzir/pausar ao editar uma legenda.",
     "tab": "para editar o texto da legenda atual.",
@@ -128,13 +133,13 @@
     "addSubtitle": "para adicionar uma nova legenda abaixo ao editá-la.",
     "shiftAdd": "para adicionar uma legenda de 3 segundos.",
     "mergeSubtitle": "para mesclar a legenda atual com a anterior.",
+    "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
+    "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
     "switchTrack": "para alternar entre faixas de legendas, se você tiver várias.",
     "undoRedo": "para desfazer,",
     "undoRedoAction": "para refazer."
   },
   "dialog": {
-    "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
-    "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
     "discardTitle": "Descartar alterações?",
     "discardDescription": "Você tem alterações não salvas. Tem certeza de que deseja descartá-las carregando um novo arquivo de legendas?",
     "switchTitle": "Alternar idioma",
@@ -279,6 +284,8 @@
     "keyboardHint": "Espaço: reproduzir/pausar · ←/→: ±1s",
     "regionSummary": "Legenda de {start} a {end} na faixa {track}",
     "regionAnnouncement": "Legenda selecionada de {start} a {end} na faixa {track}.",
+    "generating": "Gerando forma de onda: {percent}%",
+    "generatingLabel": "Gerando forma de onda",
     "untitledTrack": "Faixa sem título"
   },
   "overlaps": {
@@ -286,8 +293,6 @@
     "tooltipPair": "Legenda #{id} · {start} – {end} · sobreposição {value} s",
     "rowSr": "Sobreposto à legenda #{id} ({start} – {end}) por {value} s.",
     "trackBadge": "{count, plural, =1 {1 sobreposição} other {# sobreposições}}",
-    "generating": "Gerando forma de onda: {percent}%",
-    "generatingLabel": "Gerando forma de onda",
     "reportTitle": "Legendas sobrepostas",
     "reportDescription": "O arquivo foi carregado. Nada está bloqueado — clique em um número de legenda para ir até ela e corrija o tempo quando puder.",
     "trackCounts": "{overlaps, plural, =1 {1 sobreposição} other {# sobreposições}} · {invalid, plural, =1 {1 legenda inválida} other {# legendas inválidas}}",

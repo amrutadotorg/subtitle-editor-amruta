@@ -655,6 +655,13 @@
     @apply bg-background text-foreground;
   }
 
+  /* Native scrollbars follow the theme. `scrollbar-color` is inherited, so it
+     also reaches WaveSurfer's shadow-DOM scroll container, which otherwise
+     falls back to a white track in dark mode. */
+  html {
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+
   [data-locale="yue"] * {
     font-family: "Chiron Hei HK", sans-serif;
     font-optical-sizing: auto;

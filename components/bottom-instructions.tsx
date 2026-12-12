@@ -2,6 +2,7 @@
 
 import { IconKeyboard } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import ShortcutList from "./shortcut-list";
 
 export default function BottomInstructions() {
   const t = useTranslations();
@@ -22,46 +23,7 @@ export default function BottomInstructions() {
           <IconKeyboard className="mr-2" />
           {t("shortcuts.title")}
         </h2>
-        <ul className="list-disc list-inside px-2">
-          <li>
-            <kbd>space</kbd> {t("shortcuts.space")} <kbd>shift</kbd> +{" "}
-            <kbd>space</kbd> {t("shortcuts.shiftSpace")}
-          </li>
-          <li>
-            <kbd>tab</kbd> {t("shortcuts.tab")}
-          </li>
-          <li>
-            <kbd>↑</kbd> {t("shortcuts.arrows")} <kbd>↓</kbd>{" "}
-            {t("shortcuts.arrowsAction")}
-          </li>
-          <li>
-            <kbd>shift</kbd> + <kbd>enter</kbd> {t("shortcuts.insertNewline")}
-          </li>
-          <li>
-            <kbd>alt</kbd> (Windows) / <kbd>⌥</kbd> (Mac) + <kbd>enter</kbd>{" "}
-            {t("shortcuts.splitSubtitle")}
-          </li>
-          <li>
-            <kbd>ctrl</kbd> (Windows) / <kbd>&#8984;</kbd> (Mac) +{" "}
-            <kbd>enter</kbd> {t("shortcuts.addSubtitle")}
-            <br />
-            <kbd>shift</kbd> + click <kbd>+</kbd> {t("shortcuts.shiftAdd")}
-          </li>
-          <li>
-            <kbd>shift</kbd> + <kbd>backspace</kbd>{" "}
-            {t("shortcuts.mergeSubtitle")}
-          </li>
-          <li>
-            <kbd>alt</kbd> (Windows) / <kbd>option</kbd> (Mac) + <kbd>1</kbd>–
-            <kbd>4</kbd> {t("shortcuts.switchTrack")}
-          </li>
-          <li>
-            <kbd>ctrl</kbd> (Windows) / <kbd>&#8984;</kbd> (Mac) + <kbd>z</kbd>{" "}
-            {t("shortcuts.undoRedo")} <kbd>ctrl</kbd> (Windows) /{" "}
-            <kbd>&#8984;</kbd> (Mac) + <kbd>shift</kbd> + <kbd>z</kbd>{" "}
-            {t("shortcuts.undoRedoAction")}
-          </li>
-        </ul>
+        <ShortcutList />
       </div>
     </div>
   );

@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Tastenkombinationen",
+    "playbackGroup": "Wiedergabe und Navigation",
+    "editingGroup": "Untertitel bearbeiten",
+    "deleteSubtitle": "um den aktuellen Untertitel zu löschen.",
+    "jumpBack": "um die Sprungweite zurückzuspringen;",
+    "jumpForward": "um die Sprungweite vorzuspringen.",
     "space": "zum Abspielen/Anhalten des Videos.",
     "shiftSpace": "Abspielen/Anhalten beim Bearbeiten eines Untertitels.",
     "tab": "zum Bearbeiten des aktuellen Untertiteltextes.",
@@ -128,13 +133,13 @@
     "addSubtitle": "um beim Bearbeiten einen neuen Untertitel darunter hinzuzufügen.",
     "shiftAdd": "um einen 3-Sekunden-Untertitel hinzuzufügen.",
     "mergeSubtitle": "zum Zusammenführen des aktuellen Untertitels mit dem vorherigen.",
+    "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
+    "trimEndHint": "Ende auf Abspielposition kürzen (])",
     "switchTrack": "um zwischen Untertitelspuren zu wechseln, wenn mehrere vorhanden sind.",
     "undoRedo": "zum Rückgängigmachen,",
     "undoRedoAction": "zum Wiederherstellen."
   },
   "dialog": {
-    "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
-    "trimEndHint": "Ende auf Abspielposition kürzen (])",
     "discardTitle": "Änderungen verwerfen?",
     "discardDescription": "Sie haben nicht gespeicherte Änderungen. Sind Sie sicher, dass Sie sie verwerfen und eine neue Untertiteldatei laden möchten?",
     "switchTitle": "Sprache wechseln",
@@ -278,6 +283,8 @@
     "keyboardHint": "Space: Play/Pause - Pfeil links/rechts: +/-1s",
     "regionSummary": "Untertitel von {start} bis {end} in Spur {track}",
     "regionAnnouncement": "Untertitel von {start} bis {end} in Spur {track} ausgewählt.",
+    "generating": "Wellenform wird erzeugt: {percent} %",
+    "generatingLabel": "Wellenform wird erzeugt",
     "untitledTrack": "Unbenannte Spur"
   },
   "overlaps": {
@@ -285,8 +292,6 @@
     "tooltipPair": "Untertitel #{id} · {start} – {end} · Überlappung {value} s",
     "rowSr": "Überschneidet Untertitel #{id} ({start} – {end}) um {value} s.",
     "trackBadge": "{count, plural, =1 {1 Überlappung} other {# Überlappungen}}",
-    "generating": "Wellenform wird erzeugt: {percent} %",
-    "generatingLabel": "Wellenform wird erzeugt",
     "reportTitle": "Überlappende Untertitel",
     "reportDescription": "Die Datei wurde geladen. Nichts wird blockiert — klicke auf eine Untertitelnummer, um dorthin zu springen, und korrigiere das Timing, wenn du kannst.",
     "trackCounts": "{overlaps, plural, =1 {1 Überlappung} other {# Überlappungen}} · {invalid, plural, =1 {1 ungültiger Untertitel} other {# ungültige Untertitel}}",

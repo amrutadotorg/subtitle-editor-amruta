@@ -118,6 +118,11 @@
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",
+    "playbackGroup": "Odtwarzanie i nawigacja",
+    "editingGroup": "Edycja napisu",
+    "deleteSubtitle": "aby usunąć bieżący napis.",
+    "jumpBack": "aby cofnąć się o zadany czas;",
+    "jumpForward": "aby przewinąć do przodu o zadany czas.",
     "space": "aby odtworzyć/zatrzymać wideo;",
     "shiftSpace": "aby odtworzyć/zatrzymać podczas edycji napisu.",
     "tab": "aby edytować bieżący tekst napisu.",
@@ -128,13 +133,13 @@
     "addSubtitle": "aby dodać nowy napis poniżej podczas edycji.",
     "shiftAdd": "aby dodać 3-sekundowy napis.",
     "mergeSubtitle": "aby połączyć bieżący napis z poprzednim.",
+    "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
+    "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
     "switchTrack": "aby przełączać ścieżki napisów (jeśli jest ich więcej).",
     "undoRedo": "aby cofnąć,",
     "undoRedoAction": "aby ponowić."
   },
   "dialog": {
-    "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
-    "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
     "discardTitle": "Odrzucić zmiany?",
     "discardDescription": "Masz niezapisane zmiany. Czy na pewno chcesz je odrzucić, wczytując nowy plik z napisami?",
     "switchTitle": "Zmień język",
@@ -280,6 +285,8 @@
     "keyboardHint": "Spacja: odtwórz/pauza · ←/→: przewiń ±1s",
     "regionSummary": "Napis od {start} do {end} na ścieżce {track}",
     "regionAnnouncement": "Zaznaczono napis od {start} do {end} na ścieżce {track}.",
+    "generating": "Generowanie fali: {percent}%",
+    "generatingLabel": "Generowanie fali",
     "untitledTrack": "Ścieżka bez nazwy"
   },
   "overlaps": {
@@ -287,8 +294,6 @@
     "tooltipPair": "Napis #{id} · {start} – {end} · nakładka {value} s",
     "rowSr": "Nakłada się na napis #{id} ({start} – {end}) przez {value} s.",
     "trackBadge": "{count, plural, =1 {1 nakładka} few {# nakładki} many {# nakładek} other {# nakładki}}",
-    "generating": "Generowanie fali: {percent}%",
-    "generatingLabel": "Generowanie fali",
     "reportTitle": "Nakładające się napisy",
     "reportDescription": "Plik został wczytany. Nic nie jest blokowane — kliknij numer napisu, aby do niego przejść, i popraw timing, kiedy możesz.",
     "trackCounts": "{overlaps, plural, =1 {1 nakładka} few {# nakładki} many {# nakładek} other {# nakładki}} · {invalid, plural, =1 {1 nieprawidłowy napis} few {# nieprawidłowe napisy} many {# nieprawidłowych napisów} other {# nieprawidłowego napisu}}",
