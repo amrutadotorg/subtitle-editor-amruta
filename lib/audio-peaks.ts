@@ -64,7 +64,9 @@ export async function extractPeaks(
     const CHUNK_SIZE = 5 * 1024 * 1024; // 5MB chunks
 
     // Peak generation parameters
-    const pointsPerSecond = 10;
+    // 100 points/second: the editor renders the waveform at 100 px/s after
+    // "ready" (see WaveformVisualizer), so this is one peak per pixel.
+    const pointsPerSecond = 100;
     let sampleRate = 48000;
     let samplesPerPoint = 4800; // Updated when sample rate is known
     let peaks: number[] = [];

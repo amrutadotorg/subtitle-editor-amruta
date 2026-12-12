@@ -285,6 +285,8 @@
     "tooltipPair": "Cue #{id} · {start} – {end} · overlap {value} s",
     "rowSr": "Overlaps cue #{id} ({start} – {end}) by {value} s.",
     "trackBadge": "{count, plural, =1 {1 overlap} other {# overlaps}}",
+    "generating": "Generating waveform: {percent}%",
+    "generatingLabel": "Generating waveform",
     "reportTitle": "Overlapping cues",
     "reportDescription": "The file was loaded. Nothing is blocked — click a cue number to jump to it and fix the timing when you can.",
     "trackCounts": "{overlaps, plural, =1 {1 overlap} other {# overlaps}} · {invalid, plural, =1 {1 invalid cue} other {# invalid cues}}",

@@ -284,6 +284,8 @@
     "tooltipPair": "Legenda #{id} · {start} – {end} · sobreposição {value} s",
     "rowSr": "Sobreposto à legenda #{id} ({start} – {end}) por {value} s.",
     "trackBadge": "{count, plural, =1 {1 sobreposição} other {# sobreposições}}",
+    "generating": "Gerando forma de onda: {percent}%",
+    "generatingLabel": "Gerando forma de onda",
     "reportTitle": "Legendas sobrepostas",
     "reportDescription": "O arquivo foi carregado. Nada está bloqueado — clique em um número de legenda para ir até ela e corrija o tempo quando puder.",
     "trackCounts": "{overlaps, plural, =1 {1 sobreposição} other {# sobreposições}} · {invalid, plural, =1 {1 legenda inválida} other {# legendas inválidas}}",

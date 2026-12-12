@@ -33,7 +33,7 @@ Directories currently mounted read-only into the container:
 
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - CSP is defined inline in `next.config.ts`.
-- **`connect-src` must keep `blob:`.** WaveSurfer `fetch`es the local media object URL to decode peaks for files below the 100 MB extraction threshold. Removing it does not error — the waveform spinner hangs and then renders blank.
+- **`connect-src` must keep `blob:`.** WaveSurfer `fetch`es the local media object URL whenever it decodes natively — non-MP4 files, and the fallback when peak extraction fails. Removing it does not error — the waveform spinner hangs and then renders blank.
 - `img-src` and `media-src` also allow `blob:` and `data:`; `worker-src` allows `blob:`.
 
 ## Adding a public static page

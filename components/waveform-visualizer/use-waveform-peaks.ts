@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { extractPeaks } from "@/lib/audio-peaks";
 import { warnDev } from "@/lib/log";
+import { getPeaksSource, MAX_NATIVE_DECODE_BYTES } from "@/lib/peaks-source";
 import { getCachedPeaks, setCachedPeaks } from "@/lib/waveform-peaks-cache";
 
 interface UseWaveformPeaksParams {
@@ -13,7 +14,6 @@ interface UseWaveformPeaksParams {
 
 interface UseWaveformPeaksResult {
   mediaUrl: string;
-  isLargeFile: boolean;
   extractedPeaks: Float32Array[] | undefined;
   extractedDuration: number | undefined;
   extractionProgress: number;
@@ -26,7 +26,6 @@ export function useWaveformPeaks({
   setIsLoading,
 }: UseWaveformPeaksParams): UseWaveformPeaksResult {
   const [mediaUrl, setMediaUrl] = useState<string>("");
-  const [isLargeFile, setIsLargeFile] = useState(false);
   const [extractedPeaks, setExtractedPeaks] = useState<
     Float32Array[] | undefined
   >(undefined);
@@ -43,7 +42,6 @@ export function useWaveformPeaks({
       setExtractedDuration(undefined);
       setExtractionProgress(0);
       setIsExtracting(false);
-      setIsLargeFile(false);
       return;
     }
 
@@ -70,12 +68,9 @@ export function useWaveformPeaks({
       setMediaUrl(objectUrl);
     };
 
-    const large = mediaFile.size > 100 * 1024 * 1024;
-    setIsLargeFile(large);
+    const source = getPeaksSource(mediaFile);
 
-    const isMp4 = mediaFile.name.toLowerCase().match(/\.(mp4|m4a|mov)$/);
-
-    if (large && isMp4) {
+    if (source === "extract") {
       const runExtraction = (skipCache = false) => {
         if (!skipCache && peaksCacheKey) {
           getCachedPeaks(peaksCacheKey).then((cached) => {
@@ -118,16 +113,26 @@ export function useWaveformPeaks({
           .catch((e: unknown) => {
             if (isStale()) return;
             if ((e as Error | undefined)?.name === "AbortError") return;
-            warnDev("Peak extraction failed, falling back to dummy peaks:", e);
+            warnDev("Peak extraction failed, falling back:", e);
+            setIsExtracting(false);
+            if (mediaFile.size <= MAX_NATIVE_DECODE_BYTES) {
+              // The extractor cannot handle this track (e.g. AC-3/Opus audio
+              // in an MP4) or WebCodecs is missing. Let WaveSurfer decode it
+              // natively instead of drawing an empty waveform.
+              setExtractedPeaks(undefined);
+              setExtractedDuration(undefined);
+              setIsLoading(true);
+              attachMediaUrl();
+              return;
+            }
             setExtractedPeaks([new Float32Array([0])]);
             setExtractedDuration(undefined);
-            setIsExtracting(false);
             attachMediaUrl();
           });
       };
 
       runExtraction();
-    } else if (large) {
+    } else if (source === "unavailable") {
       setExtractedPeaks([new Float32Array([0])]);
       setExtractedDuration(undefined);
       attachMediaUrl();
@@ -151,7 +156,6 @@ export function useWaveformPeaks({
 
   return {
     mediaUrl,
-    isLargeFile,
     extractedPeaks,
     extractedDuration,
     extractionProgress,

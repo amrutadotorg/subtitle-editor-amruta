@@ -284,6 +284,8 @@
     "tooltipPair": "Subtítulo #{id} · {start} – {end} · superposición {value} s",
     "rowSr": "Se superpone con el subtítulo #{id} ({start} – {end}) durante {value} s.",
     "trackBadge": "{count, plural, =1 {1 superposición} other {# superposiciones}}",
+    "generating": "Generando forma de onda: {percent}%",
+    "generatingLabel": "Generando forma de onda",
     "reportTitle": "Subtítulos superpuestos",
     "reportDescription": "El archivo se cargó. Nada está bloqueado: haz clic en un número de subtítulo para ir a él y corrige el tiempo cuando puedas.",
     "trackCounts": "{overlaps, plural, =1 {1 superposición} other {# superposiciones}} · {invalid, plural, =1 {1 subtítulo no válido} other {# subtítulos no válidos}}",

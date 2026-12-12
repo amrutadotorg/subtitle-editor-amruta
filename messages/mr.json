@@ -284,6 +284,8 @@
     "tooltipPair": "क्यू #{id} · {start} – {end} · ओव्हरलॅप {value} सेकंद",
     "rowSr": "क्यू #{id} ({start} – {end}) शी {value} सेकंद ओव्हरलॅप होतो.",
     "trackBadge": "{count, plural, =1 {1 ओव्हरलॅप} other {# ओव्हरलॅप}}",
+    "generating": "वेव्हफॉर्म तयार होत आहे: {percent}%",
+    "generatingLabel": "वेव्हफॉर्म तयार होत आहे",
     "reportTitle": "ओव्हरलॅप होणारे सब्टायटल",
     "reportDescription": "फाइल लोड झाली. काहीही ब्लॉक केलेले नाही — सब्टायटल क्रमांकावर क्लिक करून तिथे जा आणि वेळ दुरुस्त कर.",
     "trackCounts": "{overlaps, plural, =1 {1 ओव्हरलॅप} other {# ओव्हरलॅप}} · {invalid, plural, =1 {1 अवैध सब्टायटल} other {# अवैध सब्टायटल}}",

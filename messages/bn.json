@@ -284,6 +284,8 @@
     "tooltipPair": "কিউ #{id} · {start} – {end} · ওভারল্যাপ {value} সে.",
     "rowSr": "কিউ #{id} ({start} – {end}) এর সাথে {value} সে. ওভারল্যাপ করে।",
     "trackBadge": "{count, plural, =1 {1টি ওভারল্যাপ} other {#টি ওভারল্যাপ}}",
+    "generating": "তরঙ্গরূপ তৈরি হচ্ছে: {percent}%",
+    "generatingLabel": "তরঙ্গরূপ তৈরি হচ্ছে",
     "reportTitle": "ওভারল্যাপিং সাবটাইটেল",
     "reportDescription": "ফাইলটি লোড হয়েছে। কিছুই ব্লক করা হয়নি — কোনো সাবটাইটেল নম্বরে ক্লিক করে সেখানে যান এবং সময় ঠিক করুন।",
     "trackCounts": "{overlaps, plural, =1 {১টি ওভারল্যাপ} other {#টি ওভারল্যাপ}} · {invalid, plural, =1 {১টি অবৈধ সাবটাইটেল} other {#টি অবৈধ সাবটাইটেল}}",

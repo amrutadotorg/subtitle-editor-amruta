@@ -284,6 +284,8 @@
     "tooltipPair": "क्यू #{id} · {start} – {end} · ओवरलैप {value} सेकंड",
     "rowSr": "क्यू #{id} ({start} – {end}) से {value} सेकंड ओवरलैप करता है।",
     "trackBadge": "{count, plural, =1 {1 ओवरलैप} other {# ओवरलैप}}",
+    "generating": "वेवफ़ॉर्म बनाया जा रहा है: {percent}%",
+    "generatingLabel": "वेवफ़ॉर्म बनाया जा रहा है",
     "reportTitle": "ओवरलैप होते सबटाइटल",
     "reportDescription": "फ़ाइल लोड हो गई। कुछ भी अवरुद्ध नहीं है — किसी सबटाइटल नंबर पर क्लिक करके उस पर जाएँ और समय ठीक करें।",
     "trackCounts": "{overlaps, plural, =1 {1 ओवरलैप} other {# ओवरलैप}} · {invalid, plural, =1 {1 अमान्य सबटाइटल} other {# अमान्य सबटाइटल}}",

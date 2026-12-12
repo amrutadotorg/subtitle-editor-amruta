@@ -281,6 +281,8 @@
     "tooltipPair": "字幕 #{id} · {start} – {end} · 重疊 {value} 秒",
     "rowSr": "同字幕 #{id}（{start} – {end}）重疊 {value} 秒。",
     "trackBadge": "{count} 個重疊",
+    "generating": "正在產生波形：{percent}%",
+    "generatingLabel": "正在產生波形",
     "reportTitle": "重疊嘅字幕",
     "reportDescription": "檔案已載入。冇封鎖任何嘢 — 撳字幕編號就可以跳去嗰度，得閒再修正時間。",
     "trackCounts": "{overlaps, plural, =1 {1 個重疊} other {# 個重疊}} · {invalid, plural, =1 {1 個無效字幕} other {# 個無效字幕}}",

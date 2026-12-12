@@ -1,14 +1,18 @@
 const DB_NAME = "subtitle-editor-waveform-cache";
 const DB_VERSION = 2;
 const STORE_NAME = "peaks";
-const MAX_CACHE_ENTRIES = 20;
+const MAX_CACHE_ENTRIES = 5;
 
 /**
- * Version of the peak-generation algorithm (see `POINTS_PER_SECOND` in
+ * Version of the peak-generation algorithm (see `pointsPerSecond` in
  * `lib/audio-peaks.ts`). Bump it whenever the decoded peak shape changes so
- * stale entries are never reused.
+ * stale entries are never reused — the next write deletes every `local:` key
+ * that carries an older version.
  */
-const PEAKS_ALGORITHM_VERSION = "v1";
+const PEAKS_ALGORITHM_VERSION = "v2";
+
+const KEY_NAMESPACE = "local:";
+const KEY_PREFIX = `${KEY_NAMESPACE}${PEAKS_ALGORITHM_VERSION}:`;
 
 interface PeaksCacheEntry {
   peaks: Float32Array; // structured clone supports Float32Array
@@ -21,7 +25,7 @@ interface PeaksCacheEntry {
  * because it may itself contain `:`.
  */
 export function computeLocalMediaPeaksKey(file: File): string {
-  return `local:${PEAKS_ALGORITHM_VERSION}:${encodeURIComponent(file.name)}:${file.size}:${file.lastModified}`;
+  return `${KEY_PREFIX}${encodeURIComponent(file.name)}:${file.size}:${file.lastModified}`;
 }
 
 export function openDB(): Promise<IDBDatabase> {
@@ -129,7 +133,8 @@ export async function setCachedPeaks(
 }
 
 /**
- * LRU eviction: keeps only the `maxEntries` newest entries (by `updatedAt`).
+ * LRU eviction: keeps only the `maxEntries` newest entries (by `updatedAt`)
+ * and deletes every `local:` key written by an older peak algorithm version.
  * Best-effort — failures are swallowed.
  */
 async function pruneCachedPeaks(
@@ -158,16 +163,25 @@ async function pruneCachedPeaks(
       tx.onerror = () => reject(tx.error);
     });
 
-    if (records.length <= maxEntries) return;
+    const staleVersion = records.filter((record) =>
+      isStaleAlgorithmKey(record.key),
+    );
+    const current = records.filter(
+      (record) => !isStaleAlgorithmKey(record.key),
+    );
 
-    const stale = records
+    const overflow = Math.max(0, current.length - maxEntries);
+    const evicted = current
       .sort((a, b) => a.updatedAt - b.updatedAt)
-      .slice(0, records.length - maxEntries);
+      .slice(0, overflow);
+
+    const doomed = [...staleVersion, ...evicted];
+    if (doomed.length === 0) return;
 
     await new Promise<void>((resolve) => {
       const tx = db.transaction(STORE_NAME, "readwrite");
       const store = tx.objectStore(STORE_NAME);
-      for (const record of stale) {
+      for (const record of doomed) {
         store.delete(record.key);
       }
       tx.oncomplete = () => resolve();
@@ -177,4 +191,16 @@ async function pruneCachedPeaks(
   } catch {
     // Best-effort prune.
   }
+}
+
+/**
+ * A `local:` key written by an older `PEAKS_ALGORITHM_VERSION`. Keys outside
+ * our namespace are left alone.
+ */
+function isStaleAlgorithmKey(key: IDBValidKey): boolean {
+  return (
+    typeof key === "string" &&
+    key.startsWith(KEY_NAMESPACE) &&
+    !key.startsWith(KEY_PREFIX)
+  );
 }

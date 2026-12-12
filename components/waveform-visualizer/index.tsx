@@ -26,6 +26,7 @@ import { useWaveformRegions } from "./use-waveform-regions";
 import { useWaveformPeaks } from "./use-waveform-peaks";
 import type { BulkOffsetPreviewState } from "@/components/bulk-offset/drawer";
 import { useTheme } from "next-themes";
+import { useTranslations } from "next-intl";
 
 interface WaveformVisualizerProps {
   mediaFile: File | null;
@@ -58,6 +59,7 @@ export default forwardRef(function WaveformVisualizer(
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const t = useTranslations("waveform");
   const { resolvedTheme } = useTheme();
   const theme: "light" | "dark" = resolvedTheme === "dark" ? "dark" : "light";
   // Light wave deepened from #34bfe0 (2.1:1 on white) to clear 3:1 (1.4.11)
@@ -398,11 +400,36 @@ export default forwardRef(function WaveformVisualizer(
         </div>
       )}
       {(isLoading || isExtracting) && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/50 dark:bg-black/40 z-20">
-          <IconLoader2 className="text-3xl text-black dark:text-white animate-spin mb-2" />
-          {isExtracting && (
-            <div className="text-sm font-medium text-black dark:text-white bg-white/80 dark:bg-black/80 px-3 py-1 rounded-md">
-              Generating waveform: {extractionProgress}%
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-background/85 px-6">
+          {isExtracting ? (
+            <div className="w-full max-w-xs">
+              <div
+                role="progressbar"
+                aria-label={t("generatingLabel")}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={extractionProgress}
+                aria-valuetext={`${extractionProgress}%`}
+                className="h-2 w-full overflow-hidden rounded-full border border-border bg-muted"
+              >
+                <div
+                  className="h-full bg-foreground transition-[width] duration-200 motion-reduce:transition-none"
+                  style={{ width: `${extractionProgress}%` }}
+                />
+              </div>
+              <p
+                className="mt-2 text-center text-sm font-medium text-foreground"
+                aria-hidden="true"
+              >
+                {t("generating", { percent: extractionProgress })}
+              </p>
+            </div>
+          ) : (
+            <div role="status" aria-label={t("generatingLabel")}>
+              <IconLoader2
+                className="animate-spin text-3xl text-foreground"
+                aria-hidden="true"
+              />
             </div>
           )}
         </div>

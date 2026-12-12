@@ -33,13 +33,14 @@ Global state is split across **six React contexts** in `context/subtitle/` so th
 
 ## Waveform peaks cache
 
-For local media larger than 100 MB (`.mp4`, `.m4a`, `.mov`):
+For local media in the extractor-supported family (`.mp4`, `.m4a`, `.mov`) at
+any size:
 
 - IndexedDB database `subtitle-editor-waveform-cache`, store `peaks`.
-- Key: `local:v1:<encoded-name>:<size>:<lastModified>` — size and mtime are part of the identity, so replacing a file invalidates naturally.
-- Value: `{ peaks: Float32Array; duration: number; updatedAt: number }`, LRU-capped at 20 entries.
+- Key: `local:v2:<encoded-name>:<size>:<lastModified>` — `v2` is the peak-generation algorithm version (100 points/second); size and mtime are part of the identity, so replacing a file invalidates naturally.
+- Value: `{ peaks: Float32Array; duration: number; updatedAt: number }`, LRU-capped at 5 entries (~1.4 MB per hour of audio). Each write also deletes `local:` keys carrying an older `PEAKS_ALGORITHM_VERSION`.
 - Best-effort: `setCachedPeaks` never rejects; a cache failure must never block playback.
-- Implementation: `lib/waveform-peaks-cache.ts`; consumers: `components/waveform-visualizer/use-waveform-peaks.ts` (threshold check at `mediaFile.size > 100 * 1024 * 1024`).
+- Implementation: `lib/waveform-peaks-cache.ts`; consumers: `components/waveform-visualizer/use-waveform-peaks.ts`. Routing between the extractor, WaveSurfer's native decode, and the flat placeholder lives in `lib/peaks-source.ts` (`MAX_NATIVE_DECODE_BYTES` is the 100 MB cap for formats the extractor cannot demux).
 
 ## Legacy IndexedDB cleanup
 

@@ -284,6 +284,8 @@
     "tooltipPair": "Sous-titre #{id} · {start} – {end} · chevauchement {value} s",
     "rowSr": "Chevauche le sous-titre #{id} ({start} – {end}) de {value} s.",
     "trackBadge": "{count, plural, =1 {1 chevauchement} other {# chevauchements}}",
+    "generating": "Génération de la forme d'onde : {percent} %",
+    "generatingLabel": "Génération de la forme d'onde",
     "reportTitle": "Sous-titres qui se chevauchent",
     "reportDescription": "Le fichier a été chargé. Rien n'est bloqué — cliquez sur un numéro de sous-titre pour y accéder et corrigez le timing quand vous pouvez.",
     "trackCounts": "{overlaps, plural, =1 {1 chevauchement} other {# chevauchements}} · {invalid, plural, =1 {1 sous-titre invalide} other {# sous-titres invalides}}",

@@ -284,6 +284,8 @@
     "tooltipPair": "الترجمة #{id} · {start} – {end} · التداخل {value} ثانية",
     "rowSr": "يتداخل مع الترجمة #{id} ({start} – {end}) بمقدار {value} ثانية.",
     "trackBadge": "{count, plural, =1 {تداخل واحد} other {# تداخلات}}",
+    "generating": "جارٍ إنشاء الشكل الموجي: {percent}%",
+    "generatingLabel": "جارٍ إنشاء الشكل الموجي",
     "reportTitle": "الترجمات المتداخلة",
     "reportDescription": "تم تحميل الملف. لا شيء محظور — انقر على رقم الترجمة للانتقال إليها وصحّح التوقيت عندما تستطيع.",
     "trackCounts": "{overlaps, plural, =0 {لا تداخل} =1 {تداخل واحد} other {# تداخلات}} · {invalid, plural, =0 {لا توقيت غير صالح} =1 {ترجمة غير صالحة} other {# ترجمات غير صالحة}}",

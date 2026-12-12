@@ -283,6 +283,8 @@
     "tooltipPair": "Untertitel #{id} · {start} – {end} · Überlappung {value} s",
     "rowSr": "Überschneidet Untertitel #{id} ({start} – {end}) um {value} s.",
     "trackBadge": "{count, plural, =1 {1 Überlappung} other {# Überlappungen}}",
+    "generating": "Wellenform wird erzeugt: {percent} %",
+    "generatingLabel": "Wellenform wird erzeugt",
     "reportTitle": "Überlappende Untertitel",
     "reportDescription": "Die Datei wurde geladen. Nichts wird blockiert — klicke auf eine Untertitelnummer, um dorthin zu springen, und korrigiere das Timing, wenn du kannst.",
     "trackCounts": "{overlaps, plural, =1 {1 Überlappung} other {# Überlappungen}} · {invalid, plural, =1 {1 ungültiger Untertitel} other {# ungültige Untertitel}}",

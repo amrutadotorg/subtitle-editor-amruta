@@ -22,10 +22,10 @@ const deleteDatabase = () =>
 test("computeLocalMediaPeaksKey encodes name and includes size/lastModified", () => {
   const file = new File(["x"], "a:b.mp4", { lastModified: 42 });
 
-  assert.equal(computeLocalMediaPeaksKey(file), "local:v1:a%3Ab.mp4:1:42");
+  assert.equal(computeLocalMediaPeaksKey(file), "local:v2:a%3Ab.mp4:1:42");
   assert.equal(
     computeLocalMediaPeaksKey(new File(["x"], "a.mp4", { lastModified: 42 })),
-    "local:v1:a.mp4:1:42",
+    "local:v2:a.mp4:1:42",
   );
 });
 
@@ -130,7 +130,7 @@ test("cache degrades gracefully when IndexedDB is unavailable", async () => {
   }
 });
 
-test("cache keeps at most 20 entries, evicting the oldest", async () => {
+test("cache keeps at most 5 entries, evicting the oldest", async () => {
   await deleteDatabase();
 
   const realNow = Date.now;
@@ -138,7 +138,7 @@ test("cache keeps at most 20 entries, evicting the oldest", async () => {
   Date.now = () => clock++;
 
   try {
-    for (let index = 0; index < 22; index += 1) {
+    for (let index = 0; index < 7; index += 1) {
       await setCachedPeaks(`lru-${index}`, new Float32Array([index]), index);
     }
   } finally {
@@ -148,7 +148,17 @@ test("cache keeps at most 20 entries, evicting the oldest", async () => {
   assert.equal(await getCachedPeaks("lru-0"), null);
   assert.equal(await getCachedPeaks("lru-1"), null);
   assert.ok(await getCachedPeaks("lru-2"));
-  assert.ok(await getCachedPeaks("lru-21"));
+  assert.ok(await getCachedPeaks("lru-6"));
+});
+
+test("a write deletes entries from older peak algorithm versions", async () => {
+  await deleteDatabase();
+
+  await setCachedPeaks("local:v1:old.mp4:1:1", new Float32Array([1]), 1);
+  await setCachedPeaks("local:v2:current.mp4:1:1", new Float32Array([2]), 2);
+
+  assert.equal(await getCachedPeaks("local:v1:old.mp4:1:1"), null);
+  assert.ok(await getCachedPeaks("local:v2:current.mp4:1:1"));
 });
 
 test("upgrading from v1 clears legacy number[] entries", async () => {
