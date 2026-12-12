@@ -133,6 +133,8 @@
     "undoRedoAction": "para refazer."
   },
   "dialog": {
+    "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
+    "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
     "discardTitle": "Descartar alterações?",
     "discardDescription": "Você tem alterações não salvas. Tem certeza de que deseja descartá-las carregando um novo arquivo de legendas?",
     "switchTitle": "Alternar idioma",

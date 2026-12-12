@@ -133,6 +133,8 @@
     "undoRedoAction": "zum Wiederherstellen."
   },
   "dialog": {
+    "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
+    "trimEndHint": "Ende auf Abspielposition kürzen (])",
     "discardTitle": "Änderungen verwerfen?",
     "discardDescription": "Sie haben nicht gespeicherte Änderungen. Sind Sie sicher, dass Sie sie verwerfen und eine neue Untertiteldatei laden möchten?",
     "switchTitle": "Sprache wechseln",

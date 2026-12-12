@@ -163,6 +163,8 @@ export default function SubtitleTimeFields({
       ) : (
         <Button
           tabIndex={0}
+          title={t("shortcuts.trimEndHint")}
+          aria-keyshortcuts="]"
           onClick={() => {
             setEditingEndTimeId(subtitle.id);
             setEditEndTime(subtitle.endTime);

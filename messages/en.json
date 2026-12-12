@@ -133,6 +133,8 @@
     "undoRedoAction": "to redo."
   },
   "dialog": {
+    "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
+    "trimEndHint": "Trim end to playhead (])",
     "discardTitle": "Discard changes?",
     "discardDescription": "You have unsaved changes. Are you sure you want to discard them by loading a new subtitle file?",
     "switchTitle": "Switch language",

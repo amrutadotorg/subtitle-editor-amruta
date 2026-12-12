@@ -133,6 +133,8 @@
     "undoRedoAction": "做返。"
   },
   "dialog": {
+    "trimEnd": "將當前字幕嘅結束時間縮到播放頭位置（播放頭要喺字幕入面）。",
+    "trimEndHint": "將結束時間縮到播放頭 (])",
     "discardTitle": "放棄修改？",
     "discardDescription": "你嘅修改未儲存。你係咪確定要放棄修改，然後載入新嘅 SRT 檔案？",
     "switchTitle": "轉語言",

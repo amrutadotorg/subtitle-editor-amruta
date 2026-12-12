@@ -100,6 +100,7 @@ function MainContent() {
     renameTrack,
     bulkShiftSubtitlesAction,
     addSubtitleAction,
+    trimSubtitleEndAtPlayheadAction,
   } = useSubtitleActionsContext();
   const { undoSubtitles, redoSubtitles, canUndoSubtitles, canRedoSubtitles } =
     useSubtitleHistory();
@@ -303,6 +304,7 @@ function MainContent() {
     undoSubtitles,
     redoSubtitles,
     addSubtitleAction,
+    trimSubtitleEndAtPlayheadAction,
   });
 
   const navigateToSubtitle = (uuid: string) => {

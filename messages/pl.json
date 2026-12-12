@@ -133,6 +133,8 @@
     "undoRedoAction": "aby ponowić."
   },
   "dialog": {
+    "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
+    "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
     "discardTitle": "Odrzucić zmiany?",
     "discardDescription": "Masz niezapisane zmiany. Czy na pewno chcesz je odrzucić, wczytując nowy plik z napisami?",
     "switchTitle": "Zmień język",

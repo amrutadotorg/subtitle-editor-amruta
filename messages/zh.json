@@ -133,6 +133,8 @@
     "undoRedoAction": "重做。"
   },
   "dialog": {
+    "trimEnd": "将当前字幕的结束时间缩短到播放头位置（播放头必须位于字幕内）。",
+    "trimEndHint": "将结束时间缩短到播放头 (])",
     "discardTitle": "放弃更改？",
     "discardDescription": "你有未保存的更改。确定要加载新的字幕文件并放弃这些更改吗？",
     "switchTitle": "切换语言",

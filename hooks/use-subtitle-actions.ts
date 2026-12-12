@@ -15,6 +15,7 @@ import {
   updateSubtitleStartTime,
 } from "@/lib/subtitle-operations";
 import { sortSubtitlesChronologically } from "@/lib/subtitle-ordering";
+import { trimCueEndAtPlayhead } from "@/lib/subtitle-trim";
 import {
   createTrackHistory,
   ensureTrackMetadata,
@@ -81,6 +82,7 @@ export interface SubtitleActions {
   ) => void;
   updateSubtitleStartTimeAction: (id: number, newTime: string) => void;
   updateSubtitleEndTimeAction: (id: number, newTime: string) => void;
+  trimSubtitleEndAtPlayheadAction: (playheadSeconds: number) => void;
   replaceAllSubtitlesAction: (newSubtitles: Subtitle[]) => void;
   bulkShiftSubtitlesAction: (
     targetUuids: string[],
@@ -345,6 +347,12 @@ export const useSubtitleActions = ({
       );
     };
 
+    const trimSubtitleEndAtPlayheadAction = (playheadSeconds: number) => {
+      const trimmed = trimCueEndAtPlayhead(activeSubtitles, playheadSeconds);
+      if (!trimmed) return;
+      handleTrackedStateChange(trimmed);
+    };
+
     const replaceAllSubtitlesAction = (newSubtitles: Subtitle[]) => {
       handleTrackedStateChange(newSubtitles);
     };
@@ -378,6 +386,7 @@ export const useSubtitleActions = ({
       updateSubtitleTimeByUuidAction,
       updateSubtitleStartTimeAction,
       updateSubtitleEndTimeAction,
+      trimSubtitleEndAtPlayheadAction,
       replaceAllSubtitlesAction,
       bulkShiftSubtitlesAction,
     };

@@ -173,6 +173,30 @@ test("subtitle actions push history and support undo/redo cycles", async () => {
   assert.equal(result.current.subtitles.length, 3);
 });
 
+test("trim end at playhead records a single undoable change", async () => {
+  const { result } = renderHook(() => useSubtitleContext(), { wrapper });
+
+  await act(async () => {
+    result.current.setInitialSubtitles([...baseSubtitles], "Track Trim");
+  });
+  await waitFor(() => {
+    assert.equal(result.current.subtitles.length, 2);
+  });
+
+  await act(async () => {
+    result.current.trimSubtitleEndAtPlayheadAction(2.5);
+  });
+
+  assert.equal(result.current.subtitles[0].endTime, "00:00:02,500");
+  assert.equal(result.current.subtitles[1].endTime, "00:00:07,000");
+
+  await act(async () => {
+    result.current.undoSubtitles();
+  });
+
+  assert.equal(result.current.subtitles[0].endTime, "00:00:04,000");
+});
+
 test("undo stacks remain isolated per track when switching focus", async () => {
   const { result } = renderHook(() => useSubtitleContext(), { wrapper });
 

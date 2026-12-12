@@ -45,6 +45,11 @@ The current time in the media — what the video frame and the waveform show. Mo
 the playhead previews a cue without playing it.
 _Avoid_: Cursor, focus (when you mean time)
 
+**Trim end**:
+Shortening a cue's end time to the current playhead position. It applies only to
+the cue the playhead is inside and never lengthens that cue.
+_Avoid_: Set end, cut
+
 **List focus**:
 Keyboard focus on a cue row in the list, distinct from the playhead. The two are
 kept in step when the user jumps to a cue.

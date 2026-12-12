@@ -23,6 +23,7 @@ interface SubtitleShortcutsOptions {
     text?: string,
     durationHint?: number,
   ) => string | undefined;
+  trimSubtitleEndAtPlayheadAction?: (playheadSeconds: number) => void;
 }
 
 export function useSubtitleShortcuts({
@@ -38,6 +39,7 @@ export function useSubtitleShortcuts({
   undoSubtitles,
   redoSubtitles,
   addSubtitleAction,
+  trimSubtitleEndAtPlayheadAction,
 }: SubtitleShortcutsOptions) {
   useEffect(() => {
     const handlePlaybackKeys = (event: KeyboardEvent) => {
@@ -56,6 +58,27 @@ export function useSubtitleShortcuts({
       }
 
       if (event.defaultPrevented) {
+        return;
+      }
+
+      // Trim end to the playhead. Matching the produced character keeps the
+      // shortcut reachable through AltGr on layouts that need it for "]", and
+      // excludes "}" which Shift produces on US layouts.
+      if (event.key === "]") {
+        const activeElement = document.activeElement as HTMLElement | null;
+        if (
+          activeElement?.isContentEditable ||
+          activeElement?.closest('[role="dialog"], [role="alertdialog"]')
+        ) {
+          return;
+        }
+
+        if (!trimSubtitleEndAtPlayheadAction) {
+          return;
+        }
+
+        event.preventDefault();
+        trimSubtitleEndAtPlayheadAction(playbackTime);
         return;
       }
 
@@ -111,7 +134,13 @@ export function useSubtitleShortcuts({
     window.addEventListener("keydown", handlePlaybackKeys);
     return () => window.removeEventListener("keydown", handlePlaybackKeys);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- addSubtitleAction is stable; re-running on every change is unnecessary
-  }, [playbackTime, setEditingSubtitleUuid, setIsPlaying, subtitles]);
+  }, [
+    playbackTime,
+    setEditingSubtitleUuid,
+    setIsPlaying,
+    subtitles,
+    trimSubtitleEndAtPlayheadAction,
+  ]);
 
   useEffect(() => {
     const handleTrackSwitch = (event: KeyboardEvent) => {
