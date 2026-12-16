@@ -33,5 +33,13 @@ jobs:
 
       - run: npm run build
 
+      # Authenticated pull: anonymous Docker Hub pulls from shared GitHub runner
+      # IPs get throttled (429 "too many failed login attempts").
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
       - name: Build Docker image
         run: docker build -t subtitle-editor:ci -f Dockerfile.prod .
