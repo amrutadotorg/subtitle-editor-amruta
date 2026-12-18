@@ -3,7 +3,7 @@
 ## Setup
 
 ```bash
-nvm use              # Node 26 from .nvmrc (currently 26.15.0)
+nvm use              # Node 26 from .nvmrc (currently 26.15.1)
 npm ci               # not `npm install` — lockfile is authoritative
 ```
 

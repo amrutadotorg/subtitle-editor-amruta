@@ -19,10 +19,10 @@ CI resolves its Node version from `.nvmrc`, so a mismatch elsewhere surfaces lat
 
 | File                            | Holds                                         | Changes on                              |
 | ------------------------------- | --------------------------------------------- | --------------------------------------- |
-| `.nvmrc`                        | `26.15.0` (also CI's `node-version-file`)     | every bump                              |
+| `.nvmrc`                        | `26.15.1` (also CI's `node-version-file`)     | every bump                              |
 | `package.json` → `engines.node` | `>=26`                                        | major only                              |
-| `Dockerfile.prod`               | `FROM node:26.15.0-alpine` in **both** stages | every bump                              |
-| `Dockerfile.dev`                | `FROM node:26.15.0-alpine`                    | every bump                              |
+| `Dockerfile.prod`               | `FROM node:26.15.1-alpine` in **both** stages | every bump                              |
+| `Dockerfile.dev`                | `FROM node:26.15.1-alpine`                    | every bump                              |
 | `package.json` → `@types/node`  | `^26.6.6`                                     | major only (patch/minor via Dependabot) |
 | `Dockerfile.prod` builder       | `RUN npm install -g npm@12`                   | only if bundled npm must be overridden  |
 
@@ -32,7 +32,7 @@ Outside the repo, the host's nvm `default` alias must match: `.nvmrc` drives CI 
 
 ## Two update signals, two different actions
 
-**Dependabot `docker` PR** — the tag _string_ in the Dockerfiles changed (e.g. `26.13.0-alpine` → `26.15.0-alpine`). Merge, then deploy.
+**Dependabot `docker` PR** — the tag _string_ in the Dockerfiles changed (e.g. `26.13.0-alpine` → `26.15.1-alpine`). Merge, then deploy.
 
 **DIUN notification for `node:26-alpine`** — only the _digest_ of the floating tag changed. It fires both for a new Node release and for an upstream rebuild of the same version (Alpine patch, bundled npm). Check which:
 
