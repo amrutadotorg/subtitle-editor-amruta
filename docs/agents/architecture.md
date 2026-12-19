@@ -6,19 +6,19 @@ A browser-based SRT/VTT subtitle editor. Everything runs client-side after SSO v
 
 Version numbers drift — check `package.json` rather than trusting this table.
 
-| Layer       | Technology                                                                        |
-| ----------- | --------------------------------------------------------------------------------- |
-| Framework   | Next.js 16 App Router, standalone output, Turbopack in dev, webpack in build      |
-| UI          | React 19 + React Compiler (`reactCompiler: true`, intentional)                    |
-| Language    | TypeScript 6, strict                                                              |
-| Styling     | Tailwind CSS 4 (CSS-based config in `app/globals.css`), Radix colors, cva, `cn()` |
-| Components  | shadcn/ui New York + Radix primitives, `@tabler/icons-react`                      |
-| State       | Split React Contexts in `context/subtitle/`, custom hooks                         |
-| i18n        | next-intl, 13 locales, deep-merged fallback to English                            |
-| Media       | wavesurfer.js 7 + `@wavesurfer/react`, mp4box for MP4 parsing                     |
-| Tests       | Node test runner via `tsx`, Testing Library, jsdom                                |
-| Lint/format | ESLint 9 (core-web-vitals) + Biome 2 (formatter only)                             |
-| PWA         | `@ducanh2912/next-pwa`                                                            |
+| Layer       | Technology                                                                                                        |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| Framework   | Next.js 16 App Router, standalone output compiled with Bun 1.5 for production, Turbopack in dev, webpack in build |
+| UI          | React 19 + React Compiler (`reactCompiler: true`, intentional)                                                    |
+| Language    | TypeScript 6, strict                                                                                              |
+| Styling     | Tailwind CSS 4 (CSS-based config in `app/globals.css`), Radix colors, cva, `cn()`                                 |
+| Components  | shadcn/ui New York + Radix primitives, `@tabler/icons-react`                                                      |
+| State       | Split React Contexts in `context/subtitle/`, custom hooks                                                         |
+| i18n        | next-intl, 13 locales, deep-merged fallback to English                                                            |
+| Media       | wavesurfer.js 7 + `@wavesurfer/react`, mp4box for MP4 parsing                                                     |
+| Tests       | Node test runner via `tsx`, Testing Library, jsdom                                                                |
+| Lint/format | ESLint 9 (core-web-vitals) + Biome 2 (formatter only)                                                             |
+| PWA         | `@ducanh2912/next-pwa`                                                                                            |
 
 ## Layout
 
