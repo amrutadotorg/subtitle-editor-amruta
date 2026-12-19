@@ -3,8 +3,6 @@ interface NarrowScreenNoticeProps {
   title: string;
   description: string;
   minimum: string;
-  faqHref: string;
-  faqLabel: string;
   proceedLabel: string;
   onProceed: () => void;
 }
@@ -14,8 +12,6 @@ export function NarrowScreenNotice({
   title,
   description,
   minimum,
-  faqHref,
-  faqLabel,
   proceedLabel,
   onProceed,
 }: NarrowScreenNoticeProps) {
@@ -42,12 +38,6 @@ export function NarrowScreenNotice({
           >
             {proceedLabel}
           </button>
-          <a
-            href={faqHref}
-            className="inline-flex min-h-10 items-center justify-center rounded-xs border border-black px-4 text-sm font-medium text-black transition hover:bg-black hover:text-white"
-          >
-            {faqLabel}
-          </a>
         </div>
       </div>
     </section>

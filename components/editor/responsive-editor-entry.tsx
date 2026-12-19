@@ -22,8 +22,6 @@ interface NarrowScreenNoticeContent {
   title: string;
   description: string;
   minimum: string;
-  faqHref: string;
-  faqLabel: string;
   proceedLabel: string;
 }
 

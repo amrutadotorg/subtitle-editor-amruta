@@ -14,8 +14,6 @@ export default async function Home() {
         title: narrowScreen("title"),
         description: narrowScreen("description"),
         minimum: narrowScreen("minimum", { width: EDITOR_MIN_WIDTH_PX }),
-        faqHref: "/faq",
-        faqLabel: navigation("faq"),
         proceedLabel: narrowScreen("proceed"),
       }}
     />

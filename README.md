@@ -30,7 +30,7 @@ A fork of [subtitle-editor](https://github.com/laubonghaudoi/subtitle-editor) by
   - Subtitle and media files stay local in your browser; hosted infrastructure observability and Google tags may process standard operational or analytics metadata
 - Minimalist UX
 
-I talked about my design principles in the [FAQ](https://subtitle-editor.org/faq) and [this issue](https://github.com/laubonghaudoi/subtitle-editor/issues/11#issuecomment-3201949429).
+I talked about my design principles in [this issue](https://github.com/laubonghaudoi/subtitle-editor/issues/11#issuecomment-3201949429).
 
 ### Tech stacks
 
@@ -77,7 +77,7 @@ docker compose -f docker-compose-dev.yml --profile prod up
 
 ### Project Structure
 
-- `app/` – Next.js 16 routing, including the localized editor in `app/[locale]/` and static pages such as `app/faq`.
+- `app/` – Next.js 16 routing, including the localized editor in `app/[locale]/` and static pages such as `app/best-practices`.
 - `components/` – UI building blocks, with `components/ui/` holding shadcn-based primitives and domain widgets like `subtitle-list.tsx`.
 - `context/` – Global state, including the undoable subtitle store.
 - `hooks/` – Reusable client hooks (`use-undoable-state`, toast helpers).

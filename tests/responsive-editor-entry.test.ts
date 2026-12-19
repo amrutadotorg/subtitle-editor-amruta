@@ -19,8 +19,6 @@ const narrowScreenNotice = {
   description:
     "This editor is built for desktop-size screens. You can continue here, but video, timeline, and caption controls may be cramped or hard to use.",
   minimum: "Minimum recommended width: 1024px",
-  faqHref: "/faq",
-  faqLabel: "Frequently Asked Questions",
   proceedLabel: "Proceed anyway",
 };
 
