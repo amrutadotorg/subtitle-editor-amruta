@@ -2,14 +2,17 @@
 
 ## Dependabot
 
-`.github/dependabot.yml` — **monthly**, two ecosystems:
+`.github/dependabot.yml` — **monthly**, three ecosystems:
 
-| Ecosystem | Grouping                                                             |
-| --------- | -------------------------------------------------------------------- |
-| `npm`     | separate `patch` and `minor` groups; majors arrive as individual PRs |
-| `docker`  | one `docker` group, all patterns                                     |
+| Ecosystem        | Grouping                                                             |
+| ---------------- | -------------------------------------------------------------------- |
+| `npm`            | separate `patch` and `minor` groups; majors arrive as individual PRs |
+| `docker`         | one `docker` group, all patterns                                     |
+| `github-actions` | one `github-actions` group, all patterns                             |
 
 Open PR limit: 10.
+
+`github-actions` keeps `actions/checkout`, `actions/setup-node` and `docker/login-action` in `.github/workflows/ci.yml` current — action majors should be merged promptly rather than left open. Dependabot PRs use the repository's **Dependabot secrets** `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (same values as the Actions secrets): Actions secrets are not exposed to Dependabot-triggered workflows, so without the Dependabot copies `docker/login-action` fails with `Username and password required`.
 
 CI runs lint, format:check, test, knip, build **and** `docker build` on every Dependabot PR, so green CI means the update is safe to merge. After merging, deploy with the recipe in [deployment.md](deployment.md) (which includes `nvm use && npm ci` before rebuilding).
 
