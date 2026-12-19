@@ -54,7 +54,7 @@ Ignored by ESLint: `.next/`, `.vercel/`, `node_modules/`, `public/`, `tests/fixt
 
 ## knip
 
-`knip.json` ignores `scripts/icon/render.mjs` (invoked manually, not imported). When knip flags something, prefer deleting the dead export over adding an ignore.
+`knip.json` ignores `scripts/icon/render.mjs` (invoked manually, not imported) and `scripts/parity-smoke.mjs` (manual production image harness, see [testing.md](testing.md)). When knip flags something, prefer deleting the dead export over adding an ignore.
 
 ## CI parity
 

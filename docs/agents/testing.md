@@ -30,6 +30,35 @@ Use Testing Library with jsdom via the helpers in `tests/helpers/`. Component te
 
 If one of these fails, the fix is almost always in the source, not in the test. Loosening a guardrail requires an explicit decision (and, for the health route, it is already encoded).
 
+## Production image parity + smoke harness
+
+`scripts/parity-smoke.mjs` (manual, needs a running container; ignored by knip, runnable with Node) checks the built image against the production behavior contract: 34 parity checks plus a fixed 50-request smoke mode. It requires no dependencies beyond Node 26.
+
+```bash
+# Self-contained run using the repo fixtures mounted as the volumes
+docker run -d --name parity-check -p 127.0.0.1:31000:3000 \
+  -e NODE_ENV=production -e SSO_SALT=throwaway-test-secret \
+  -v "$PWD/scripts/fixtures/parity/captions:/app/captions:ro" \
+  -v "$PWD/scripts/fixtures/parity/shared:/app/shared_uploads:ro" \
+  subtitle-editor:prod
+SSO_SALT=throwaway-test-secret node scripts/parity-smoke.mjs http://127.0.0.1:31000 parity
+SSO_SALT=throwaway-test-secret node scripts/parity-smoke.mjs http://127.0.0.1:31000 smoke
+
+# Prod-like mounts: point the harness at the real files instead
+PARITY_CAPTIONS_FILE=Z2_RVbUP5fI.bg.vtt \
+PARITY_CAPTIONS_HOST_FILE=/home/admin/git/captions/Z2_RVbUP5fI.bg.vtt \
+PARITY_SHARED_FILE=357b1c52/Mt5SzUZAhXw.vtt \
+PARITY_SHARED_HOST_FILE=/home/admin/containers/subtitle-translator-sqlpage/uploads/357b1c52/Mt5SzUZAhXw.vtt \
+SSO_SALT=throwaway-test-secret node scripts/parity-smoke.mjs http://127.0.0.1:31000 parity out.json
+```
+
+Usage: `node scripts/parity-smoke.mjs <base-url> [parity|smoke] [out.json]`.
+
+- `SSO_SALT` (required) — throwaway test secret used to sign test SSO cookies; never the real secret.
+- `PARITY_VARIANT` — `compiled` (default, production image) or `baseline` (legacy Node image); selects the expected header defaults. `compiled` encodes the accepted decision 1B `Content-Type` deviation and fails on any other header difference (managed by the named check `known accepted deviation: API error Content-Type`).
+- `PARITY_CAPTIONS_FILE` / `PARITY_CAPTIONS_HOST_FILE` and `PARITY_SHARED_FILE` / `PARITY_SHARED_HOST_FILE` — request file names inside `/app/captions` and `/app/shared_uploads` plus host files compared byte-for-byte with API responses. Defaults are the repo fixtures in `scripts/fixtures/parity/`.
+- Parity pins the SSO redirect exactly to `307` and its `Location`, and asserts security headers, content types, redirect cookies, PWA manifest/service worker/offline and gzip.
+
 ## Pure logic first
 
 Business logic belongs in `lib/` as pure functions so it can be tested without a DOM (`subtitle-ordering`, `bulk-shift`, `find-replace-helpers`, `waveform-peaks-cache`). If you find yourself needing heavy mocking to test a component, that is a signal to extract the logic into `lib/` or a hook first.
