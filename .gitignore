@@ -47,9 +47,9 @@ next-env.d.ts
 # debug scripts
 scratch.js
 
-/public/sw.js
-/public/workbox-*.js
-/public/fallback-*.js
+# public/sw.js is the manually maintained tombstone for the retired
+# @ducanh2912/next-pwa worker; it is tracked until legacy clients are gone.
+# Legacy next-pwa output is no longer generated.
 
 # Superpowers brainstorming companion (local mockups)
 .superpowers/

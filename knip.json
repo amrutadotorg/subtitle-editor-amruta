@@ -1,7 +1,9 @@
 {
+  "entry": ["app/sw.ts"],
   "ignoreFiles": [
     "scripts/icon/render.mjs",
     "scripts/parity-smoke.mjs",
-    "scripts/parity/**"
+    "scripts/parity/**",
+    "public/sw.js"
   ]
 }

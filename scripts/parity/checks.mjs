@@ -8,6 +8,7 @@ import {
   EXPECTED_SECURITY_HEADERS,
   HTML_CONTENT_TYPE,
   MANIFEST_CONTENT_TYPE,
+  SERWIST_SW_CONTENT_TYPE,
   NEXT_INTL_REDIRECT_STATUS,
   NEXT_LOCALE_COOKIE,
   SSO_REDIRECT_STATUS,
@@ -16,13 +17,14 @@ import {
   apiExpectedHeaders,
   compareResponseHeaders,
   editorHtmlHeaders,
+  legacyTombstoneHeaders,
   expectedStaticContentType,
   hashedAssetHeaders,
   manifestHeaders,
   nextLocaleRedirectHeaders,
   publicHtmlHeaders,
   redirectLoginHeaders,
-  serviceWorkerHeaders,
+  serwistSwHeaders,
 } from "./expected.mjs";
 import { headersFromFetch } from "./http.mjs";
 
@@ -595,53 +597,62 @@ export function createParityRunner(config, http) {
 
   async function checkPwa(publicRecords) {
     const evidence = {};
-    const swRecord = await fetchRecord("/sw.js");
+    const swRecord = await fetchRecord("/serwist/sw.js");
     const swText = swRecord.body.toString("utf8");
     const swContentType = singleHeaderValue(swRecord.headers, "content-type");
-    observeHeaders("pwa /sw.js", swRecord.headers);
-    const swHeaderCheck = responseHeaderCheck(swRecord, serviceWorkerHeaders());
-    const workboxMatch = swText.match(/workbox-[a-f0-9]+/);
-    evidence["/sw.js"] = {
+    observeHeaders("pwa /serwist/sw.js", swRecord.headers);
+    const swHeaderCheck = responseHeaderCheck(swRecord, serwistSwHeaders());
+    evidence["/serwist/sw.js"] = {
       status: swRecord.status,
       contentType: swContentType,
       bytes: swText.length,
-      hasWorkboxImport: /workbox-[a-f0-9]+/.test(swText),
+      hasSerwist: /serwist/i.test(swText),
+      hasPrecache: /precache/i.test(swText),
+      hasOfflineFallback: swText.includes("/offline"),
       headerMismatches: swHeaderCheck.mismatches,
     };
     check(
-      "service worker /sw.js -> 200",
+      "service worker /serwist/sw.js -> 200",
       swRecord.status === 200 &&
-        swContentType === SW_CONTENT_TYPE &&
-        swText.length > 100 &&
+        swContentType === SERWIST_SW_CONTENT_TYPE &&
+        swText.length > 1000 &&
+        evidence["/serwist/sw.js"].hasSerwist &&
+        evidence["/serwist/sw.js"].hasPrecache &&
+        evidence["/serwist/sw.js"].hasOfflineFallback &&
         swHeaderCheck.ok,
+      evidence["/serwist/sw.js"],
+    );
+    const tombstoneRecord = await fetchRecord("/sw.js");
+    const tombstoneText = tombstoneRecord.body.toString("utf8");
+    const tombstoneContentType = singleHeaderValue(
+      tombstoneRecord.headers,
+      "content-type",
+    );
+    observeHeaders("pwa /sw.js", tombstoneRecord.headers);
+    const tombstoneHeaderCheck = responseHeaderCheck(
+      tombstoneRecord,
+      legacyTombstoneHeaders(),
+    );
+    evidence["/sw.js"] = {
+      status: tombstoneRecord.status,
+      contentType: tombstoneContentType,
+      bytes: tombstoneText.length,
+      unregisters: tombstoneText.includes("registration.unregister"),
+      clearsCaches: tombstoneText.includes("caches.delete"),
+      hasWorkbox: /workbox/i.test(tombstoneText),
+      headerMismatches: tombstoneHeaderCheck.mismatches,
+    };
+    check(
+      "legacy tombstone /sw.js -> 200",
+      tombstoneRecord.status === 200 &&
+        tombstoneContentType === SW_CONTENT_TYPE &&
+        tombstoneText.length > 100 &&
+        evidence["/sw.js"].unregisters &&
+        evidence["/sw.js"].clearsCaches &&
+        !evidence["/sw.js"].hasWorkbox &&
+        tombstoneHeaderCheck.ok,
       evidence["/sw.js"],
     );
-    if (workboxMatch) {
-      const wbPath = `/${workboxMatch[0]}.js`;
-      const wbRecord = await fetchRecord(wbPath);
-      const wbContentType = singleHeaderValue(wbRecord.headers, "content-type");
-      observeHeaders(`pwa ${wbPath}`, wbRecord.headers);
-      const wbHeaderCheck = responseHeaderCheck(
-        wbRecord,
-        serviceWorkerHeaders(),
-      );
-      evidence.workbox = {
-        path: wbPath,
-        status: wbRecord.status,
-        contentType: wbContentType,
-        bytes: wbRecord.body.length,
-        headerMismatches: wbHeaderCheck.mismatches,
-      };
-      check(
-        `workbox asset ${workboxMatch[0]}.js -> 200`,
-        wbRecord.status === 200 &&
-          wbRecord.body.length > 100 &&
-          wbHeaderCheck.ok,
-        evidence.workbox,
-      );
-    } else {
-      check("workbox asset referenced by sw.js", false, evidence["/sw.js"]);
-    }
     const { record: offRecord, text: offText } = publicRecords["/offline"];
     const offContentType = singleHeaderValue(offRecord.headers, "content-type");
     evidence["/offline"] = {

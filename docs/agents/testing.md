@@ -32,7 +32,7 @@ If one of these fails, the fix is almost always in the source, not in the test. 
 
 ## Production image parity + smoke harness
 
-`scripts/parity-smoke.mjs` (manual, needs a running container; entry point ignored by knip along with its `scripts/parity/*.mjs` helpers, runnable with Node) checks the built image against the production behavior contract: 37 parity checks (35 when `PARITY_FIXTURE_ERRORS=0` omits the two fixture-only 500 checks against real volumes) plus a fixed 50-request smoke mode. It requires no dependencies beyond Node 26.
+`scripts/parity-smoke.mjs` (manual, needs a running container; entry point ignored by knip along with its `scripts/parity/*.mjs` helpers, runnable with Node) checks the built image against the production behavior contract: 37 parity checks (35 when `PARITY_FIXTURE_ERRORS=0` omits the two fixture-only 500 checks against real volumes) plus a fixed 55-request smoke mode. It requires no dependencies beyond Node 26.
 
 ```bash
 # Self-contained run using the repo fixtures mounted as the volumes
@@ -59,7 +59,7 @@ Usage: `node scripts/parity-smoke.mjs <base-url> [parity|smoke] [out.json]`. Rea
 - `PARITY_VARIANT` — `compiled` (default, production image) or `baseline` (legacy Node image); selects the pinned expected values. `compiled` encodes the accepted decision 1B runtime-default `Content-Type` deviations (JSON errors `application/json;charset=utf-8`; health 200 and plain 400/403/404/500 have no `Content-Type`; compiled plain responses also omit gzip/`Content-Encoding` and `Accept-Encoding` from `Vary`). The named check `known accepted deviation: API Content-Type defaults` verifies exact values and expected kind counts; all other headers are pinned per response and any added/missing/changed header fails.
 - `PARITY_CAPTIONS_FILE` / `PARITY_CAPTIONS_HOST_FILE` and `PARITY_SHARED_FILE` / `PARITY_SHARED_HOST_FILE` — request file names inside `/app/captions` and `/app/shared_uploads` plus host files compared byte-for-byte with API responses. Defaults are the repo fixtures in `scripts/fixtures/parity/`.
 - `PARITY_FIXTURE_ERRORS` — `1` (default) includes the two deterministic 500 checks, which rely on repo fixture directories `trigger500.en.vtt` and `trigger500.vtt` mounted in the default fixtures. Set `0` for real production volumes that do not contain those directories (35 checks instead of 37).
-- Parity pins the SSO redirect exactly to `307` and its `Location`, checks complete response header sets (only `date`/`etag`/`last-modified` shape, exact body-length `content-length`, and normalized `link` origin/build font hashes are dynamic), security headers on every checked response, content types, redirect cookies, PWA manifest/service worker/offline and gzip. Both APIs cover 401/400/404/500/200, plus traversal rejection (exact 400/body) and 403 on `/api/load-shared` via a leading-slash filename; `/api/load-captions` 403 is unreachable under its filename regex.
+- Parity pins the SSO redirect exactly to `307` and its `Location`, checks complete response header sets (only `date`/`etag`/`last-modified` shape, exact body-length `content-length`, and normalized `link` origin/build font hashes are dynamic), security headers on every checked response, content types, redirect cookies, PWA manifest, `/serwist/sw.js`, legacy `/sw.js` tombstone, `/offline` and gzip. Both APIs cover 401/400/404/500/200, plus traversal rejection (exact 400/body) and 403 on `/api/load-shared` via a leading-slash filename; `/api/load-captions` 403 is unreachable under its filename regex.
 
 ## Pure logic first
 

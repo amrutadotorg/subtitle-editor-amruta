@@ -5,8 +5,8 @@
 - Run the full [verification workflow](local-workflow.md#verification-order-mandatory) locally before pushing.
 - **Atomic commits**: one logical change per commit. Mixed "refactor + feature + deps" commits are hard to revert.
 - Do not force-push `main` or rewrite published history.
-- `git add -A` is allowed but review `git status` first — generated files (`public/sw.js`, `.next/`) and local scratch files are easy to sweep in.
-- Commit messages follow the existing style: `type(scope): summary` — e.g. `fix(pwa): build with webpack so next-pwa generates the service worker`, `chore(deps): Node 26.13.1 (security release)`, `refactor(app-header): move the action button blue into a CSS token`.
+- `git add -A` is allowed but review `git status` first — generated files (`.next/`, `tsconfig.tsbuildinfo`) and local scratch files are easy to sweep in. `public/sw.js` is a tracked tombstone, not generated output.
+- Commit messages follow the existing style: `type(scope): summary` — e.g. `fix(pwa): migrate service worker from next-pwa to @serwist/turbopack`, `chore(deps): Node 26.13.1 (security release)`, `refactor(app-header): move the action button blue into a CSS token`.
 
 ## Before opening a PR
 

@@ -14,6 +14,7 @@ export const NEXT_LOCALE_COOKIE = (locale) =>
 export const HTML_CONTENT_TYPE = "text/html; charset=utf-8";
 export const MANIFEST_CONTENT_TYPE = "application/json; charset=UTF-8";
 export const SW_CONTENT_TYPE = "application/javascript; charset=UTF-8";
+export const SERWIST_SW_CONTENT_TYPE = "application/javascript";
 export const VTT_CONTENT_TYPE = "text/vtt; charset=utf-8";
 export const STATIC_CONTENT_TYPES = {
   css: "text/css; charset=UTF-8",
@@ -211,16 +212,29 @@ export function manifestHeaders() {
   };
 }
 
-export function serviceWorkerHeaders() {
+export function legacyTombstoneHeaders() {
   return {
-    ...chunkyBase(),
+    ...CONNECTION_HEADERS,
     "accept-ranges": "bytes",
     "cache-control": "public, max-age=0",
-    "content-encoding": "gzip",
+    "content-length": BODY_LENGTH_TOKEN,
     "content-type": SW_CONTENT_TYPE,
+    date: HTTP_DATE_TOKEN,
     etag: ETAG_TOKEN,
     "last-modified": HTTP_DATE_TOKEN,
     vary: "Accept-Encoding",
+  };
+}
+
+export function serwistSwHeaders() {
+  return {
+    ...chunkyBase(),
+    "cache-control": "s-maxage=31536000",
+    "content-encoding": "gzip",
+    "content-type": SERWIST_SW_CONTENT_TYPE,
+    "service-worker-allowed": "/",
+    vary: VARY_NEXT_ROUTER_ENCODING,
+    "x-nextjs-cache": "HIT",
   };
 }
 

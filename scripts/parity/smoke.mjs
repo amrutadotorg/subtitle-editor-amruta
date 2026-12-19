@@ -33,6 +33,7 @@ export async function runSmoke(config, http) {
       { cookie: http.validCookie },
       200,
     ],
+    ["/serwist/sw.js", {}, 200],
     ["/sw.js", {}, 200],
     [assetPath, {}, 200],
   ];
@@ -52,7 +53,7 @@ export async function runSmoke(config, http) {
     return errors;
   };
 
-  // 5 cycles x 10 requests = 50 requests.
+  // 5 cycles x 11 requests = 55 requests.
   const started = Date.now();
   let errors = 0;
   for (let cycle = 0; cycle < 5; cycle++) {
@@ -60,9 +61,9 @@ export async function runSmoke(config, http) {
   }
   const durationMs = Date.now() - started;
   const summary = {
-    requests: 50,
+    requests: 55,
     cycles: 5,
-    uniquePerCycle: 10,
+    uniquePerCycle: 11,
     assetPath,
     durationMs,
     errors,

@@ -12,15 +12,15 @@ This file is the entry point. Read it fully; open a linked file only when your t
 
 ## Commands
 
-| Command                | What it really is                                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Next dev **with Turbopack**                                                                          |
-| `npm run build`        | **`next build --webpack`** — deliberate, do not "modernise" it ([why](docs/agents/build-and-pwa.md)) |
-| `npm run test`         | `tsx --test tests/**/*.test.ts` — Node test runner, not Jest/Vitest                                  |
-| `npm run lint`         | ESLint with `--max-warnings=0`                                                                       |
-| `npm run format`       | Biome **formatter only** — ESLint owns linting                                                       |
-| `npm run format:check` | Same check CI runs (no writes)                                                                       |
-| `npm run knip`         | Unused files, exports, dependencies                                                                  |
+| Command                | What it really is                                                               |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev`          | Next dev **with Turbopack**                                                     |
+| `npm run build`        | `next build` — Turbopack (see [build-and-pwa.md](docs/agents/build-and-pwa.md)) |
+| `npm run test`         | `tsx --test tests/**/*.test.ts` — Node test runner, not Jest/Vitest             |
+| `npm run lint`         | ESLint with `--max-warnings=0`                                                  |
+| `npm run format`       | Biome **formatter only** — ESLint owns linting                                  |
+| `npm run format:check` | Same check CI runs (no writes)                                                  |
+| `npm run knip`         | Unused files, exports, dependencies                                             |
 
 ## Before you call a change done
 
@@ -37,7 +37,7 @@ npm run lint && npm run format:check && npm run test && npm run knip && npm run 
 
 - Every `app/api/**/route.ts` is wrapped in `withApiAuth()` from `@/lib/sso` — **except `app/api/health/route.ts`**, which must stay public for the Docker healthcheck. `tests/api-guardrail.test.ts` enforces this.
 - Any filesystem path derived from request input goes through `resolveSafePath()` from `@/lib/safe-path`.
-- Never edit or commit generated state: `.next/`, `public/sw.js`, `public/workbox-*.js`, `public/fallback-*.js`, `tsconfig.tsbuildinfo`. Full list: [architecture.md § Do not touch](docs/agents/architecture.md#do-not-touch).
+- Never edit or commit generated state: `.next/`, `tsconfig.tsbuildinfo`. `public/sw.js` is a deliberate tracked tombstone for retired next-pwa clients — see [build-and-pwa.md](docs/agents/build-and-pwa.md). Full list: [architecture.md § Do not touch](docs/agents/architecture.md#do-not-touch).
 - Keep `reactCompiler: true` in `next.config.ts` and `connect-src 'self' blob:` in the CSP — removing the latter silently breaks waveform rendering.
 
 ## Where to look next
@@ -50,7 +50,7 @@ npm run lint && npm run format:check && npm run test && npm run knip && npm run 
 | SSO, API auth, path traversal, CSP, public pages    | [security.md](docs/agents/security.md)                           |
 | Tests, fixtures, guardrail suites                   | [testing.md](docs/agents/testing.md)                             |
 | Env, scripts, ESLint/Biome split, CI                | [local-workflow.md](docs/agents/local-workflow.md)               |
-| Webpack build, service worker, nginx caching        | [build-and-pwa.md](docs/agents/build-and-pwa.md)                 |
+| Turbopack build, service worker, nginx caching      | [build-and-pwa.md](docs/agents/build-and-pwa.md)                 |
 | Docker dev/prod, deploy, nginx reload, CF purge     | [deployment.md](docs/agents/deployment.md)                       |
 | Dependabot, Node pins, DIUN, npm audit, overrides   | [dependencies.md](docs/agents/dependencies.md)                   |
 | Branching, commits, PRs                             | [git-workflow.md](docs/agents/git-workflow.md)                   |

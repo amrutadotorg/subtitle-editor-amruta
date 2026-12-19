@@ -1,22 +1,9 @@
 import type { NextConfig } from "next";
-import withPWAInit, { runtimeCaching } from "@ducanh2912/next-pwa";
+import { withSerwist } from "@serwist/turbopack";
 
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
-const withPWA = withPWAInit({
-  dest: "public",
-  disable: process.env.NODE_ENV === "development",
-  register: false,
-  fallbacks: {
-    document: "/offline",
-  },
-  workboxOptions: {
-    exclude: [/middleware-manifest\.json$/],
-    runtimeCaching,
-    skipWaiting: true,
-  },
-});
 
 const cspHeader = `
   default-src 'self';
@@ -68,4 +55,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPWA(withNextIntl(nextConfig));
+export default withSerwist(withNextIntl(nextConfig));

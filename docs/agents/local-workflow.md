@@ -14,7 +14,7 @@ npm ci               # not `npm install` — lockfile is authoritative
 | Script         | Command behind it                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------- |
 | `dev`          | `next dev --turbopack`                                                                   |
-| `build`        | `next build --webpack` (see [build-and-pwa.md](build-and-pwa.md))                        |
+| `build`        | `next build` — Turbopack (see [build-and-pwa.md](build-and-pwa.md))                      |
 | `start`        | `next start` — only meaningful after `build`, and normally superseded by the Docker path |
 | `lint`         | `eslint --max-warnings=0 .`                                                              |
 | `format`       | `biome format --write .`                                                                 |
@@ -54,7 +54,7 @@ Ignored by ESLint: `.next/`, `.vercel/`, `node_modules/`, `public/`, `tests/fixt
 
 ## knip
 
-`knip.json` ignores `scripts/icon/render.mjs` and the manual production image harness (`scripts/parity-smoke.mjs` plus its `scripts/parity/**` helpers, see [testing.md](testing.md)). When knip flags something, prefer deleting the dead export over adding an ignore.
+`knip.json` treats `app/sw.ts` as an entry (Serwist bundles the service worker outside the React import graph) and ignores `scripts/icon/render.mjs`, the manual production image harness (`scripts/parity-smoke.mjs` plus its `scripts/parity/**` helpers, see [testing.md](testing.md)), and the static tombstone `public/sw.js`. When knip flags something, prefer deleting the dead export over adding an ignore.
 
 ## CI parity
 

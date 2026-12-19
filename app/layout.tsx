@@ -1,6 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import AnalyticsLoader from "@/components/analytics-loader";
-import ServiceWorkerRegister from "@/components/service-worker-register";
+import { SerwistProvider } from "@serwist/turbopack/react";
 import { Toaster } from "@/components/ui/toaster";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -95,12 +95,16 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main id="main-content" className="min-h-screen">
-            {children}
-          </main>
-          <Toaster />
-          <ServiceWorkerRegister />
-          <AnalyticsLoader />
+          <SerwistProvider
+            swUrl="/serwist/sw.js"
+            disable={process.env.NODE_ENV === "development"}
+          >
+            <main id="main-content" className="min-h-screen">
+              {children}
+            </main>
+            <Toaster />
+            <AnalyticsLoader />
+          </SerwistProvider>
         </ThemeProvider>
       </body>
     </html>

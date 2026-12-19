@@ -42,7 +42,7 @@ uv run --project ~/SCRIPTS/py_amr -m waf.purge_cache --host subtitle-editor.amru
 
 | Stage    | Base                        | What it does                                                                                                                                      |
 | -------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| builder  | `node:26.15.1-alpine`       | `npm ci` + `npm run build` (`next build --webpack`, standalone output)                                                                            |
+| builder  | `node:26.15.1-alpine`       | `npm ci` + `npm run build` (`next build`, Turbopack standalone output)                                                                            |
 | compiler | `oven/bun:1.5-alpine`       | `bun compile ./server.js ".next/server/**/*.js" --asset .next --asset public` → `/stage/server`                                                   |
 | runner   | `alpine:3.22` + `libstdc++` | copies only `/app/server`; no Node, no `node_modules`, no `.next`/`public` on disk; `/app/captions` and `/app/shared_uploads` are runtime volumes |
 
@@ -84,13 +84,13 @@ docker image inspect --format '{{.Size}}' subtitle-editor:prod
 
 ## Post-deploy verification
 
-For a local image check before deploying, run the parity/smoke harness described in [testing.md](testing.md). After deploying, verify `/api/health`, the editor page, a hashed `/_next/static` asset, the PWA manifest/service worker and both subtitle APIs (no 404 on existing files).
+For a local image check before deploying, run the parity/smoke harness described in [testing.md](testing.md). After deploying, verify `/api/health`, the editor page, a hashed `/_next/static` asset, `/serwist/sw.js`, the legacy `/sw.js` tombstone, the PWA manifest and both subtitle APIs (no 404 on existing files).
 
 ## nginx
 
 - Config: `~/containers/nginx/sites/subtitle-editor.amruta.org.conf`
 - Applies: validate + reload as shown above.
-- Serves the service worker and manifest with `no-cache, no-store` (see [build-and-pwa.md](build-and-pwa.md)).
+- Serves `/serwist/sw.js`, legacy tombstone `/sw.js`, and `manifest.json` with `no-cache, no-store` (see [build-and-pwa.md](build-and-pwa.md)).
 
 ## Hard refresh
 
