@@ -29,7 +29,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
-audit.log
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -43,9 +42,6 @@ audit.log
 *.tsbuildinfo
 next-env.d.ts
 .aider*
-
-# debug scripts
-scratch.js
 
 # public/sw.js is the manually maintained tombstone for the retired
 # @ducanh2912/next-pwa worker; it is tracked until legacy clients are gone.
