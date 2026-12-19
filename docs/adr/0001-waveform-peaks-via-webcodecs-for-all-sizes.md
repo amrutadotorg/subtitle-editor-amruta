@@ -10,13 +10,13 @@ WaveSurfer decodes a local file itself with Web Audio `decodeAudioData`, which
 reports no progress at all — the waveform area could only show an indeterminate
 spinner. For a 40–90 MB video that wait is several seconds, so the user cannot
 tell whether the page is working or stuck. `lib/audio-peaks.ts` already decoded
-`.mp4/.m4a/.mov` with mp4box + WebCodecs `AudioDecoder` and reported a real
+`.mp4/.m4a/.m4v/.mov` with mp4box + WebCodecs `AudioDecoder` and reported a real
 percentage, but a 100 MB size gate restricted it to large files, where the
 spinner is slow enough to need it.
 
 ## Decision
 
-Every `.mp4/.m4a/.mov` file, regardless of size, gets its peaks from
+Every `.mp4/.m4a/.m4v/.mov` file, regardless of size, gets its peaks from
 `extractPeaks`; the routing lives in `lib/peaks-source.ts` (`getPeaksSource`).
 The IndexedDB peaks cache applies to all sizes, so reopening a file renders the
 waveform instantly. When extraction fails — non-AAC audio (AC-3/Opus in an MP4),

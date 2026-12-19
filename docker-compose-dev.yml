@@ -20,8 +20,11 @@ services:
       dockerfile: Dockerfile.prod
     ports:
       - "3001:3000"
+    env_file:
+      - .env.local
     volumes:
       - /home/admin/git/captions:/app/captions:ro
+      - ../subtitle-translator-sqlpage/uploads:/app/shared_uploads:ro
     environment:
       - NODE_ENV=production
     profiles: [prod]

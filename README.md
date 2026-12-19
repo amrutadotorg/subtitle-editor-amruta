@@ -69,10 +69,10 @@ npm run start
 
 ```bash
 # Development (hot reload, port 3000)
-docker compose --profile dev up
+docker compose -f docker-compose-dev.yml --profile dev up
 
 # Production (built image, port 3001)
-docker compose --profile prod up
+docker compose -f docker-compose-dev.yml --profile prod up
 ```
 
 ### Project Structure

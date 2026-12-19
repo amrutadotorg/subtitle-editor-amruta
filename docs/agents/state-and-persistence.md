@@ -33,7 +33,7 @@ Global state is split across **six React contexts** in `context/subtitle/` so th
 
 ## Waveform peaks cache
 
-For local media in the extractor-supported family (`.mp4`, `.m4a`, `.mov`) at
+For local media in the extractor-supported family (`.mp4`, `.m4a`, `.m4v`, `.mov`) at
 any size:
 
 - IndexedDB database `subtitle-editor-waveform-cache`, store `peaks`.
