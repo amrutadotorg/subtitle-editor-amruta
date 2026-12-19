@@ -21,7 +21,7 @@ COPY --from=builder /app/public ./public
 RUN bun --version && bun compile ./server.js ".next/server/**/*.js" --asset .next --asset public
 
 # ---- runner ----
-FROM alpine:3.22 AS runner
+FROM alpine:3.25 AS runner
 
 # The compiled binary links musl plus libstdc++.so.6 / libgcc_s.so.1.
 RUN apk add --no-cache libstdc++
