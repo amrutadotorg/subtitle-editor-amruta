@@ -34,6 +34,8 @@ globalThis.HTMLElement = window.HTMLElement;
 globalThis.Node = window.Node;
 globalThis.Element = window.Element;
 globalThis.SVGElement = window.SVGElement;
+globalThis.EventTarget = window.EventTarget;
+globalThis.Event = window.Event;
 globalThis.HTMLFormElement = window.HTMLFormElement;
 globalThis.MutationObserver =
   window.MutationObserver ??
