@@ -190,7 +190,8 @@
     "clear": "清除自动保存",
     "noAutosave": "无自动保存",
     "clearedTitle": "自动保存已清除",
-    "clearedDescription": "已从此浏览器中移除本地自动保存快照。"
+    "clearedDescription": "已从此浏览器中移除本地自动保存快照。",
+    "resumeMarker": "你上次工作到的位置"
   },
   "subtitle": {
     "newSubtitle": "新字幕",

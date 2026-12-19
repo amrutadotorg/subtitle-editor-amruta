@@ -190,7 +190,8 @@
     "clear": "Borrar guardado automático",
     "noAutosave": "Sin guardado automático",
     "clearedTitle": "Guardado automático eliminado",
-    "clearedDescription": "Se eliminó la instantánea de guardado automático de este navegador."
+    "clearedDescription": "Se eliminó la instantánea de guardado automático de este navegador.",
+    "resumeMarker": "Último lugar donde trabajaste"
   },
   "subtitle": {
     "newSubtitle": "Nuevo subtítulo",

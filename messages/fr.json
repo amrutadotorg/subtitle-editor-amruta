@@ -190,7 +190,8 @@
     "clear": "Effacer l'enregistrement automatique",
     "noAutosave": "Pas d'enregistrement automatique",
     "clearedTitle": "Enregistrement automatique effacé",
-    "clearedDescription": "L'instantané d'enregistrement automatique a été supprimé de ce navigateur."
+    "clearedDescription": "L'instantané d'enregistrement automatique a été supprimé de ce navigateur.",
+    "resumeMarker": "Dernier endroit où vous avez travaillé"
   },
   "subtitle": {
     "newSubtitle": "Nouveau sous-titre",

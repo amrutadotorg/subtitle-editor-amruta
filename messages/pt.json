@@ -190,7 +190,8 @@
     "clear": "Limpar salvamento automático",
     "noAutosave": "Sem salvamento automático",
     "clearedTitle": "Salvamento automático limpo",
-    "clearedDescription": "O snapshot de salvamento automático local foi removido deste navegador."
+    "clearedDescription": "O snapshot de salvamento automático local foi removido deste navegador.",
+    "resumeMarker": "Último lugar onde você trabalhou"
   },
   "subtitle": {
     "newSubtitle": "Nova legenda",
