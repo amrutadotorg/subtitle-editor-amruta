@@ -9,20 +9,34 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
+# ---- Bun AOT compile ----
+FROM oven/bun:1.5-alpine AS compiler
+
+WORKDIR /stage
+
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+
+RUN bun --version && bun compile ./server.js ".next/server/**/*.js" --asset .next --asset public
+
 # ---- runner ----
-FROM node:26.15.1-alpine AS runner
+FROM alpine:3.22 AS runner
+
+# The compiled binary links musl plus libstdc++.so.6 / libgcc_s.so.1.
+RUN apk add --no-cache libstdc++
 
 WORKDIR /app
 ENV NODE_ENV=production
 
-# Next.js standalone output
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
+# Only the compiled executable; .next (incl. .next/static) and public are
+# embedded via --asset. /app/captions and /app/shared_uploads remain external
+# read-only volumes.
+COPY --from=compiler /stage/server ./server
 
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
   CMD wget --no-verbose --tries=1 --spider "http://$(hostname):3000/api/health" || exit 1
 
-CMD ["node", "server.js"]
+CMD ["/app/server"]
