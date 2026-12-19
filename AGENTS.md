@@ -7,7 +7,7 @@ This file is the entry point. Read it fully; open a linked file only when your t
 ## Ground rules
 
 - **Package manager: npm.** `package-lock.json` is authoritative — use `npm ci`, never yarn/pnpm.
-- **Node 26** (`.nvmrc` → `26.15.1`). Run `nvm use` before anything else.
+- **Node 26** (`.nvmrc` → `26.15.1`) + **Bun 1.5.0** for native `bun fmt`/`bun lint`/`bun check`/`bun test`. Run `nvm use` before anything else.
 - **Local env:** `.env.local` must contain `SSO_SALT` (HMAC secret for the SSO cookie). Nothing else is required.
 
 ## Commands
@@ -28,7 +28,7 @@ Every change, no exceptions — CI runs the same steps in the same order:
 
 ```bash
 npm run format        # only if you touched formatting; then:
-npm run lint && npm run format:check && npm run test && npm run knip && npm run build
+npm run lint && npm run format:check && npm run typecheck && npm run test && npm run knip && npm run build
 ```
 
 `npm run build` is mandatory, not "for UI changes only" — it type-checks Next's generated route types, which `tsc` never sees. Details and CI parity: [local-workflow.md](docs/agents/local-workflow.md).
@@ -49,7 +49,7 @@ npm run lint && npm run format:check && npm run test && npm run knip && npm run 
 | Contexts, undo/redo, autosave, IndexedDB caches     | [state-and-persistence.md](docs/agents/state-and-persistence.md) |
 | SSO, API auth, path traversal, CSP, public pages    | [security.md](docs/agents/security.md)                           |
 | Tests, fixtures, guardrail suites                   | [testing.md](docs/agents/testing.md)                             |
-| Env, scripts, ESLint/Biome split, CI                | [local-workflow.md](docs/agents/local-workflow.md)               |
+| Env, scripts, Bun toolchain, CI                     | [local-workflow.md](docs/agents/local-workflow.md)               |
 | Turbopack build, service worker, nginx caching      | [build-and-pwa.md](docs/agents/build-and-pwa.md)                 |
 | Docker dev/prod, deploy, nginx reload, CF purge     | [deployment.md](docs/agents/deployment.md)                       |
 | Dependabot, Node pins, DIUN, npm audit, overrides   | [dependencies.md](docs/agents/dependencies.md)                   |

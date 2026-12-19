@@ -13,7 +13,6 @@ import {
   NEXT_LOCALE_COOKIE,
   SSO_REDIRECT_STATUS,
   SW_CONTENT_TYPE,
-  VTT_CONTENT_TYPE,
   apiExpectedHeaders,
   compareResponseHeaders,
   editorHtmlHeaders,
@@ -206,7 +205,9 @@ export function createParityRunner(config, http) {
     let manJson = null;
     try {
       manJson = JSON.parse(manText);
-    } catch {}
+    } catch {
+      // Invalid JSON is reported by the manifest check below.
+    }
     evidence["/manifest.json"] = {
       status: manRecord.status,
       contentType: manContentType,
@@ -710,7 +711,9 @@ export function createParityRunner(config, http) {
       if (isGzip) {
         try {
           decodedLen = zlib.gunzipSync(raw.body).length;
-        } catch {}
+        } catch {
+          // Leave decodedLen null when the body is not gzip.
+        }
       }
       evidence[name] = {
         status: raw.status,

@@ -135,7 +135,7 @@ test("Shift-produced brackets and focused inputs are ignored", () => {
   pressKey("{");
   pressKey("}");
 
-  const input = focusElement(document.createElement("input"));
+  focusElement(document.createElement("input"));
   pressKey(SHORTCUT_KEYS.setStart);
 
   assert.deepEqual(calls, []);

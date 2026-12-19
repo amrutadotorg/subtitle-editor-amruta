@@ -9,10 +9,11 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --max-warnings=0 .",
-    "format": "biome format --write .",
-    "format:check": "biome check --linter-enabled=false --formatter-enabled=true .",
-    "test": "tsx --test tests/**/*.test.ts",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
+    "test": "bun test --parallel",
+    "typecheck": "bun check",
     "knip": "knip"
   },
   "dependencies": {
@@ -43,7 +44,6 @@
     "wavesurfer.js": "^7.12.6"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.12",
     "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/react": "^16.3.2",
@@ -52,17 +52,13 @@
     "@types/react-dom": "19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.17.0",
-    "eslint-config-next": "^16.4.6",
     "fake-indexeddb": "^6.2.8",
-    "globals": "^17.5.0",
     "jsdom": "^30.1.3",
     "knip": "^6.27.0",
     "postcss": "^8.5.10",
     "postcss-load-config": "^6.0.1",
     "serwist": "^9.6.0",
     "tailwindcss": "^4.2.2",
-    "tsx": "^4.21.0",
     "tw-animate-css": "^1.5.0",
     "typescript": "^6.0.3"
   },

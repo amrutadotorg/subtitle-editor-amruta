@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 // ---------------------------------------------------------------------------
 
 const CAPTION_FILE_RE =
-  /^[a-zA-Z0-9_\-]+\.[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]+)*\.vtt$/;
+  /^[a-zA-Z0-9_-]+\.[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]+)*\.vtt$/;
 
 function isValidCaptionFile(name: string): boolean {
   return CAPTION_FILE_RE.test(name) && !name.includes("..");
@@ -92,7 +92,6 @@ test("rejects lang subtag without base", () => {
 
 test("path.resolve stays within baseDir with trailing slash", () => {
   const baseDir = "/app/captions/";
-  const filePath = "/app/captions/../../etc/passwd";
   const resolved = require("node:path").resolve(baseDir, "../../etc/passwd");
   assert.ok(!resolved.startsWith(baseDir));
 });

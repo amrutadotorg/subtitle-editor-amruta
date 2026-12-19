@@ -15,7 +15,7 @@ export const GET = withApiAuth(async (request: NextRequest) => {
   // Walidacja: format {id}.{lang}.vtt
   // Lang może być 2-3 litery + opcjonalny subtag (np. zh-TW, pt-BR, yue)
   if (
-    !/^[a-zA-Z0-9_\-]+\.[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]+)*\.vtt$/.test(fileName) ||
+    !/^[a-zA-Z0-9_-]+\.[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]+)*\.vtt$/.test(fileName) ||
     fileName.includes("..")
   ) {
     return new NextResponse("Invalid file name format", { status: 400 });

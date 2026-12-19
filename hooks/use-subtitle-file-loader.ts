@@ -104,7 +104,7 @@ export const useSubtitleFileLoader = ({
         shouldJumpToFirstRef.current = true;
       }
 
-      let resultTrackId: string | null = null;
+      let resultTrackId: string | null;
 
       if (options?.trackId) {
         resultTrackId = options.trackId;

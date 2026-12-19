@@ -22,7 +22,6 @@ import {
   useSubtitles,
   useSubtitleTimings,
 } from "@/context/subtitle";
-import { errorDev, warnDev } from "@/lib/log";
 import { buildWorkspaceKey } from "@/lib/last-position";
 import type { OverlapReport } from "@/lib/overlap-report";
 import { stripLegacySubtitleUrlParams } from "@/lib/subtitle-url-import";
@@ -90,7 +89,6 @@ function MainContent() {
   const waveformRef = useRef<WaveformRef>(null);
   const subtitleListRef = useRef<SubtitleListRef>(null);
   const videoPlayerRef = useRef<VideoPlayerHandle | null>(null);
-  const hasImportedRef = useRef(false);
   const shouldJumpToFirstRef = useRef(false);
   const { tracks, activeTrackId, setActiveTrackId, playInBackground } =
     useSubtitleState();
@@ -109,12 +107,8 @@ function MainContent() {
 
   const { mediaFile, mediaFileName, mediaFileInputRef, loadMediaFile } =
     useMediaFile(t("buttons.loadMedia"));
-  const {
-    pendingLocalSession,
-    skipAutoRestoreRef,
-    resumeTarget,
-    clearResumeTarget,
-  } = useLocalSession();
+  const { pendingLocalSession, resumeTarget, clearResumeTarget } =
+    useLocalSession();
   const {
     playbackTime,
     setPlaybackTime,

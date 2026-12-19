@@ -18,7 +18,6 @@ interface SubtitleTimeFieldsProps {
 export default function SubtitleTimeFields({
   subtitle,
   startSeconds,
-  endSeconds,
   editingSubtitleUuid,
   onUpdateStartTime,
   onUpdateEndTime,

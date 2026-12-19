@@ -29,9 +29,12 @@ export async function extractPeaks(
   onProgress?: (percent: number) => void,
   signal?: AbortSignal,
 ): Promise<{ peaks: Float32Array; duration: number }> {
+  // The abort-aware extraction flow uses await throughout; errors inside the
+  // async executor reject the surrounding flow rather than escaping it.
+  // eslint-disable-next-line no-async-promise-executor -- abort-aware extraction flow
   return new Promise(async (resolve, reject) => {
     let aborted = false;
-    let mp4box: MP4File = MP4Box.createFile();
+    const mp4box: MP4File = MP4Box.createFile();
     let audioTrack: MP4AudioTrack | null = null;
     let decoder: AudioDecoder | null = null;
     let durationSeconds = 0;
@@ -69,7 +72,7 @@ export async function extractPeaks(
     const pointsPerSecond = 100;
     let sampleRate = 48000;
     let samplesPerPoint = 4800; // Updated when sample rate is known
-    let peaks: number[] = [];
+    const peaks: number[] = [];
 
     let currentPointMax = 0;
     let currentPointSamples = 0;
@@ -153,7 +156,7 @@ export async function extractPeaks(
       mp4box.start();
     };
 
-    mp4box.onSamples = (id: number, user: any, samples: MP4Sample[]) => {
+    mp4box.onSamples = (id: number, _user: unknown, samples: MP4Sample[]) => {
       if (isAborted()) return;
       if (!decoder || !audioTrack) return;
       for (const sample of samples) {
@@ -233,7 +236,7 @@ export async function extractPeaks(
           finish();
         }
       };
-      reader.onerror = (e) => reject(reader.error);
+      reader.onerror = () => reject(reader.error);
       reader.readAsArrayBuffer(file.slice(mdatCursor, end));
     };
 

@@ -14,7 +14,7 @@ export const GET = withApiAuth(async (request: NextRequest) => {
 
   // Path Traversal protection: allow only format "subdirectory/filename.vtt" or "filename.vtt"
   if (
-    !/^[a-zA-Z0-9_\-\/]+\.(vtt|srt)$/.test(fileName) ||
+    !/^[a-zA-Z0-9_/-]+\.(vtt|srt)$/.test(fileName) ||
     fileName.includes("..")
   ) {
     return new NextResponse("Invalid file name format", { status: 400 });

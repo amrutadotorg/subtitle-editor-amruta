@@ -16,8 +16,8 @@ Version numbers drift — check `package.json` rather than trusting this table.
 | State       | Split React Contexts in `context/subtitle/`, custom hooks                                                 |
 | i18n        | next-intl, 13 locales, deep-merged fallback to English                                                    |
 | Media       | wavesurfer.js 7 + `@wavesurfer/react`, mp4box for MP4 parsing                                             |
-| Tests       | Node test runner via `tsx`, Testing Library, jsdom                                                        |
-| Lint/format | ESLint 10 (core-web-vitals) + Biome 2 (formatter only)                                                    |
+| Tests       | Bun test runner (`bun test --parallel`), Testing Library, jsdom                                           |
+| Lint/format | Bun 1.5 native (`bun lint`, `bun fmt`, `bun check`) configured in `bunfig.toml`                           |
 | PWA         | `@serwist/turbopack` (`app/sw.ts` → `/serwist/sw.js`, `SerwistProvider`)                                  |
 
 ## Layout
@@ -79,7 +79,7 @@ docs/agents/           this documentation set
 - `public/sw.js` — manually maintained tombstone for legacy next-pwa clients; tracked, do not regenerate or remove until legacy workers have drained
 - `tsconfig.tsbuildinfo` — incremental build cache
 - `components/ui/` base primitives — these are shadcn scaffolding; wrap or extend with cva instead of editing them
-- `tests/fixtures/` — fixture data (also excluded from ESLint and Biome)
+- `tests/fixtures/` — fixture data (also excluded from Bun lint and format)
 - `messages/*.json` — do not hand-edit keys ad hoc; add keys consistently across all locales (see [frontend-conventions.md](frontend-conventions.md))
 
 `public/_headers` is a Cloudflare-Pages artifact and is unused here — leave it alone.

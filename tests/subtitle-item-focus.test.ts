@@ -17,7 +17,7 @@ const subtitle: Subtitle = {
 test.afterEach(() => cleanup());
 
 test("SubtitleItem row is programmatically focusable and does not seek on focus", () => {
-  let seeks: number[] = [];
+  const seeks: number[] = [];
   let scrolledToRegion: string | null = null;
 
   const view = renderWithIntl(

@@ -15,7 +15,7 @@ import {
 } from "@/lib/overlap-report";
 import { getCuePreviewSeekTime } from "@/lib/subtitle-playback";
 import { getTrackColor, getTrackHandleColor } from "@/lib/track-colors";
-import { computeCueMetrics, type CueWarning } from "@/lib/subtitle-metrics";
+import { computeCueMetrics } from "@/lib/subtitle-metrics";
 import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import { cn, timeToSeconds } from "@/lib/utils";
 import type { Subtitle } from "@/types/subtitle";
@@ -104,7 +104,6 @@ const SubtitleItem = memo(function SubtitleItem({
   const endSeconds = resolveEndSeconds(subtitle) ?? startSeconds;
   const previewStartSeconds = getCuePreviewSeekTime(startSeconds, endSeconds);
   const nextStartSeconds = resolveStartSeconds(nextSubtitle);
-  const durationSeconds = Math.max(0, endSeconds - startSeconds);
 
   const isEditing = editingSubtitleUuid === subtitle.uuid;
   const isCurrent = startSeconds <= currentTime && endSeconds > currentTime;
@@ -159,38 +158,6 @@ const SubtitleItem = memo(function SubtitleItem({
   const cps = cueMetrics ? cueMetrics.cps : 0;
   const cueWarnings = cueMetrics ? cueMetrics.warnings : [];
 
-  const warningLabel = (w: CueWarning): string => {
-    switch (w.kind) {
-      case "cps_high":
-        return t("statistics.warnCpsHigh", {
-          value: w.value.toFixed(1),
-          max: w.threshold,
-        });
-      case "wpm_high":
-        return t("statistics.warnWpmHigh", {
-          value: w.value.toFixed(1),
-          max: w.threshold,
-        });
-      case "line_length":
-        return t("statistics.warnLineLength", { max: w.threshold });
-      case "too_many_lines":
-        return t("statistics.warnTooManyLines", {
-          count: w.value,
-          max: w.threshold,
-        });
-      case "duration_short":
-        return t("statistics.warnDurationShort", {
-          value: w.value.toFixed(2),
-          min: w.threshold,
-        });
-      case "duration_long":
-        return t("statistics.warnDurationLong", {
-          value: w.value.toFixed(1),
-          max: w.threshold,
-        });
-    }
-  };
-
   return (
     <motion.div
       key={subtitle.uuid}
@@ -202,7 +169,6 @@ const SubtitleItem = memo(function SubtitleItem({
       <TooltipProvider>
         <Tooltip>
           <TooltipTrigger asChild>
-            {/* biome-ignore lint/a11y/noStaticElementInteractions: Interactive div */}
             <div
               id={`subtitle-${subtitle.uuid}`}
               // Programmatic focus only (never in the Tab order); enables the

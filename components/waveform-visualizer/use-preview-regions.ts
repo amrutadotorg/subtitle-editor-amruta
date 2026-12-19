@@ -21,7 +21,7 @@ export function usePreviewRegions(
   const updatePreviewRegions = useCallback(
     (previewMap: Record<string, BulkOffsetPreviewState>) => {
       if (!wavesurfer) return;
-      let duration = 0;
+      let duration: number;
       try {
         duration = wavesurfer.getDuration();
       } catch {
@@ -32,8 +32,7 @@ export function usePreviewRegions(
       const regionsPlugin = wavesurfer
         .getActivePlugins()
         .find((plugin) => plugin instanceof RegionsPlugin) as
-        | RegionsPlugin
-        | undefined;
+        RegionsPlugin | undefined;
       if (!regionsPlugin) return;
 
       previewRegionMap.current.forEach((overlay, uuid) => {

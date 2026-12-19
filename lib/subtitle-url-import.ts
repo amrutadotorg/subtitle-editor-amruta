@@ -11,8 +11,7 @@ const SUBTITLE_URL_IMPORT_PARAMS = ["import", "caption"] as const;
 const LEGACY_SUBTITLE_URL_PARAMS = ["vimeo_id", "vimeo_id_url"] as const;
 
 export type SubtitleUrlImport =
-  | { kind: "shared"; value: string }
-  | { kind: "caption"; value: string };
+  { kind: "shared"; value: string } | { kind: "caption"; value: string };
 
 export function parseSubtitleUrlImport(
   search: string,

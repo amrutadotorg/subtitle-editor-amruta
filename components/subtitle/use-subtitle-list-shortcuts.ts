@@ -101,7 +101,7 @@ export function useSubtitleListShortcuts({
           }
         }
 
-        let targetIndex = currentIndex;
+        let targetIndex: number;
         if (event.key === SHORTCUT_KEYS.previousSubtitle) {
           targetIndex = Math.max(0, currentIndex - 1);
         } else {

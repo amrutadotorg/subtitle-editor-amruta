@@ -65,6 +65,7 @@ oznaczałoby minuty ponownej ekstrakcji bez powodu (D6 w planie cache'u pików).
   ```ts
   clearLocalSession: () => Promise<void> | void;
   ```
+
 - Po wyczyszczeniu `localStorage` (`clearLocalSessionSnapshot` oraz `clearLastPosition`) hook wywołuje `clearLegacyVimeoCache()` (tylko osierocona baza Vimeo; cache pików zostaje).
 
 ### 2.4. Integracja z UI (`components/app-header/settings-dialog.tsx`)

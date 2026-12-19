@@ -250,12 +250,14 @@ Kroki:
       }
     }, []);
     ```
+
   - W wywołaniu `buildWorkspaceKey`: zmień na `{ trackName: activeTrack?.name ?? null }` (zależności `useMemo`: `[activeTrack?.name]`).
   - W wywołaniu `useResumeCursor`: zmień `mediaKey` na:
 
     ```tsx
     mediaKey: mediaFile ? `${mediaFile.name}:${mediaFile.size}` : null,
     ```
+
   - Zaktualizuj `hasMedia`: `const hasMedia = Boolean(mediaFile);`.
   - W propsach do `AppHeader`: usuń `isVimeoOpen`, `onSetVimeoOpen`, `vimeoInitialUrl`.
   - W propsach do `VideoPlayer`: usuń `onOpenVimeo`, `vimeoLoadingState`, `onVimeoLoadCancel`.

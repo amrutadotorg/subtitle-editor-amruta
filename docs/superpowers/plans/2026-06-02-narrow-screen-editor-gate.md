@@ -191,8 +191,8 @@ git commit -m "refactor: extract editor app component"
 In `app/globals.css`, add this near the top of the existing `@theme` block:
 
 ```css
-  /* Keep in sync with EDITOR_MIN_WIDTH_PX in components/editor/viewport.ts. */
-  --breakpoint-editor: 64rem;
+/* Keep in sync with EDITOR_MIN_WIDTH_PX in components/editor/viewport.ts. */
+--breakpoint-editor: 64rem;
 ```
 
 `64rem` equals `1024px` at the browser default `16px` root font size. This creates Tailwind's `editor:` variant, so components can use `editor:hidden` and `editor:flex` instead of hardcoded `min-[1024px]` literals.

@@ -36,12 +36,7 @@ async function verifySignature(
 }
 
 type SsoErrorReason =
-  | "missing"
-  | "format"
-  | "data"
-  | "expired"
-  | "no_secret"
-  | "invalid_signature";
+  "missing" | "format" | "data" | "expired" | "no_secret" | "invalid_signature";
 
 async function parseSsoCookieCore(
   request: NextRequest,
@@ -127,10 +122,10 @@ export async function verifySsoApi(
 export function withApiAuth(
   handler: (
     request: NextRequest,
-    ...args: any[]
+    ...args: unknown[]
   ) => Promise<NextResponse> | NextResponse,
 ) {
-  return async (request: NextRequest, ...args: any[]) => {
+  return async (request: NextRequest, ...args: unknown[]) => {
     const ssoResponse = await verifySsoApi(request);
     if (ssoResponse) return ssoResponse;
     return handler(request, ...args);

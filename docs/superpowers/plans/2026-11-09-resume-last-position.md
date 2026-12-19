@@ -22,7 +22,7 @@ i bez autoodtwarzania.
   rekord, kluczowany po „workspace” (`vimeo:<id>` albo nazwa pliku/ścieżki). To on jest
   **źródłem prawdy** przy przywracaniu, bo snapshot nie jest przepisywany przy każdym kliknięciu.
 - **Reguła scalania:** przy restore wybieramy świeższy rekord: `positionKey.updatedAt >=
-  snapshot.savedAt ? positionKey : snapshot.lastPosition`.
+snapshot.savedAt ? positionKey : snapshot.lastPosition`.
 - **Świadomy kompromis:** `lastPosition` **nie** wchodzi do `getLocalSessionSignature()`.
   Gdyby wchodziło, każdy klik w napis serializowałby całą sesję (przy 1000+ cue to kilobajty JSON-a).
   Zamiast tego pozycję zapisujemy osobno (debounce 500 ms) i tylko dokładamy do snapshotu
@@ -81,7 +81,7 @@ implementacji utility — jeśli ktoś kiedyś podmieni `.sr-only` na wariant `p
   {isResumeTarget ? (
     <span className="sr-only">{t("localSession.resumeMarker")}</span>
   ) : null}
-</div>;
+</div>
 ```
 
 Nie dodawaj `<span>` jako bezpośredniego dziecka `.subtitle-row` i nie zmieniaj definicji
@@ -289,7 +289,9 @@ wygrywa rekord z klucza (świeższy zapis pozycji), a gdy oba są `null`/niepopr
 - [ ] **Step 3:** Zadeklaruj stan i funkcję czyszczącą (N3) — obok `useState` w liniach 60-67:
 
   ```ts
-  const [resumeTarget, setResumeTarget] = useState<ResumeCandidate | null>(null);
+  const [resumeTarget, setResumeTarget] = useState<ResumeCandidate | null>(
+    null,
+  );
   const clearResumeTarget = useCallback(() => setResumeTarget(null), []);
   ```
 
@@ -366,6 +368,7 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
   `suppressed` dla hooka: `Date.now() < resumeSuppressUntilRef.current`. Ponieważ ref nie
   powoduje re-renderu, dodatkowo trzymaj `const [resumeSuppressed, setResumeSuppressed] = useState(false)`
   i zdejmij po 1500 ms (`setTimeout` w tym samym efekcie).
+
 - [ ] **Step 4:** Hook: `const { recordInteraction } = useResumeCursor({...})`.
 - [ ] **Step 5:** Efekt `useEffect(() => { if (editingSubtitleUuid) { recordInteraction(editingSubtitleUuid); setResumeUuid(null); } }, [editingSubtitleUuid])`
       — to pokrywa fokus pola tekstowego, Ctrl+↑/↓ i dodanie/split cue.
@@ -402,6 +405,7 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
     ) : null}
   </div>
   ```
+
 - [ ] **Step 3:** `app/globals.css`, w `@layer components`, po regule `[data-current="true"]`:
 
   ```css
@@ -413,6 +417,7 @@ returns { recordInteraction: (uuid: string) => void; flush: () => void };
   ```
 
   Obwódka jest symetryczna, więc RTL nie wymaga osobnej reguły (inaczej niż `box-shadow`).
+
 - [ ] **Step 4:** Sprawdź wizualnie, że podświetlenie nie konkuruje z `data-current`
       (tło + lewy pasek ścieżki zostają; obwódka rysuje się na krawędzi).
 

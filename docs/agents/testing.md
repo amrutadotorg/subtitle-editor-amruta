@@ -2,18 +2,18 @@
 
 ## Runner
 
-`npm run test` → `tsx --test tests/**/*.test.ts`. Node's built-in test runner (`node:test` + `node:assert`), executed through `tsx` so TypeScript test files need no build step. There is no Jest or Vitest in this repo — do not introduce one.
+`npm run test` → `bun test --parallel`. Bun's native test runner; tests keep `node:test` + `node:assert` imports for compatibility and need no build step. There is no Jest or Vitest in this repo — do not introduce one. `--parallel` is required for the full suite because test files create/delete global jsdom/IndexedDB state; without isolation, files can leak global `indexedDB`/`window` into each other.
 
 ```bash
-npm run test                                  # whole suite
-npx tsx --test tests/locales.test.ts          # one file
+npm run test                                  # whole suite (isolated workers)
+bun test tests/locales.test.ts                # one file
 ```
 
 ## Layout
 
 - Tests live in `tests/`, flat, named `<subject>.test.ts`. They mirror the concern they cover, not necessarily one file per source file: `lib/locales.ts` → `tests/locales.test.ts`, several `lib/subtitle-*.ts` modules → `tests/subtitle-metrics.test.ts` etc.
 - `tests/helpers/` — `render.ts` (Testing Library + next-intl provider wrapper), `locale-keys.ts` (catalog helpers), `jsdom.d.ts` (ambient types).
-- `tests/fixtures/` — real subtitle files (`.vtt`) for parser edge cases. Excluded from ESLint and Biome; do not reformat them.
+- `tests/fixtures/` — real subtitle files (`.vtt`) for parser edge cases. Excluded from Bun lint and format; do not reformat them.
 
 ## React component tests
 

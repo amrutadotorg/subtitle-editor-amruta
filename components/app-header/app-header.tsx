@@ -25,7 +25,7 @@ import {
   IconMovie,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { type RefObject, useState } from "react";
+import type { RefObject } from "react";
 import LanguageSwitcher from "./language-switcher";
 import LoadSrt from "./load-srt";
 import SaveSrt from "./save-srt";

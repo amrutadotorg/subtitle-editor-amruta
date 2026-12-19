@@ -1,0 +1,106 @@
+[fmt]
+printWidth = 80
+tabWidth = 2
+trailingComma = "all"
+semi = true
+ignorePatterns = [".next/", "node_modules/", "public/", "tests/fixtures/"]
+
+[lint]
+ignorePatterns = [
+  ".next/",
+  ".vercel/",
+  "node_modules/",
+  "public/",
+  "tests/fixtures/",
+  "next-env.d.ts",
+]
+maxWarnings = 0
+
+[lint.rules]
+# eslint-config-next/core-web-vitals equivalents (Next 16.4.6), expressed natively.
+"react/display-name" = "error"
+"react/jsx-key" = "error"
+"react/jsx-no-comment-textnodes" = "error"
+"react/jsx-no-duplicate-props" = "error"
+"react/jsx-no-undef" = "error"
+"react/jsx-uses-react" = "error"
+"react/jsx-uses-vars" = "error"
+"react/no-children-prop" = "error"
+"react/no-danger-with-children" = "error"
+"react/no-deprecated" = "error"
+"react/no-direct-mutation-state" = "error"
+"react/no-find-dom-node" = "error"
+"react/no-is-mounted" = "error"
+"react/no-render-return-value" = "error"
+"react/no-string-refs" = "error"
+"react/no-unescaped-entities" = "error"
+"react/no-unknown-property" = "off"
+"react/no-unsafe" = "off"
+"react/prop-types" = "off"
+"react/react-in-jsx-scope" = "off"
+"react/require-render-return" = "error"
+"react/jsx-no-target-blank" = "off"
+"react-hooks/rules-of-hooks" = "error"
+"react-hooks/exhaustive-deps" = "warn"
+"react-hooks/static-components" = "error"
+"react-hooks/use-memo" = "error"
+"react-hooks/preserve-manual-memoization" = "error"
+"react-hooks/incompatible-library" = "warn"
+"react-hooks/immutability" = "error"
+"react-hooks/globals" = "error"
+"react-hooks/refs" = "error"
+"react-hooks/set-state-in-effect" = "error"
+"react-hooks/error-boundaries" = "error"
+"react-hooks/purity" = "error"
+"react-hooks/set-state-in-render" = "error"
+"react-hooks/unsupported-syntax" = "warn"
+"react-hooks/config" = "error"
+"react-hooks/gating" = "error"
+"@next/next/google-font-display" = "warn"
+"@next/next/google-font-preconnect" = "warn"
+"@next/next/next-script-for-ga" = "warn"
+"@next/next/no-async-client-component" = "warn"
+"@next/next/no-before-interactive-script-outside-document" = "warn"
+"@next/next/no-css-tags" = "warn"
+"@next/next/no-head-element" = "warn"
+"@next/next/no-html-link-for-pages" = "error"
+"@next/next/no-img-element" = "warn"
+"@next/next/no-page-custom-font" = "warn"
+"@next/next/no-styled-jsx-in-document" = "warn"
+"@next/next/no-sync-scripts" = "error"
+"@next/next/no-title-in-document-head" = "warn"
+"@next/next/no-typos" = "warn"
+"@next/next/no-unwanted-polyfillio" = "warn"
+"@next/next/inline-script-id" = "error"
+"@next/next/no-assign-module-variable" = "error"
+"@next/next/no-document-import-in-page" = "error"
+"@next/next/no-duplicate-head" = "error"
+"@next/next/no-head-import-in-document" = "error"
+"@next/next/no-script-component-in-head" = "error"
+"jsx-a11y/alt-text" = "warn"
+"jsx-a11y/aria-props" = "warn"
+"jsx-a11y/aria-proptypes" = "warn"
+"jsx-a11y/aria-unsupported-elements" = "warn"
+"jsx-a11y/role-has-required-aria-props" = "warn"
+"jsx-a11y/role-supports-aria-props" = "warn"
+"import/no-anonymous-default-export" = "warn"
+
+[[lint.overrides]]
+files = [
+  "components/app-header/settings-dialog.tsx",
+  "components/bulk-offset/controls.tsx",
+  "components/bulk-offset/drawer.tsx",
+  "components/custom-controls.tsx",
+  "components/find-replace/index.tsx",
+  "components/local-session-recovery.tsx",
+  "components/subtitle/subtitle-item-text-editor.tsx",
+  "components/subtitle/subtitle-time-fields.tsx",
+  "context/subtitle/provider.tsx",
+  "hooks/use-bulk-offset-state.ts",
+  "hooks/use-droppable-panel.ts",
+  "hooks/use-local-session-orchestration.ts",
+  "hooks/use-resume-cursor.ts",
+  "hooks/use-track-history-sync.ts",
+  "components/waveform-visualizer/use-waveform-peaks.ts",
+]
+rules = { "react-hooks/set-state-in-effect" = "off" }

@@ -20,7 +20,7 @@ Pages and most components: default export. Hooks and utilities: named exports. T
 
 ## Imports
 
-Use the `@/` alias for everything in-repo. Group imports in this order (a convention, not enforced by tooling — Biome does not sort imports, and ESLint has no `import/order` rule, so review it yourself):
+Use the `@/` alias for everything in-repo. Group imports in this order (a convention, not enforced by tooling — `bun fmt` import sorting is off, and the native lint config has no `import/order` rule, so review it yourself):
 
 ```tsx
 // 1. External libraries

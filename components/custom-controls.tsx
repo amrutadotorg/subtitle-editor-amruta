@@ -5,7 +5,7 @@ import {
   IconChevronsRight,
 } from "@tabler/icons-react";
 import type React from "react";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,

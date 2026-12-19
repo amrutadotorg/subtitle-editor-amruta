@@ -36,7 +36,7 @@ type CueWarningKind =
   | "duration_short"
   | "duration_long";
 
-export interface CueWarning {
+interface CueWarning {
   kind: CueWarningKind;
   /** Human-readable detail values for i18n interpolation */
   value: number;
