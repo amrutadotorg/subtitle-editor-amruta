@@ -25,7 +25,7 @@
     "saveSrt": "Save",
     "loadSrtFile": "Load .srt / .vtt file",
     "newTrack": "Add New Track",
-    "maxTracksReached": "You can add maximally 4 tracks",
+    "maxTracksReached": "You can add maximally {max} tracks",
     "reloadSrt": "Reload .srt / .vtt file",
     "fromScratch": "From Scratch",
     "download": "Download",
@@ -137,6 +137,8 @@
     "setStartHint": "Set start to playhead ([)",
     "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
     "trimEndHint": "Trim end to playhead (])",
+    "moveSubtitle": "to move to the previous/next subtitle while editing.",
+    "cancelEditing": "to cancel editing the current subtitle.",
     "switchTrack": "to switch subtitle tracks if you have multiple tracks.",
     "undoRedo": "to undo,",
     "undoRedoAction": "to redo."

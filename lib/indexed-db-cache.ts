@@ -9,7 +9,7 @@
  * NOT touched here — see `lib/waveform-peaks-cache.ts`.
  */
 
-const LEGACY_VIMEO_DB_NAME = "subtitle-editor-vimeo-cache";
+export const LEGACY_VIMEO_DB_NAME = "subtitle-editor-vimeo-cache";
 
 /** How long a `blocked` delete may wait for other tabs before giving up. */
 const BLOCKED_TIMEOUT_MS = 1500;

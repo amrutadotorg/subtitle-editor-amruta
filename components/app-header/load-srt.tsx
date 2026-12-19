@@ -32,6 +32,9 @@ import {
 import type { SubtitleFileLoadOptions } from "@/hooks/use-subtitle-file-loader";
 import { useToast } from "@/hooks/use-toast";
 import { getTrackHandleColor } from "@/lib/track-colors";
+import { SUBTITLE_ACCEPT } from "@/lib/media-formats";
+import { createDefaultSubtitle } from "@/lib/subtitle-operations";
+import { TRACK_LIMIT } from "@/lib/subtitle-defaults";
 import {
   IconBadgeCc,
   IconFile,
@@ -87,13 +90,7 @@ export default function LoadSrt({
 
   const handleStartFromScratch = (trackId: string) => {
     loadSubtitlesIntoTrack(trackId, [
-      {
-        uuid: crypto.randomUUID(),
-        id: 1,
-        startTime: "00:00:00,000",
-        endTime: "00:00:03,000",
-        text: t("subtitle.newSubtitle"),
-      },
+      createDefaultSubtitle(t("subtitle.newSubtitle")),
     ]);
   };
 
@@ -159,7 +156,7 @@ export default function LoadSrt({
                           <Input
                             type="file"
                             className="hidden"
-                            accept=".srt,.vtt"
+                            accept={SUBTITLE_ACCEPT}
                             onChange={(e) => handleSrtFileSelect(e, track.id)}
                           />
                         </Label>
@@ -191,7 +188,7 @@ export default function LoadSrt({
                           <Input
                             type="file"
                             className="hidden"
-                            accept=".srt,.vtt"
+                            accept={SUBTITLE_ACCEPT}
                             onChange={(e) => handleSrtFileSelect(e, track.id)}
                           />
                         </Label>
@@ -245,12 +242,12 @@ export default function LoadSrt({
                 t("subtitle.newTrackName", { number: tracks.length + 1 }),
               )
             }
-            disabled={tracks.length >= 4}
+            disabled={tracks.length >= TRACK_LIMIT}
             className="mt-4 cursor-pointer border-black dark:border-white border-dashed hover:border-2 hover:bg-transparent disabled:border-none"
           >
-            {tracks.length < 4 && <IconPlus />}
-            {tracks.length >= 4
-              ? t("buttons.maxTracksReached")
+            {tracks.length < TRACK_LIMIT && <IconPlus />}
+            {tracks.length >= TRACK_LIMIT
+              ? t("buttons.maxTracksReached", { max: TRACK_LIMIT })
               : t("buttons.newTrack")}
           </Button>
         </div>

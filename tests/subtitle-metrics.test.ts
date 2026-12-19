@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { DEFAULT_SUBTITLE_RULES, TRACK_LIMIT } from "../lib/subtitle-defaults";
 import {
   computeCueMetrics,
   computeTrackMetrics,
@@ -30,6 +31,18 @@ function makeSub(
 // ---------------------------------------------------------------------------
 // computeCueMetrics — basic math
 // ---------------------------------------------------------------------------
+
+test("metrics defaults derive from the shared subtitle rules", () => {
+  assert.deepEqual(METRICS_THRESHOLDS, {
+    maxCps: DEFAULT_SUBTITLE_RULES.maxCps,
+    maxWpm: DEFAULT_SUBTITLE_RULES.maxWpm,
+    maxLineLength: DEFAULT_SUBTITLE_RULES.maxLineLength,
+    maxLines: DEFAULT_SUBTITLE_RULES.maxLines,
+    minDurationSeconds: DEFAULT_SUBTITLE_RULES.minDurationMs / 1000,
+    maxDurationSeconds: DEFAULT_SUBTITLE_RULES.maxDurationMs / 1000,
+  });
+  assert.equal(TRACK_LIMIT, 4);
+});
 
 test("computes duration correctly", () => {
   const cue = computeCueMetrics(
@@ -146,9 +159,9 @@ test("warns duration_short when duration < 1s", () => {
   assert.ok(!cue.warnings.some((w) => w.kind === "duration_long"));
 });
 
-test("warns duration_long when duration > 7s", () => {
+test("warns duration_long when duration > 8s", () => {
   const cue = computeCueMetrics(
-    makeSub({ startTime: "00:00:00,000", endTime: "00:00:08,000", text: "x" }),
+    makeSub({ startTime: "00:00:00,000", endTime: "00:00:09,000", text: "x" }),
     null,
     null,
   );
@@ -170,13 +183,13 @@ test("does NOT warn duration when within thresholds", () => {
   assert.ok(!cue.warnings.some((w) => w.kind === "duration_long"));
 });
 
-test("warns cps_high when CPS > 20", () => {
-  // 100 chars over 4 s = 25 CPS
+test("warns cps_high when CPS > 25", () => {
+  // 120 chars over 4 s = 30 CPS
   const cue = computeCueMetrics(
     makeSub({
       startTime: "00:00:00,000",
       endTime: "00:00:04,000",
-      text: "a".repeat(100),
+      text: "a".repeat(120),
     }),
     null,
     null,
@@ -184,13 +197,13 @@ test("warns cps_high when CPS > 20", () => {
   assert.ok(cue.warnings.some((w) => w.kind === "cps_high"));
 });
 
-test("does NOT warn cps_high when CPS <= 20", () => {
-  // 40 chars over 4 s = 10 CPS
+test("does NOT warn cps_high when CPS <= 25", () => {
+  // 100 chars over 4 s = 25 CPS, equal to threshold
   const cue = computeCueMetrics(
     makeSub({
       startTime: "00:00:00,000",
       endTime: "00:00:04,000",
-      text: "a".repeat(40),
+      text: "a".repeat(100),
     }),
     null,
     null,

@@ -1,3 +1,5 @@
+import { isApplePlatformUserAgent } from "@/lib/platform";
+import { SHORTCUT_KEYS } from "@/lib/shortcuts";
 import { getCuePreviewSeekTime } from "@/lib/subtitle-playback";
 import { timeToSeconds } from "@/lib/utils";
 import type { Subtitle } from "@/types/subtitle";
@@ -29,33 +31,38 @@ export function useSubtitleListShortcuts({
 }: SubtitleListShortcutsOptions) {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const activeElement = document.activeElement;
+      const activeElement = document.activeElement as HTMLElement | null;
       const isEditing =
         activeElement &&
         (activeElement.tagName === "INPUT" ||
-          activeElement.tagName === "TEXTAREA");
-
-      const applePlatformPattern = /Mac|iPhone|iPad|iPod/i;
-      const navigatorUserAgent =
-        typeof navigator !== "undefined" ? (navigator.userAgent ?? "") : "";
-      const isApplePlatform = applePlatformPattern.test(navigatorUserAgent);
-      const jumpModPressed = isApplePlatform ? event.metaKey : event.ctrlKey;
-
-      if (jumpModPressed && (event.key === "j" || event.key === "l")) {
-        event.preventDefault();
-
-        if (event.key === "j") {
-          onTimeJump(-jumpDuration);
-        } else if (event.key === "l") {
-          onTimeJump(jumpDuration);
-        }
-      }
+          activeElement.tagName === "TEXTAREA" ||
+          activeElement.isContentEditable);
 
       if (isEditing) {
         return;
       }
 
-      if (event.shiftKey && event.key === "Backspace") {
+      const isApplePlatform =
+        typeof navigator !== "undefined" &&
+        isApplePlatformUserAgent(navigator.userAgent);
+      const jumpModPressed = isApplePlatform ? event.metaKey : event.ctrlKey;
+
+      if (
+        jumpModPressed &&
+        (event.key === SHORTCUT_KEYS.jumpBack ||
+          event.key === SHORTCUT_KEYS.jumpForward)
+      ) {
+        event.preventDefault();
+
+        if (event.key === SHORTCUT_KEYS.jumpBack) {
+          onTimeJump(-jumpDuration);
+        } else {
+          onTimeJump(jumpDuration);
+        }
+        return;
+      }
+
+      if (event.shiftKey && event.key === SHORTCUT_KEYS.mergePrevious) {
         let currentIndex = subtitleTimings.findIndex(
           (timing) => timing.start <= currentTime && timing.end > currentTime,
         );
@@ -75,7 +82,10 @@ export function useSubtitleListShortcuts({
         return;
       }
 
-      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      if (
+        event.key === SHORTCUT_KEYS.previousSubtitle ||
+        event.key === SHORTCUT_KEYS.nextSubtitle
+      ) {
         event.preventDefault();
 
         let currentIndex = subtitleTimings.findIndex(
@@ -92,9 +102,9 @@ export function useSubtitleListShortcuts({
         }
 
         let targetIndex = currentIndex;
-        if (event.key === "ArrowUp") {
+        if (event.key === SHORTCUT_KEYS.previousSubtitle) {
           targetIndex = Math.max(0, currentIndex - 1);
-        } else if (event.key === "ArrowDown") {
+        } else {
           targetIndex = Math.min(subtitles.length - 1, currentIndex + 1);
         }
 
@@ -107,7 +117,7 @@ export function useSubtitleListShortcuts({
           setPlaybackTime(targetTime);
         }
       }
-      if (event.key === "Delete") {
+      if (event.key === SHORTCUT_KEYS.deleteSubtitle) {
         event.preventDefault();
 
         let currentIndex = subtitleTimings.findIndex(

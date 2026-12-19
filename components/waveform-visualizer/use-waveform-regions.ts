@@ -1,5 +1,6 @@
 import type { BulkOffsetPreviewState } from "@/components/bulk-offset/drawer";
 import { shouldIgnorePauseWhileHidden } from "@/hooks/use-visibility-playback";
+import { MIN_TRIMMED_CUE_DURATION_SECONDS } from "@/lib/subtitle-trim";
 import { secondsToTime, timeToSeconds } from "@/lib/utils";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
 import { useCallback, useEffect, useRef, type RefObject } from "react";
@@ -274,13 +275,13 @@ export const useWaveformRegions = ({
         if (prevRegion && newStartTime < prevRegion.end) {
           newStartTime = prevRegion.end;
           if (newStartTime >= newEndTime) {
-            newEndTime = newStartTime + 0.1;
+            newEndTime = newStartTime + MIN_TRIMMED_CUE_DURATION_SECONDS;
           }
         }
         if (nextRegion && newEndTime > nextRegion.start) {
           newEndTime = nextRegion.start;
           if (newEndTime <= newStartTime) {
-            newStartTime = newEndTime - 0.1;
+            newStartTime = newEndTime - MIN_TRIMMED_CUE_DURATION_SECONDS;
           }
         }
       }

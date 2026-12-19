@@ -7,6 +7,7 @@ import {
   type MediaFormatSupport,
 } from "@/lib/media-support";
 import { subtitlesToVttString } from "@/lib/format";
+import { MEDIA_ACCEPT } from "@/lib/media-formats";
 import { warnDev } from "@/lib/log";
 import { CUE_PREVIEW_SEEK_OFFSET_SECONDS } from "@/lib/subtitle-playback";
 import { shouldIgnorePauseWhileHidden } from "@/hooks/use-visibility-playback";
@@ -282,7 +283,7 @@ const VideoPlayer = forwardRef(function VideoPlayer(
           <Input
             className="hidden"
             type="file"
-            accept="audio/*,video/*"
+            accept={MEDIA_ACCEPT}
             onChange={(e) => {
               const file = e.target.files?.[0];
               if (!file) return;

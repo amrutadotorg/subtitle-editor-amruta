@@ -2,14 +2,16 @@ import "fake-indexeddb/auto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  WAVEFORM_CACHE_DB_NAME,
+  WAVEFORM_PEAKS_STORE,
   computeLocalMediaPeaksKey,
   getCachedPeaks,
   openDB,
   setCachedPeaks,
 } from "../lib/waveform-peaks-cache";
 
-const DB_NAME = "subtitle-editor-waveform-cache";
-const STORE_NAME = "peaks";
+const DB_NAME = WAVEFORM_CACHE_DB_NAME;
+const STORE_NAME = WAVEFORM_PEAKS_STORE;
 
 const deleteDatabase = () =>
   new Promise<void>((resolve) => {

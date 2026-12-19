@@ -25,7 +25,7 @@
     "saveSrt": "Enregistrer",
     "loadSrtFile": "Charger un fichier .srt / .vtt",
     "newTrack": "Ajouter une nouvelle piste",
-    "maxTracksReached": "Vous pouvez ajouter 4 pistes au maximum",
+    "maxTracksReached": "Vous pouvez ajouter {max} pistes au maximum",
     "reloadSrt": "Recharger le fichier .srt / .vtt",
     "fromScratch": "À partir de zéro",
     "download": "Télécharger",
@@ -137,6 +137,8 @@
     "setStartHint": "Placer le début à la position de lecture ([)",
     "trimEnd": "pour raccourcir la fin du sous-titre actuel jusqu'à la position de lecture (la position doit se trouver dans le sous-titre).",
     "trimEndHint": "Raccourcir la fin jusqu'à la position de lecture (])",
+    "moveSubtitle": "pour passer au sous-titre précédent/suivant pendant l'édition.",
+    "cancelEditing": "pour annuler l'édition du sous-titre actuel.",
     "switchTrack": "pour changer de piste de sous-titres si vous avez plusieurs pistes.",
     "undoRedo": "pour annuler,",
     "undoRedoAction": "pour rétablir."

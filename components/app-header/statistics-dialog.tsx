@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { useSubtitles, useSubtitleState } from "@/context/subtitle";
 import { useSubtitleNavigation } from "@/context/subtitle-navigation-context";
+import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import {
   computeTrackMetrics,
   generateTextReport,
@@ -42,9 +43,9 @@ export default function StatisticsDialog({
     if (!open || subtitles.length === 0) return null;
     return computeTrackMetrics(subtitles, {
       maxCps: rulesMaxCps,
-      maxWpm: 180,
+      maxWpm: DEFAULT_SUBTITLE_RULES.maxWpm,
       maxLineLength: rulesMaxLineLength,
-      maxLines: 2,
+      maxLines: DEFAULT_SUBTITLE_RULES.maxLines,
       minDurationSeconds: rulesMinDurationMs / 1000,
       maxDurationSeconds: rulesMaxDurationMs / 1000,
     });

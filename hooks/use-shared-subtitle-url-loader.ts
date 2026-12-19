@@ -1,6 +1,10 @@
-import { useEffect, useRef } from "react";
 import { LOCAL_SESSION_STORAGE_KEY } from "@/lib/local-session";
-import { warnDev, errorDev } from "@/lib/log";
+import {
+  parseSubtitleUrlImport,
+  stripSubtitleUrlParams,
+} from "@/lib/subtitle-url-import";
+import { errorDev, warnDev } from "@/lib/log";
+import { useEffect, useRef } from "react";
 
 export function useSharedSubtitleUrlLoader({
   loadSubtitleFile,
@@ -11,9 +15,8 @@ export function useSharedSubtitleUrlLoader({
 
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
-    const sharedFile = searchParams.get("import");
-    const captionFile = searchParams.get("caption");
-    if ((sharedFile || captionFile) && !hasImportedRef.current) {
+    const urlImport = parseSubtitleUrlImport(window.location.search);
+    if (urlImport && !hasImportedRef.current) {
       hasImportedRef.current = true;
 
       // A URL import is a fresh workspace: drop the stored session so a later
@@ -25,9 +28,9 @@ export function useSharedSubtitleUrlLoader({
       }
 
       fetch(
-        captionFile
-          ? `/api/load-captions?file=${encodeURIComponent(captionFile)}`
-          : `/api/load-shared?file=${encodeURIComponent(sharedFile!)}`,
+        urlImport.kind === "caption"
+          ? `/api/load-captions?file=${encodeURIComponent(urlImport.value)}`
+          : `/api/load-shared?file=${encodeURIComponent(urlImport.value)}`,
       )
         .then((res) => {
           if (!res.ok) throw new Error("Failed to load shared subtitles file");
@@ -36,20 +39,16 @@ export function useSharedSubtitleUrlLoader({
         .then((text) => {
           const ytid = searchParams.get("ytid");
           const lang = searchParams.get("lang");
-          let fileName = captionFile ?? sharedFile ?? "";
-          if (ytid) {
+          let fileName = urlImport.value;
+          if (urlImport.kind === "shared" && ytid) {
             fileName = lang ? `${ytid}.${lang}.vtt` : `${ytid}.vtt`;
           }
           const file = new File([text], fileName, { type: "text/vtt" });
           // The file loader arms the first-cue jump for every import path.
           loadSubtitleFile(file);
 
-          // Clean up URL query parameters to avoid duplicate imports on re-renders
-          const url = new URL(window.location.href);
-          url.searchParams.delete("import");
-          url.searchParams.delete("vimeo_id");
-          url.searchParams.delete("vimeo_id_url");
-          url.searchParams.delete("caption");
+          // Clean up URL query parameters to avoid duplicate imports on re-renders.
+          const url = stripSubtitleUrlParams(new URL(window.location.href));
           window.history.replaceState({}, "", url.toString());
         })
         .catch((err) => {

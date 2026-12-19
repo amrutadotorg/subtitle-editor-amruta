@@ -15,6 +15,7 @@ import {
   updateSubtitleStartTime,
 } from "@/lib/subtitle-operations";
 import { sortSubtitlesChronologically } from "@/lib/subtitle-ordering";
+import { TRACK_LIMIT } from "@/lib/subtitle-defaults";
 import { setCueStartAtPlayhead } from "@/lib/subtitle-start";
 import { trimCueEndAtPlayhead } from "@/lib/subtitle-trim";
 import {
@@ -93,8 +94,6 @@ export interface SubtitleActions {
   ) => void;
 }
 
-const TRACK_LIMIT = 4;
-
 export const useSubtitleActions = ({
   tracks,
   activeTrackId,
@@ -131,7 +130,7 @@ export const useSubtitleActions = ({
       meta?: { vttHeader?: string; vttPrologue?: string[] },
     ): string | null => {
       if (tracks.length >= TRACK_LIMIT) {
-        warnDev("Maximum number of tracks (4) reached.");
+        warnDev(`Maximum number of tracks (${TRACK_LIMIT}) reached.`);
         return null;
       }
 

@@ -2,6 +2,7 @@ import {
   parseResumeCandidate,
   type ResumeCandidate,
 } from "@/lib/last-position";
+import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
 
 export const LOCAL_SESSION_STORAGE_KEY = "subtitle-editor:autosave:v1";
@@ -139,10 +140,22 @@ export function getLocalSessionSignature({
   hash = hashField(hash, preferences.addSpaceOnMerge);
   hash = hashField(hash, preferences.clampOverlaps);
   hash = hashField(hash, preferences.playInBackground);
-  hash = hashField(hash, preferences.rulesMaxLineLength ?? 42);
-  hash = hashField(hash, preferences.rulesMaxCps ?? 25);
-  hash = hashField(hash, preferences.rulesMinDurationMs ?? 1000);
-  hash = hashField(hash, preferences.rulesMaxDurationMs ?? 8000);
+  hash = hashField(
+    hash,
+    preferences.rulesMaxLineLength ?? DEFAULT_SUBTITLE_RULES.maxLineLength,
+  );
+  hash = hashField(
+    hash,
+    preferences.rulesMaxCps ?? DEFAULT_SUBTITLE_RULES.maxCps,
+  );
+  hash = hashField(
+    hash,
+    preferences.rulesMinDurationMs ?? DEFAULT_SUBTITLE_RULES.minDurationMs,
+  );
+  hash = hashField(
+    hash,
+    preferences.rulesMaxDurationMs ?? DEFAULT_SUBTITLE_RULES.maxDurationMs,
+  );
   hash = hashField(hash, tracks.length);
 
   for (const track of tracks) {
@@ -270,21 +283,21 @@ const parsePreferences = (value: unknown): LocalSessionPreferences | null => {
     typeof value.rulesMaxLineLength === "number" &&
     Number.isFinite(value.rulesMaxLineLength)
       ? value.rulesMaxLineLength
-      : 42;
+      : DEFAULT_SUBTITLE_RULES.maxLineLength;
   const rulesMaxCps =
     typeof value.rulesMaxCps === "number" && Number.isFinite(value.rulesMaxCps)
       ? value.rulesMaxCps
-      : 25;
+      : DEFAULT_SUBTITLE_RULES.maxCps;
   const rulesMinDurationMs =
     typeof value.rulesMinDurationMs === "number" &&
     Number.isFinite(value.rulesMinDurationMs)
       ? value.rulesMinDurationMs
-      : 1000;
+      : DEFAULT_SUBTITLE_RULES.minDurationMs;
   const rulesMaxDurationMs =
     typeof value.rulesMaxDurationMs === "number" &&
     Number.isFinite(value.rulesMaxDurationMs)
       ? value.rulesMaxDurationMs
-      : 8000;
+      : DEFAULT_SUBTITLE_RULES.maxDurationMs;
 
   return {
     showTrackLabels: value.showTrackLabels,

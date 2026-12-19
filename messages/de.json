@@ -25,7 +25,7 @@
     "saveSrt": "Speichern",
     "loadSrtFile": ".srt/.vtt-Datei laden",
     "newTrack": "Neue Spur erstellen",
-    "maxTracksReached": "Sie können maximal 4 Spuren hinzufügen",
+    "maxTracksReached": "Sie können maximal {max} Spuren hinzufügen",
     "reloadSrt": "SRT/VTT neu laden",
     "fromScratch": "Neu anfangen",
     "download": "Herunterladen",
@@ -137,6 +137,8 @@
     "setStartHint": "Start auf Abspielposition setzen ([)",
     "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
     "trimEndHint": "Ende auf Abspielposition kürzen (])",
+    "moveSubtitle": "um beim Bearbeiten zum vorherigen/nächsten Untertitel zu wechseln.",
+    "cancelEditing": "um die Bearbeitung des aktuellen Untertitels abzubrechen.",
     "switchTrack": "um zwischen Untertitelspuren zu wechseln, wenn mehrere vorhanden sind.",
     "undoRedo": "zum Rückgängigmachen,",
     "undoRedoAction": "zum Wiederherstellen."

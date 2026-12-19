@@ -1,11 +1,11 @@
+import { isMp4FamilyName } from "@/lib/media-formats";
+
 /**
  * Size cap for letting WaveSurfer decode a file natively (`decodeAudioData`).
  * Above it the browser would have to hold the whole decoded PCM in memory, so
  * the waveform degrades to a flat placeholder instead.
  */
 export const MAX_NATIVE_DECODE_BYTES = 100 * 1024 * 1024;
-
-const MP4_FAMILY_EXTENSIONS = /\.(mp4|m4a|mov)$/i;
 
 /**
  * Where the waveform peaks for a local file come from:
@@ -21,7 +21,7 @@ const MP4_FAMILY_EXTENSIONS = /\.(mp4|m4a|mov)$/i;
 export type PeaksSource = "extract" | "native" | "unavailable";
 
 export function isMp4Family(name: string): boolean {
-  return MP4_FAMILY_EXTENSIONS.test(name);
+  return isMp4FamilyName(name);
 }
 
 export function getPeaksSource(file: {

@@ -25,7 +25,7 @@
     "saveSrt": "儲存字幕",
     "loadSrtFile": "載入 .srt/.vtt 檔案",
     "newTrack": "開新字幕軌",
-    "maxTracksReached": "最多可以加 4 條字幕軌",
+    "maxTracksReached": "最多可以加 {max} 條字幕軌",
     "reloadSrt": "重新載入 .srt/.vtt",
     "fromScratch": "由頭開始",
     "download": "下載",
@@ -137,6 +137,8 @@
     "setStartHint": "將開始時間設為播放頭 ([)",
     "trimEnd": "將當前字幕嘅結束時間縮到播放頭位置（播放頭要喺字幕入面）。",
     "trimEndHint": "將結束時間縮到播放頭 (])",
+    "moveSubtitle": "喺編輯時去上一條／下一條字幕。",
+    "cancelEditing": "取消編輯當前字幕。",
     "switchTrack": "切換字幕軌，如果你有幾條字幕軌。",
     "undoRedo": "撤返，",
     "undoRedoAction": "做返。"

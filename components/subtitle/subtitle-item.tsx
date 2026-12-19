@@ -16,6 +16,7 @@ import {
 import { getCuePreviewSeekTime } from "@/lib/subtitle-playback";
 import { getTrackColor, getTrackHandleColor } from "@/lib/track-colors";
 import { computeCueMetrics, type CueWarning } from "@/lib/subtitle-metrics";
+import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import { cn, timeToSeconds } from "@/lib/utils";
 import type { Subtitle } from "@/types/subtitle";
 import { motion } from "motion/react";
@@ -137,9 +138,9 @@ const SubtitleItem = memo(function SubtitleItem({
       nextStartSeconds,
       {
         maxCps: rulesMaxCps,
-        maxWpm: 180,
+        maxWpm: DEFAULT_SUBTITLE_RULES.maxWpm,
         maxLineLength: rulesMaxLineLength,
-        maxLines: 2,
+        maxLines: DEFAULT_SUBTITLE_RULES.maxLines,
         minDurationSeconds: rulesMinDurationMs / 1000,
         maxDurationSeconds: rulesMaxDurationMs / 1000,
       },
@@ -255,9 +256,9 @@ const SubtitleItem = memo(function SubtitleItem({
                   <span
                     className={cn(
                       "font-semibold text-xs px-1.5 py-0.5 rounded-sm select-none",
-                      Math.round(cps) <= rulesMaxCps
-                        ? "text-green-600 dark:text-green-400 bg-green-500/10"
-                        : "text-[var(--ruby-9)] dark:text-[color(display-p3_0.715_0.193_0.262)] bg-amber-500/10 font-bold",
+                      cueWarnings.some((w) => w.kind === "cps_high")
+                        ? "text-[var(--ruby-9)] dark:text-[color(display-p3_0.715_0.193_0.262)] bg-amber-500/10 font-bold"
+                        : "text-green-600 dark:text-green-400 bg-green-500/10",
                     )}
                   >
                     {Math.round(cps)} {t("subtitleStats.cpsUnit")}

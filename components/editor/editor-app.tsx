@@ -25,6 +25,7 @@ import {
 import { errorDev, warnDev } from "@/lib/log";
 import { buildWorkspaceKey } from "@/lib/last-position";
 import type { OverlapReport } from "@/lib/overlap-report";
+import { stripLegacySubtitleUrlParams } from "@/lib/subtitle-url-import";
 import { getCuePreviewSeekTime } from "@/lib/subtitle-playback";
 import { computeLocalMediaPeaksKey } from "@/lib/waveform-peaks-cache";
 import { SubtitleNavigationProvider } from "@/context/subtitle-navigation-context";
@@ -143,9 +144,7 @@ function MainContent() {
     if (typeof window === "undefined") return;
     const searchParams = new URLSearchParams(window.location.search);
     if (searchParams.has("vimeo_id") || searchParams.has("vimeo_id_url")) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("vimeo_id");
-      url.searchParams.delete("vimeo_id_url");
+      const url = stripLegacySubtitleUrlParams(new URL(window.location.href));
       window.history.replaceState({}, "", url.toString());
     }
   }, []);

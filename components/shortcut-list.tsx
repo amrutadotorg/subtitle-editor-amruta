@@ -1,6 +1,8 @@
 "use client";
 
 import { useIsApplePlatform } from "@/hooks/use-is-apple-platform";
+import { SHORTCUT_KEYS } from "@/lib/shortcuts";
+import { TRACK_LIMIT } from "@/lib/subtitle-defaults";
 import { useTranslations } from "next-intl";
 
 /**
@@ -29,11 +31,12 @@ export default function ShortcutList() {
             {t("shortcuts.arrowsAction")}
           </li>
           <li>
-            <kbd>{mod}</kbd> + <kbd>j</kbd> {t("shortcuts.jumpBack")}{" "}
-            <kbd>{mod}</kbd> + <kbd>l</kbd> {t("shortcuts.jumpForward")}
+            <kbd>{mod}</kbd> + <kbd>{SHORTCUT_KEYS.jumpBack}</kbd>{" "}
+            {t("shortcuts.jumpBack")} <kbd>{mod}</kbd> +{" "}
+            <kbd>{SHORTCUT_KEYS.jumpForward}</kbd> {t("shortcuts.jumpForward")}
           </li>
           <li>
-            <kbd>{alt}</kbd> + <kbd>1</kbd>–<kbd>4</kbd>{" "}
+            <kbd>{alt}</kbd> + <kbd>1</kbd>–<kbd>{TRACK_LIMIT}</kbd>{" "}
             {t("shortcuts.switchTrack")}
           </li>
         </ul>
@@ -44,6 +47,13 @@ export default function ShortcutList() {
           {t("shortcuts.editingGroup")}
         </h4>
         <ul className="list-disc list-inside px-2">
+          <li>
+            <kbd>{mod}</kbd> + <kbd>↑</kbd>/<kbd>↓</kbd>{" "}
+            {t("shortcuts.moveSubtitle")}
+          </li>
+          <li>
+            <kbd>{SHORTCUT_KEYS.cancel}</kbd> {t("shortcuts.cancelEditing")}
+          </li>
           <li>
             <kbd>tab</kbd> / <kbd>enter</kbd> {t("shortcuts.tab")}
           </li>
@@ -63,10 +73,10 @@ export default function ShortcutList() {
             {t("shortcuts.mergeSubtitle")}
           </li>
           <li>
-            <kbd>[</kbd> {t("shortcuts.setStart")}
+            <kbd>{SHORTCUT_KEYS.setStart}</kbd> {t("shortcuts.setStart")}
           </li>
           <li>
-            <kbd>]</kbd> {t("shortcuts.trimEnd")}
+            <kbd>{SHORTCUT_KEYS.trimEnd}</kbd> {t("shortcuts.trimEnd")}
           </li>
           <li>
             <kbd>delete</kbd> {t("shortcuts.deleteSubtitle")}

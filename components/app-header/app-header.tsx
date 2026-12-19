@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/tooltip";
 import { useSubtitleState } from "@/context/subtitle";
 import type { SubtitleFileLoadOptions } from "@/hooks/use-subtitle-file-loader";
+import { MEDIA_ACCEPT } from "@/lib/media-formats";
 import { getTrackHandleColor } from "@/lib/track-colors";
 import type { SubtitleTrack } from "@/types/subtitle";
 import {
@@ -205,7 +206,7 @@ export function AppHeader({
             ref={mediaFileInputRef}
             type="file"
             className="hidden"
-            accept="audio/*,video/*"
+            accept={MEDIA_ACCEPT}
             onChange={(event) => {
               const file = event.target.files?.[0];
               if (!file) return;

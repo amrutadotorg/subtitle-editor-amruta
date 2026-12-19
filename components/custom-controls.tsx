@@ -19,6 +19,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useIsApplePlatform } from "@/hooks/use-is-apple-platform";
 import { secondsToTime } from "@/lib/utils";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
@@ -133,20 +134,8 @@ export default function CustomControls({
   onChangePlaybackRate,
 }: CustomControlsProps) {
   const t = useTranslations();
-  const [modifierKeyLabel, setModifierKeyLabel] = useState("ctrl");
-
-  useEffect(() => {
-    if (typeof navigator === "undefined") return;
-
-    const applePlatformPattern = /Mac|iPhone|iPad|iPod/i;
-    const userAgent = navigator.userAgent ?? "";
-
-    if (applePlatformPattern.test(userAgent)) {
-      setModifierKeyLabel("⌘");
-    } else {
-      setModifierKeyLabel("ctrl");
-    }
-  }, []);
+  const isApple = useIsApplePlatform();
+  const modifierKeyLabel = isApple ? "⌘" : "ctrl";
 
   const backwardShortcutLabel = `${modifierKeyLabel} + J`;
   const forwardShortcutLabel = `${modifierKeyLabel} + L`;

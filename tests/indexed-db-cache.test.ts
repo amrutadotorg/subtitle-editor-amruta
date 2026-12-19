@@ -2,12 +2,18 @@ import "fake-indexeddb/auto";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  LEGACY_VIMEO_DB_NAME,
   clearLegacyVimeoCache,
   deleteDatabaseSafely,
 } from "../lib/indexed-db-cache";
+import {
+  WAVEFORM_CACHE_DB_NAME,
+  WAVEFORM_PEAKS_STORE,
+} from "../lib/waveform-peaks-cache";
 
-const VIMEO_DB = "subtitle-editor-vimeo-cache";
-const PEAKS_DB = "subtitle-editor-waveform-cache";
+const VIMEO_DB = LEGACY_VIMEO_DB_NAME;
+const PEAKS_DB = WAVEFORM_CACHE_DB_NAME;
+const PEAKS_STORE = WAVEFORM_PEAKS_STORE;
 
 const openDatabase = (name: string, storeName: string) =>
   new Promise<IDBDatabase>((resolve, reject) => {
@@ -56,13 +62,13 @@ test("clearLegacyVimeoCache leaves the waveform peaks cache untouched", async ()
   await writeRecord(vimeo, "files", "1");
   vimeo.close();
 
-  const peaks = await openDatabase(PEAKS_DB, "peaks");
-  await writeRecord(peaks, "peaks", "local:v1:a.mp4:1:1");
+  const peaks = await openDatabase(PEAKS_DB, PEAKS_STORE);
+  await writeRecord(peaks, PEAKS_STORE, "local:v1:a.mp4:1:1");
 
   await clearLegacyVimeoCache();
 
   assert.equal(await hasDatabase(PEAKS_DB), true);
-  assert.deepEqual(await readKeys(peaks, "peaks"), ["local:v1:a.mp4:1:1"]);
+  assert.deepEqual(await readKeys(peaks, PEAKS_STORE), ["local:v1:a.mp4:1:1"]);
   peaks.close();
 });
 

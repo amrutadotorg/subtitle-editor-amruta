@@ -25,7 +25,7 @@
     "saveSrt": "保存",
     "loadSrtFile": "加载 .srt / .vtt 文件",
     "newTrack": "添加新轨道",
-    "maxTracksReached": "最多可添加 4 条轨道",
+    "maxTracksReached": "最多可添加 {max} 条轨道",
     "reloadSrt": "重新加载 .srt / .vtt 文件",
     "fromScratch": "从零开始",
     "download": "下载",
@@ -137,6 +137,8 @@
     "setStartHint": "将开始时间设为播放头 ([)",
     "trimEnd": "将当前字幕的结束时间缩短到播放头位置（播放头必须位于字幕内）。",
     "trimEndHint": "将结束时间缩短到播放头 (])",
+    "moveSubtitle": "在编辑时跳到上一条/下一条字幕。",
+    "cancelEditing": "取消编辑当前字幕。",
     "switchTrack": "切换字幕轨道（如有多条轨道）。",
     "undoRedo": "撤销，",
     "undoRedoAction": "重做。"

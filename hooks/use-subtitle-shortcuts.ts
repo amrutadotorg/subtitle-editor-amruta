@@ -2,8 +2,10 @@
 
 import { useEffect } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import { timeToSeconds } from "@/lib/utils";
+import { isApplePlatformUserAgent } from "@/lib/platform";
+import { SHORTCUT_KEYS, parseTrackSwitchDigit } from "@/lib/shortcuts";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
+import { timeToSeconds } from "@/lib/utils";
 
 interface SubtitleShortcutsOptions {
   subtitles: Subtitle[];
@@ -67,7 +69,10 @@ export function useSubtitleShortcuts({
       // characters keeps the shortcuts reachable through AltGr on layouts
       // that need them for "[" and "]", and excludes "{" / "}" which Shift
       // produces on US layouts.
-      if (event.key === "[" || event.key === "]") {
+      if (
+        event.key === SHORTCUT_KEYS.setStart ||
+        event.key === SHORTCUT_KEYS.trimEnd
+      ) {
         const activeElement = document.activeElement as HTMLElement | null;
         if (
           activeElement?.isContentEditable ||
@@ -76,7 +81,7 @@ export function useSubtitleShortcuts({
           return;
         }
 
-        if (event.key === "]") {
+        if (event.key === SHORTCUT_KEYS.trimEnd) {
           if (!trimSubtitleEndAtPlayheadAction) {
             return;
           }
@@ -93,7 +98,7 @@ export function useSubtitleShortcuts({
         return;
       }
 
-      if (event.key === "Tab" || event.key === "Enter") {
+      if (event.key === SHORTCUT_KEYS.tab || event.key === SHORTCUT_KEYS.edit) {
         event.preventDefault();
         const currentSubtitleIndex = subtitles.findIndex((sub) => {
           const startTimeSeconds = timeToSeconds(sub.startTime);
@@ -170,17 +175,9 @@ export function useSubtitleShortcuts({
         return;
       }
 
-      let index = -1;
-      if (event.code.startsWith("Digit")) {
-        const n = Number.parseInt(event.code.replace("Digit", ""), 10);
-        if (Number.isInteger(n) && n >= 1 && n <= 4) {
-          index = n - 1;
-        }
-      } else if (event.key >= "1" && event.key <= "4") {
-        index = Number.parseInt(event.key, 10) - 1;
-      }
+      const index = parseTrackSwitchDigit(event);
 
-      if (index >= 0 && index < tracks.length) {
+      if (index !== null && index < tracks.length) {
         event.preventDefault();
         const targetTrack = tracks[index];
         if (targetTrack && targetTrack.id !== activeTrackId) {
@@ -195,12 +192,22 @@ export function useSubtitleShortcuts({
 
   useEffect(() => {
     const handleUndoRedo = (event: KeyboardEvent) => {
-      const isMac =
-        typeof navigator !== "undefined" &&
-        navigator.platform.toUpperCase().includes("MAC");
-      const modKey = isMac ? event.metaKey : event.ctrlKey;
+      const activeElement = document.activeElement as HTMLElement | null;
+      if (
+        activeElement?.tagName === "INPUT" ||
+        activeElement?.tagName === "TEXTAREA" ||
+        activeElement?.isContentEditable
+      ) {
+        return;
+      }
 
-      if (modKey && !event.shiftKey && event.key.toLowerCase() === "z") {
+      const isApple =
+        typeof navigator !== "undefined" &&
+        isApplePlatformUserAgent(navigator.userAgent);
+      const modKey = isApple ? event.metaKey : event.ctrlKey;
+      const key = event.key.toLowerCase();
+
+      if (modKey && !event.shiftKey && key === SHORTCUT_KEYS.undo) {
         if (canUndoSubtitles) {
           event.preventDefault();
           undoSubtitles();
@@ -208,7 +215,7 @@ export function useSubtitleShortcuts({
         return;
       }
 
-      if (modKey && event.shiftKey && event.key.toLowerCase() === "z") {
+      if (modKey && event.shiftKey && key === SHORTCUT_KEYS.undo) {
         if (canRedoSubtitles) {
           event.preventDefault();
           redoSubtitles();

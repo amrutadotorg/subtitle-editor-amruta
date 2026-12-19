@@ -1,4 +1,5 @@
 import { getTrackColor, getTrackHandleColor } from "@/lib/track-colors";
+import { MIN_TRIMMED_CUE_DURATION_SECONDS } from "@/lib/subtitle-trim";
 import { timeToSeconds } from "@/lib/utils";
 import type { Subtitle, SubtitleTrack } from "@/types/subtitle";
 import type WaveSurfer from "wavesurfer.js";
@@ -271,7 +272,7 @@ export const createRegionForSubtitle = ({
     color: getTrackColor(trackIndex),
     drag: true,
     resize: true,
-    minLength: 0.1,
+    minLength: MIN_TRIMMED_CUE_DURATION_SECONDS,
   });
   positionRegionElement(region, trackIndex, trackCount);
   applyRegionHandleStyles(region, getTrackHandleColor(trackIndex));

@@ -25,7 +25,7 @@
     "saveSrt": "Salvar",
     "loadSrtFile": "Carregar arquivo .srt / .vtt",
     "newTrack": "Adicionar Nova Faixa",
-    "maxTracksReached": "Você pode adicionar no máximo 4 faixas",
+    "maxTracksReached": "Você pode adicionar no máximo {max} faixas",
     "reloadSrt": "Recarregar arquivo .srt / .vtt",
     "fromScratch": "Do Zero",
     "download": "Baixar",
@@ -137,6 +137,8 @@
     "setStartHint": "Definir início na posição de reprodução ([)",
     "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
     "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
+    "moveSubtitle": "para ir para a legenda anterior/seguinte durante a edição.",
+    "cancelEditing": "para cancelar a edição da legenda atual.",
     "switchTrack": "para alternar entre faixas de legendas, se você tiver várias.",
     "undoRedo": "para desfazer,",
     "undoRedoAction": "para refazer."

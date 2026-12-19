@@ -4,6 +4,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import type { Subtitle } from "@/types/subtitle";
+import { DEFAULT_SUBTITLE_DURATION_SECONDS } from "@/lib/subtitle-defaults";
 import { IconFold, IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
@@ -71,7 +72,7 @@ export default function SubtitleItemMergeActions({
                 subtitle.id,
                 !isLastItem && nextSubtitle ? nextSubtitle.id : null,
                 "",
-                event.shiftKey ? 3 : undefined,
+                event.shiftKey ? DEFAULT_SUBTITLE_DURATION_SECONDS : undefined,
               );
             }
           }}

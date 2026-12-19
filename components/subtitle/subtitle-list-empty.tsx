@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SUBTITLE_ACCEPT } from "@/lib/media-formats";
 import { useTranslations } from "next-intl";
 
 interface SubtitleListEmptyProps {
@@ -21,7 +22,7 @@ export default function SubtitleListEmpty({
         <Input
           type="file"
           className="hidden"
-          accept=".srt,.vtt"
+          accept={SUBTITLE_ACCEPT}
           onChange={onFileSelect}
         />
       </Label>

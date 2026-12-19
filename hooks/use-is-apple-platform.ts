@@ -1,12 +1,13 @@
 import { useSyncExternalStore } from "react";
-
-const APPLE_PLATFORM_PATTERN = /Mac|iPhone|iPad|iPod/i;
+import { isApplePlatformUserAgent } from "@/lib/platform";
 
 // The user agent never changes during a session, so there is nothing to subscribe to.
 const subscribe = () => () => {};
 
 const isApplePlatform = () =>
-  APPLE_PLATFORM_PATTERN.test(navigator.userAgent ?? "");
+  isApplePlatformUserAgent(
+    typeof navigator === "undefined" ? undefined : navigator.userAgent,
+  );
 
 const isApplePlatformOnServer = () => false;
 

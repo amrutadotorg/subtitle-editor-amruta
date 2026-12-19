@@ -1,8 +1,18 @@
 import type { Subtitle } from "@/types/subtitle";
 
-import { secondsToTime, timeToSeconds } from "./utils";
+import { DEFAULT_SUBTITLE_DURATION_SECONDS } from "@/lib/subtitle-defaults";
+import { secondsToTime, timeToSeconds } from "@/lib/utils";
 
-const DEFAULT_SUBTITLE_DURATION = 3; // seconds
+/**
+ * Create the placeholder cue used when starting a track from scratch.
+ */
+export const createDefaultSubtitle = (text: string): Subtitle => ({
+  uuid: crypto.randomUUID(),
+  id: 1,
+  startTime: "00:00:00,000",
+  endTime: secondsToTime(DEFAULT_SUBTITLE_DURATION_SECONDS),
+  text,
+});
 
 export const parseSRT = (srtContent: string): Subtitle[] => {
   const subtitles: Subtitle[] = [];
@@ -220,7 +230,9 @@ export const updateSubtitleStartTime = (id: number, newTime: string) => {
         return {
           ...sub,
           startTime: newTime,
-          endTime: secondsToTime(newStartSec + 3),
+          endTime: secondsToTime(
+            newStartSec + DEFAULT_SUBTITLE_DURATION_SECONDS,
+          ),
         };
       }
       return sub;
@@ -321,15 +333,7 @@ export const addSubtitle = (
   durationHint?: number,
 ): Subtitle[] => {
   if (subtitles.length === 0) {
-    return [
-      {
-        uuid: crypto.randomUUID(),
-        id: 1,
-        startTime: "00:00:00,000",
-        endTime: "00:00:03,000",
-        text: newSubtitleText,
-      },
-    ];
+    return [createDefaultSubtitle(newSubtitleText)];
   }
 
   const beforeSub = subtitles.find((s) => s.id === beforeId);
@@ -339,7 +343,7 @@ export const addSubtitle = (
   if (afterId === null) {
     // Adding at the end
     const endTimeSeconds =
-      timeToSeconds(beforeSub.endTime) + DEFAULT_SUBTITLE_DURATION;
+      timeToSeconds(beforeSub.endTime) + DEFAULT_SUBTITLE_DURATION_SECONDS;
     newSubtitle = {
       uuid: crypto.randomUUID(), // Assign new UUID
       id: beforeSub.id + 1, // Will be reordered later

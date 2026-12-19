@@ -25,7 +25,7 @@
     "saveSrt": "Zapisz",
     "loadSrtFile": "Wczytaj plik .srt / .vtt",
     "newTrack": "Dodaj nową ścieżkę",
-    "maxTracksReached": "Możesz dodać maksymalnie 4 ścieżki",
+    "maxTracksReached": "Możesz dodać maksymalnie {max} ścieżki",
     "reloadSrt": "Przeładuj plik .srt / .vtt",
     "fromScratch": "Od nowa",
     "download": "Pobierz",
@@ -137,6 +137,8 @@
     "setStartHint": "Ustaw początek na pozycji odtwarzania ([)",
     "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
     "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
+    "moveSubtitle": "aby przejść do poprzedniego/następnego napisu podczas edycji.",
+    "cancelEditing": "aby anulować edycję bieżącego napisu.",
     "switchTrack": "aby przełączać ścieżki napisów (jeśli jest ich więcej).",
     "undoRedo": "aby cofnąć,",
     "undoRedoAction": "aby ponowić."

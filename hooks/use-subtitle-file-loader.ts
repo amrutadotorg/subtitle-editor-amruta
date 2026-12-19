@@ -3,6 +3,7 @@
 import type { SubtitleActions } from "@/hooks/use-subtitle-actions";
 import { buildOverlapReport, type OverlapReport } from "@/lib/overlap-report";
 import {
+  createDefaultSubtitle,
   extractVttPrologue,
   parseSRT,
   parseVTT,
@@ -152,18 +153,7 @@ export const useSubtitleFileLoader = ({
   );
 
   const handleStartFromScratch = useCallback(() => {
-    setInitialSubtitles(
-      [
-        {
-          uuid: crypto.randomUUID(),
-          id: 1,
-          startTime: "00:00:00,000",
-          endTime: "00:00:03,000",
-          text: newSubtitleText,
-        },
-      ],
-      newTrackName,
-    );
+    setInitialSubtitles([createDefaultSubtitle(newSubtitleText)], newTrackName);
   }, [newSubtitleText, newTrackName, setInitialSubtitles]);
 
   return {

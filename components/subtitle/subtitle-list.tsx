@@ -6,6 +6,7 @@ import {
 } from "@/context/subtitle";
 import type { SubtitleFileLoadOptions } from "@/hooks/use-subtitle-file-loader";
 import type { OverlapPartnersByUuid } from "@/lib/overlap-report";
+import { createDefaultSubtitle } from "@/lib/subtitle-operations";
 import type { Subtitle } from "@/types/subtitle";
 import { AnimatePresence } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -179,13 +180,7 @@ const SubtitleList = forwardRef<SubtitleListRef, SubtitleListProps>(
     const handleStartFromScratch = () => {
       if (!activeTrackId) return;
       loadSubtitlesIntoTrack(activeTrackId, [
-        {
-          uuid: crypto.randomUUID(),
-          id: 1,
-          startTime: "00:00:00,000",
-          endTime: "00:00:03,000",
-          text: t("subtitle.newSubtitle"),
-        },
+        createDefaultSubtitle(t("subtitle.newSubtitle")),
       ]);
     };
 

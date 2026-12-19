@@ -9,6 +9,7 @@ import {
   loadSettingsFromStorage,
   type LocalSessionPreferences,
 } from "@/lib/local-session";
+import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import { timeToSeconds } from "@/lib/utils";
 import type { SubtitleTrack } from "@/types/subtitle";
 import React, { useCallback, useMemo, useState } from "react";
@@ -39,16 +40,23 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
     () => loadSettingsFromStorage()?.playInBackground ?? false,
   );
   const [rulesMaxLineLength, setRulesMaxLineLength] = useState<number>(
-    () => loadSettingsFromStorage()?.rulesMaxLineLength ?? 42,
+    () =>
+      loadSettingsFromStorage()?.rulesMaxLineLength ??
+      DEFAULT_SUBTITLE_RULES.maxLineLength,
   );
   const [rulesMaxCps, setRulesMaxCps] = useState<number>(
-    () => loadSettingsFromStorage()?.rulesMaxCps ?? 25,
+    () =>
+      loadSettingsFromStorage()?.rulesMaxCps ?? DEFAULT_SUBTITLE_RULES.maxCps,
   );
   const [rulesMinDurationMs, setRulesMinDurationMs] = useState<number>(
-    () => loadSettingsFromStorage()?.rulesMinDurationMs ?? 1000,
+    () =>
+      loadSettingsFromStorage()?.rulesMinDurationMs ??
+      DEFAULT_SUBTITLE_RULES.minDurationMs,
   );
   const [rulesMaxDurationMs, setRulesMaxDurationMs] = useState<number>(
-    () => loadSettingsFromStorage()?.rulesMaxDurationMs ?? 8000,
+    () =>
+      loadSettingsFromStorage()?.rulesMaxDurationMs ??
+      DEFAULT_SUBTITLE_RULES.maxDurationMs,
   );
 
   const {
@@ -95,10 +103,16 @@ export function SubtitleProvider({ children }: SubtitleProviderProps) {
     setAddSpaceOnMerge(prefs.addSpaceOnMerge);
     setClampOverlaps(prefs.clampOverlaps);
     setPlayInBackground(prefs.playInBackground);
-    setRulesMaxLineLength(prefs.rulesMaxLineLength ?? 42);
-    setRulesMaxCps(prefs.rulesMaxCps ?? 25);
-    setRulesMinDurationMs(prefs.rulesMinDurationMs ?? 1000);
-    setRulesMaxDurationMs(prefs.rulesMaxDurationMs ?? 8000);
+    setRulesMaxLineLength(
+      prefs.rulesMaxLineLength ?? DEFAULT_SUBTITLE_RULES.maxLineLength,
+    );
+    setRulesMaxCps(prefs.rulesMaxCps ?? DEFAULT_SUBTITLE_RULES.maxCps);
+    setRulesMinDurationMs(
+      prefs.rulesMinDurationMs ?? DEFAULT_SUBTITLE_RULES.minDurationMs,
+    );
+    setRulesMaxDurationMs(
+      prefs.rulesMaxDurationMs ?? DEFAULT_SUBTITLE_RULES.maxDurationMs,
+    );
   }, []);
 
   const { trackHistoriesRef } = useTrackHistorySync({

@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { renderHook, waitFor } from "@testing-library/react";
+import { LEGACY_VIMEO_DB_NAME } from "../lib/indexed-db-cache";
 import { useLegacyCacheCleanup } from "../hooks/use-legacy-cache-cleanup";
 
 const dom = new JSDOM("<!doctype html><html><body></body></html>", {
@@ -18,7 +19,7 @@ Object.defineProperty(globalThis, "navigator", {
 });
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 
-const VIMEO_DB = "subtitle-editor-vimeo-cache";
+const VIMEO_DB = LEGACY_VIMEO_DB_NAME;
 
 const createVimeoDatabase = () =>
   new Promise<void>((resolve, reject) => {

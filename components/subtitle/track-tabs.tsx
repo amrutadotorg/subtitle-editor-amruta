@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useOverlapReport } from "@/hooks/use-overlap-report";
 import type { SubtitleFileLoadOptions } from "@/hooks/use-subtitle-file-loader";
 import { buildOverlapPartnerMap } from "@/lib/overlap-report";
+import { SUBTITLE_ACCEPT } from "@/lib/media-formats";
 import { getTrackColor, getTrackHandleColor } from "@/lib/track-colors";
 import type { SubtitleTrack } from "@/types/subtitle";
 import { useTranslations } from "next-intl";
@@ -78,7 +79,7 @@ export default function TrackTabs({
           <Input
             type="file"
             className="hidden"
-            accept=".srt,.vtt"
+            accept={SUBTITLE_ACCEPT}
             onChange={async (event) => {
               const file = event.target.files?.[0];
               if (!file) return;

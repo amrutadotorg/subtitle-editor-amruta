@@ -1,4 +1,5 @@
 import type { Subtitle } from "@/types/subtitle";
+import { DEFAULT_SUBTITLE_RULES } from "@/lib/subtitle-defaults";
 import { timeToSeconds } from "@/lib/utils";
 
 // ---------------------------------------------------------------------------
@@ -15,18 +16,12 @@ interface MetricsThresholds {
 }
 
 export const METRICS_THRESHOLDS: MetricsThresholds = {
-  /** Characters per second — Netflix/BBC conservative default */
-  maxCps: 20,
-  /** Words per minute */
-  maxWpm: 180,
-  /** Maximum characters on any single line */
-  maxLineLength: 42,
-  /** Maximum number of text lines per cue */
-  maxLines: 2,
-  /** Minimum cue duration in seconds */
-  minDurationSeconds: 1.0,
-  /** Maximum cue duration in seconds */
-  maxDurationSeconds: 7.0,
+  maxCps: DEFAULT_SUBTITLE_RULES.maxCps,
+  maxWpm: DEFAULT_SUBTITLE_RULES.maxWpm,
+  maxLineLength: DEFAULT_SUBTITLE_RULES.maxLineLength,
+  maxLines: DEFAULT_SUBTITLE_RULES.maxLines,
+  minDurationSeconds: DEFAULT_SUBTITLE_RULES.minDurationMs / 1000,
+  maxDurationSeconds: DEFAULT_SUBTITLE_RULES.maxDurationMs / 1000,
 };
 
 // ---------------------------------------------------------------------------

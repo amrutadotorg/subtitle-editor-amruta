@@ -1,7 +1,7 @@
-const DB_NAME = "subtitle-editor-waveform-cache";
-const DB_VERSION = 2;
-const STORE_NAME = "peaks";
-const MAX_CACHE_ENTRIES = 5;
+export const WAVEFORM_CACHE_DB_NAME = "subtitle-editor-waveform-cache";
+const WAVEFORM_CACHE_DB_VERSION = 2;
+export const WAVEFORM_PEAKS_STORE = "peaks";
+const MAX_WAVEFORM_CACHE_ENTRIES = 5;
 
 /**
  * Version of the peak-generation algorithm (see `pointsPerSecond` in
@@ -11,8 +11,15 @@ const MAX_CACHE_ENTRIES = 5;
  */
 const PEAKS_ALGORITHM_VERSION = "v2";
 
-const KEY_NAMESPACE = "local:";
-const KEY_PREFIX = `${KEY_NAMESPACE}${PEAKS_ALGORITHM_VERSION}:`;
+const PEAKS_KEY_NAMESPACE = "local:";
+const PEAKS_KEY_PREFIX = `${PEAKS_KEY_NAMESPACE}${PEAKS_ALGORITHM_VERSION}:`;
+
+const DB_NAME = WAVEFORM_CACHE_DB_NAME;
+const DB_VERSION = WAVEFORM_CACHE_DB_VERSION;
+const STORE_NAME = WAVEFORM_PEAKS_STORE;
+const MAX_CACHE_ENTRIES = MAX_WAVEFORM_CACHE_ENTRIES;
+const KEY_NAMESPACE = PEAKS_KEY_NAMESPACE;
+const KEY_PREFIX = PEAKS_KEY_PREFIX;
 
 interface PeaksCacheEntry {
   peaks: Float32Array; // structured clone supports Float32Array
