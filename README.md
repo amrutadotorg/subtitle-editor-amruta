@@ -34,7 +34,7 @@ I talked about my design principles in [this issue](https://github.com/laubongha
 
 ### Tech stacks
 
-- Next.js 16 + React 19 + TypeScript 6
+- Next.js 16 + React 19 + TypeScript 7
 - shadcn/ui + Radix UI + Tailwind CSS 4
 - wavesurfer.js 7
 - Native HTML media elements
