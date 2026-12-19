@@ -36,7 +36,7 @@ I talked about my design principles in [this issue](https://github.com/laubongha
 
 - Next.js 16 + React 19 + TypeScript 7
 - shadcn/ui + Radix UI + Tailwind CSS 4
-- wavesurfer.js 7
+- wavesurfer.js 8
 - Native HTML media elements
 - Tabler icons
 - Motion (Framer Motion successor)

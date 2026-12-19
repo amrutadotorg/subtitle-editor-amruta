@@ -15,7 +15,7 @@ Version numbers drift — check `package.json` rather than trusting this table.
 | Components  | shadcn/ui New York + Radix primitives, `@tabler/icons-react`                                              |
 | State       | Split React Contexts in `context/subtitle/`, custom hooks                                                 |
 | i18n        | next-intl, 13 locales, deep-merged fallback to English                                                    |
-| Media       | wavesurfer.js 7 + `@wavesurfer/react`, mp4box for MP4 parsing                                             |
+| Media       | wavesurfer.js 8 + `@wavesurfer/react`, mp4box for MP4 parsing                                             |
 | Tests       | Bun test runner (`bun test --parallel`), Testing Library, jsdom                                           |
 | Lint/format | Bun 1.5 native (`bun lint`, `bun fmt`, `bun check`) configured in `bunfig.toml`                           |
 | PWA         | `@serwist/turbopack` (`app/sw.ts` → `/serwist/sw.js`, `SerwistProvider`)                                  |

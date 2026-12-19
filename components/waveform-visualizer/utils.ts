@@ -8,6 +8,8 @@ import RegionsPlugin, {
 } from "wavesurfer.js/dist/plugins/regions.esm.js";
 import type { RegionMapEntry } from "./use-label-measurements";
 
+export type RegionsPluginInstance = ReturnType<typeof RegionsPlugin.create>;
+
 const DEFAULT_HANDLE_COLOR = "#ef4444";
 type Theme = "light" | "dark";
 
@@ -148,10 +150,13 @@ export const applyRegionHandleStyles = (
 
 export const getRegionsPlugin = (
   wavesurfer: WaveSurfer,
-): RegionsPlugin | undefined =>
+): RegionsPluginInstance | undefined =>
   wavesurfer
     .getActivePlugins()
-    .find((plugin): plugin is RegionsPlugin => plugin instanceof RegionsPlugin);
+    .find(
+      (plugin): plugin is RegionsPluginInstance =>
+        plugin instanceof RegionsPlugin,
+    );
 
 export const hasStructuralRegionChange = (
   previousTracks: SubtitleTrack[],
@@ -249,7 +254,7 @@ export const createRegionForSubtitle = ({
   theme,
   subtitleToRegionMap,
 }: {
-  regionsPlugin: RegionsPlugin;
+  regionsPlugin: RegionsPluginInstance;
   subtitle: Subtitle;
   trackId: string;
   trackIndex: number;
@@ -273,6 +278,7 @@ export const createRegionForSubtitle = ({
     drag: true,
     resize: true,
     minLength: MIN_TRIMMED_CUE_DURATION_SECONDS,
+    avoidOverlapping: false,
   });
   positionRegionElement(region, trackIndex, trackCount);
   applyRegionHandleStyles(region, getTrackHandleColor(trackIndex));
@@ -296,7 +302,7 @@ export const syncRegionForSubtitle = ({
   trackCount,
   theme,
 }: {
-  regionsPlugin: RegionsPlugin;
+  regionsPlugin: RegionsPluginInstance;
   subtitleToRegionMap: Map<string, RegionMapEntry>;
   subtitle: Subtitle;
   trackId: string;

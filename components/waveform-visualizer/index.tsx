@@ -88,17 +88,7 @@ export default forwardRef(function WaveformVisualizer(
     setIsLoading,
   });
 
-  const regionPlugin = useMemo(() => {
-    const rp = RegionsPlugin.create();
-    Reflect.set(
-      rp as unknown as Record<string, unknown>,
-      "avoidOverlapping",
-      () => {
-        // Override the private avoidOverlapping helper to allow intersecting regions
-      },
-    );
-    return rp;
-  }, []);
+  const regionPlugin = useMemo(() => RegionsPlugin.create(), []);
 
   const timelinePlugin = useMemo(
     () =>
@@ -209,11 +199,15 @@ export default forwardRef(function WaveformVisualizer(
     }
 
     try {
-      wavesurfer.play();
+      void wavesurfer.play().catch((error) => {
+        warnDev("Failed to resume waveform playback:", error);
+        onPlayPause(false);
+      });
     } catch (error) {
       warnDev("Failed to resume waveform playback:", error);
+      onPlayPause(false);
     }
-  }, [wavesurfer]);
+  }, [onPlayPause, wavesurfer]);
 
   /****************************************************************
    * Scrolling and zooming the waveform
@@ -358,14 +352,18 @@ export default forwardRef(function WaveformVisualizer(
     if (!wavesurfer) return;
     try {
       if (isPlaying) {
-        wavesurfer.play();
+        void wavesurfer.play().catch((error) => {
+          warnDev("Failed to start waveform playback:", error);
+          onPlayPause(false);
+        });
       } else {
         wavesurfer.pause();
       }
     } catch (error) {
       warnDev("Play/pause operation failed:", error);
+      onPlayPause(false);
     }
-  }, [isPlaying, wavesurfer]);
+  }, [isPlaying, onPlayPause, wavesurfer]);
 
   return (
     <div className="relative w-full h-full border-black">

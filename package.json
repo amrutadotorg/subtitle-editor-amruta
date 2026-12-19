@@ -41,7 +41,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "^3.5.0",
-    "wavesurfer.js": "^7.12.6"
+    "wavesurfer.js": "^8.1.2"
   },
   "devDependencies": {
     "@serwist/turbopack": "^9.6.0",

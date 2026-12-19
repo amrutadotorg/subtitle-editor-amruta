@@ -3,8 +3,8 @@ import { getPreviewContrastColor, hexToRgba } from "@/lib/track-colors";
 import { useCallback, useRef } from "react";
 import type WaveSurfer from "wavesurfer.js";
 import type { Region } from "wavesurfer.js/dist/plugins/regions.esm.js";
-import RegionsPlugin from "wavesurfer.js/dist/plugins/regions.esm.js";
 import type { RegionMapEntry } from "./use-label-measurements";
+import { getRegionsPlugin } from "./utils";
 
 /**
  * Manages the translucent overlay regions shown during bulk offset preview.
@@ -29,10 +29,7 @@ export function usePreviewRegions(
       }
       if (!duration) return;
 
-      const regionsPlugin = wavesurfer
-        .getActivePlugins()
-        .find((plugin) => plugin instanceof RegionsPlugin) as
-        RegionsPlugin | undefined;
+      const regionsPlugin = getRegionsPlugin(wavesurfer);
       if (!regionsPlugin) return;
 
       previewRegionMap.current.forEach((overlay, uuid) => {
@@ -59,8 +56,9 @@ export function usePreviewRegions(
         const overlayFill = hexToRgba(contrast, 0.25);
         const overlayBorder = contrast;
 
-        let overlay = previewRegionMap.current.get(uuid);
-        if (!overlay) {
+        const existingOverlay = previewRegionMap.current.get(uuid);
+        let overlay: Region;
+        if (!existingOverlay) {
           overlay = regionsPlugin.addRegion({
             id: `preview-${uuid}`,
             start: data.startSeconds,
@@ -68,9 +66,11 @@ export function usePreviewRegions(
             drag: false,
             resize: false,
             color: overlayFill,
+            avoidOverlapping: false,
           });
           previewRegionMap.current.set(uuid, overlay);
         } else {
+          overlay = existingOverlay;
           overlay.setOptions({
             start: data.startSeconds,
             end: data.endSeconds,

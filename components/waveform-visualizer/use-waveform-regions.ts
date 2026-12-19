@@ -78,7 +78,7 @@ export const useWaveformRegions = ({
     const regionsPlugin = getRegionsPlugin(wavesurfer);
     if (!regionsPlugin) return;
 
-    regionsPlugin.getRegions().forEach((region) => {
+    regionsPlugin.getRegions().forEach((region: Region) => {
       region.remove();
     });
     regionsPlugin.clearRegions();
