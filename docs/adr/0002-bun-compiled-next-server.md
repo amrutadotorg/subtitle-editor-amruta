@@ -20,14 +20,16 @@ aarch64/musl, same mounts and env):
 - cold start to first 200 on `/api/health`: median 1079 → 324 ms (−70%; one
   3.5 s cold-page-cache outlier observed);
 - image size: 276 → 284 MB (+2.9%, i.e. not smaller); build time +25 s;
-- parity: 34/34 checks on both variants (SSO redirect 307, public pages,
-  editor HTML and hashed asset, next-intl routing, both subtitle-volume APIs
-  with byte-identical bodies, PWA manifest/service worker/offline, `headers()`
-  CSP and friends, gzip).
+- parity: 34/34 checks with the spike's original harness on both variants (SSO
+  redirect 307, public pages, editor HTML and hashed asset, next-intl routing,
+  both subtitle-volume APIs with byte-identical bodies, PWA
+  manifest/service worker/offline, `headers()` CSP and friends, gzip).
 
 Implementation #40 re-measured the built production image on the same host:
 idle RSS 16.06 MiB, peak 36.98 MiB under the 50-request smoke, cold-start
-median 337 ms (5 starts), image 284 MB, build 160 s, parity 34/34.
+median 337 ms (5 starts), image 284 MB, build 160 s, parity with the tightened
+harness 37/37 (35/35 when the two fixture-only 500 checks are omitted against
+real volumes without fixture directories).
 
 ## Decision
 
@@ -40,27 +42,55 @@ embedded with `--asset`; `/app/captions` and `/app/shared_uploads` stay
 external bind-mounted volumes; env comes from the container
 (`NODE_ENV=production`; the compiled binary does not read `.env`).
 
-We keep the runtime's default `Content-Type` for API error responses instead of
-normalising them in code. The former Node defaults differ from the compiled
-runtime's: JSON errors are `application/json` vs `application/json;charset=utf-8`,
-and plain-text 400/403/404/500 responses had `text/plain;charset=UTF-8` vs no
-`Content-Type` header. Status codes, bodies, authentication and all configured
-headers are identical. The API endpoints are internal, behind SSO, and consumed
-by the browser via `.json()`/`.text()`, so the difference has no functional
-impact. This deviation is known and accepted; the parity harness
-(`scripts/parity-smoke.mjs`) asserts both expected values and fails on any other
-header difference.
+Decision 1B (accept runtime defaults) keeps the runtime's default
+`Content-Type` for API responses instead of normalising them in code. The two
+runtimes' defaults differ: JSON errors are `application/json` on Node vs
+`application/json;charset=utf-8` on the compiled binary; plain-text API
+responses that rely on the default — health 200 `OK` plus 400/403/404/500
+error bodies — have `text/plain;charset=UTF-8` on Node vs no `Content-Type` on
+the compiled binary. Because compiled plain responses have no compressible
+`Content-Type`, they are also sent without gzip/`Content-Encoding` and with
+`Accept-Encoding` omitted from `Vary` when the client accepts gzip; JSON errors
+still gzip. Status codes, bodies, authentication and all configured headers are
+identical. The API endpoints are internal, behind SSO, and consumed by the
+browser via `.json()`/`.text()`, so the difference has no functional impact.
+This deviation is known and accepted; do not normalise it in API code.
+
+The parity harness (`scripts/parity-smoke.mjs` with helpers in
+`scripts/parity/`) pins the complete response header set for every checked
+response against the selected variant: each non-volatile header must match
+exactly, and any missing, added or changed header fails. Only genuinely
+volatile values are normalised: `date`/`etag`/`last-modified` are validated by
+shape, `content-length` must equal the actual body bytes, and the `link`
+header's origin and build-hashed font paths are substituted before exact
+comparison. `next.config.ts` `headers()` are asserted on every checked
+response. The named check
+`known accepted deviation: API Content-Type defaults` verifies the expected
+values and counts of the JSON-error and plain-default kinds (including the
+health 200 response) and rejects any other `Content-Type` mismatch. Coverage
+includes both subtitle APIs for
+401/400/404/400-traversal/200 and 500 (500 via repository fixture directories
+named like valid `.vtt` files, so `fs.readFileSync` fails with EISDIR), plus
+403 on `/api/load-shared` (a leading-slash filename passes its regex and is
+rejected by `resolveSafePath`); `/api/load-captions` cannot reach 403 because
+its filename regex forbids slashes, and uses the same default-header path.
+Against real volumes without those fixture directories, set
+`PARITY_FIXTURE_ERRORS=0` to omit the two fixture-only 500 checks (35 checks).
 
 ## Considered options
 
 - **Stay on Node.** Simpler and supported, but forgoes ~60% less idle RSS and
   ~70% faster cold start in a 1 GB container, with zero measured parity
   regression.
-- **Normalise API error `Content-Type` explicitly instead of accepting the
-  deviation.** Cheap and removes the runtime-default dependency, but churns
-  error responses that no client depends on; accepted-deviation path chosen
-  (decision 1B). Any future header-sensitive API contract should set explicit
-  headers.
+- **1A — Normalise API `Content-Type` in code.** Set explicit `Content-Type`
+  headers on every API response (plain `new NextResponse(...)` and JSON error
+  paths) so both runtimes emit the Node defaults. Removes the runtime-default
+  dependency, but churns error responses that no client depends on and adds
+  parity-only code to every route; rejected.
+- **1B — Accept the runtime-default deviation (chosen).** Keep API code
+  unchanged, record the exact compiled-vs-Node defaults here and in
+  `known-issues.md`, and enforce them in the parity harness. Any future
+  header-sensitive API contract should set explicit headers.
 - **Bun runtime (JIT) instead of AOT compile.** Not evaluated in the spike; no
   measured gain over the AOT binary.
 

@@ -1,3 +1,7 @@
 {
-  "ignoreFiles": ["scripts/icon/render.mjs", "scripts/parity-smoke.mjs"]
+  "ignoreFiles": [
+    "scripts/icon/render.mjs",
+    "scripts/parity-smoke.mjs",
+    "scripts/parity/**"
+  ]
 }
