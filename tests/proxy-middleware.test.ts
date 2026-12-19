@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { NextRequest } from "next/server";
+import { locales } from "../lib/locales";
 import proxyModule from "../proxy";
 
 // ---------------------------------------------------------------------------
@@ -71,33 +72,17 @@ test.afterEach(() => {
 // Locale routes — require SSO
 // ---------------------------------------------------------------------------
 
-test("proxy: locale route /en without SSO cookie redirects to login", async () => {
-  process.env.SSO_SALT = TEST_SECRET;
-  const res = await proxy(makeRequest("http://localhost:3000/en"));
-  assert.equal(res.status, 307);
-  assert.ok(
-    res.headers.get("location")?.includes("amruta.org"),
-    "should redirect to amruta.org login",
-  );
-});
-
-test("proxy: locale route /de without SSO cookie redirects to login", async () => {
-  process.env.SSO_SALT = TEST_SECRET;
-  const res = await proxy(makeRequest("http://localhost:3000/de"));
-  assert.equal(res.status, 307);
-});
-
-test("proxy: locale route /pl without SSO cookie redirects to login", async () => {
-  process.env.SSO_SALT = TEST_SECRET;
-  const res = await proxy(makeRequest("http://localhost:3000/pl"));
-  assert.equal(res.status, 307);
-});
-
-test("proxy: locale route /yue without SSO cookie redirects to login", async () => {
-  process.env.SSO_SALT = TEST_SECRET;
-  const res = await proxy(makeRequest("http://localhost:3000/yue"));
-  assert.equal(res.status, 307);
-});
+for (const locale of locales) {
+  test(`proxy: locale route /${locale} without SSO cookie redirects to login`, async () => {
+    process.env.SSO_SALT = TEST_SECRET;
+    const res = await proxy(makeRequest(`http://localhost:3000/${locale}`));
+    assert.equal(res.status, 307);
+    assert.ok(
+      res.headers.get("location")?.includes("amruta.org"),
+      "should redirect to amruta.org login",
+    );
+  });
+}
 
 test("proxy: root path / without SSO cookie redirects to login", async () => {
   process.env.SSO_SALT = TEST_SECRET;
@@ -130,6 +115,11 @@ test("proxy: /best-practices bypasses SSO and returns 200", async () => {
 test("proxy: /offline bypasses SSO and returns 200", async () => {
   const res = await proxy(makeRequest("http://localhost:3000/offline"));
   assert.equal(res.status, 200);
+});
+
+test("proxy: /api/health bypasses SSO", async () => {
+  const res = await proxy(makeRequest("http://localhost:3000/api/health"));
+  assert.notEqual(res.status, 307);
 });
 
 test("proxy: static file path bypasses SSO", async () => {

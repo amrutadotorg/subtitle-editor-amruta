@@ -14,7 +14,16 @@ export const locales = [
   "zh",
 ] as const;
 
+export const SITE_URL = "https://subtitle-editor.org";
+export const DEFAULT_LOCALE = "en";
+
 type Locale = (typeof locales)[number];
+
+export const getLocalePath = (locale: Locale): string =>
+  locale === DEFAULT_LOCALE ? "/" : `/${locale}`;
+
+export const getLocaleUrl = (locale: Locale): string =>
+  locale === DEFAULT_LOCALE ? SITE_URL : `${SITE_URL}/${locale}`;
 
 export const localeConfig: Record<
   Locale,

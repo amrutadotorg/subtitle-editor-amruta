@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/locales";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
     "subtitle timing",
   ],
   alternates: {
-    canonical: "https://subtitle-editor.org/best-practices",
+    canonical: `${SITE_URL}/best-practices`,
   },
   openGraph: {
     title: "Top 10 Subtitling Best Practices | Subtitle Editor",
     description:
       "Essential subtitling guidelines: reading speed, line length, timing, and formatting rules for professional-quality subtitles.",
-    url: "https://subtitle-editor.org/best-practices",
+    url: `${SITE_URL}/best-practices`,
     type: "website",
   },
   twitter: {

@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { isValidLocale, localeConfig, locales } from "@/lib/locales";
+import { SITE_URL, isValidLocale, localeConfig, locales } from "@/lib/locales";
 import type { Metadata, Viewport } from "next";
 
 export async function generateMetadata({
@@ -21,7 +21,7 @@ export async function generateMetadata({
   const otherLocales = locales.filter((l) => l !== locale);
 
   return {
-    metadataBase: new URL("https://subtitle-editor.org"),
+    metadataBase: new URL(SITE_URL),
     applicationName: messages.metadata.title,
     manifest: "/manifest.json",
     title: {

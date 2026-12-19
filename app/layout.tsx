@@ -4,6 +4,7 @@ import ServiceWorkerRegister from "@/components/service-worker-register";
 import { Toaster } from "@/components/ui/toaster";
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_URL } from "@/lib/locales";
 import enMessages from "@/messages/en.json";
 import "./globals.css";
 
@@ -20,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://subtitle-editor.org"),
+  metadataBase: new URL(SITE_URL),
   applicationName: "Subtitle Editor",
   title: {
     template: "%s | Subtitle Editor", // Page title will replace %s
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     // title: Will use title.default or template from above
     // description: Will use the main description from above
-    url: "https://subtitle-editor.org",
+    url: SITE_URL,
     siteName: "Subtitle Editor",
     images: [
       {
