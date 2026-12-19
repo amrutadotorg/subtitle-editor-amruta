@@ -197,6 +197,37 @@ test("trim end at playhead records a single undoable change", async () => {
   assert.equal(result.current.subtitles[0].endTime, "00:00:04,000");
 });
 
+test("set start at playhead records a single undoable change", async () => {
+  const { result } = renderHook(() => useSubtitleContext(), { wrapper });
+  const gappedSubtitles = [
+    baseSubtitles[0],
+    {
+      ...baseSubtitles[1],
+      startTime: "00:00:05,000",
+    },
+  ];
+
+  await act(async () => {
+    result.current.setInitialSubtitles([...gappedSubtitles], "Track Start");
+  });
+  await waitFor(() => {
+    assert.equal(result.current.subtitles.length, 2);
+  });
+
+  await act(async () => {
+    result.current.setSubtitleStartAtPlayheadAction(4.5);
+  });
+
+  assert.equal(result.current.subtitles[0].startTime, "00:00:00,000");
+  assert.equal(result.current.subtitles[1].startTime, "00:00:04,500");
+
+  await act(async () => {
+    result.current.undoSubtitles();
+  });
+
+  assert.equal(result.current.subtitles[1].startTime, "00:00:05,000");
+});
+
 test("undo stacks remain isolated per track when switching focus", async () => {
   const { result } = renderHook(() => useSubtitleContext(), { wrapper });
 

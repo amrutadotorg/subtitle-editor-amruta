@@ -133,6 +133,8 @@
     "addSubtitle": "para adicionar uma nova legenda abaixo ao editá-la.",
     "shiftAdd": "para adicionar uma legenda de 3 segundos.",
     "mergeSubtitle": "para mesclar a legenda atual com a anterior.",
+    "setStart": "para definir o início da legenda atual na posição de reprodução (dentro encurta-a; no espaço antes alonga a legenda seguinte).",
+    "setStartHint": "Definir início na posição de reprodução ([)",
     "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
     "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
     "switchTrack": "para alternar entre faixas de legendas, se você tiver várias.",

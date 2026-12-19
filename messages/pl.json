@@ -133,6 +133,8 @@
     "addSubtitle": "aby dodać nowy napis poniżej podczas edycji.",
     "shiftAdd": "aby dodać 3-sekundowy napis.",
     "mergeSubtitle": "aby połączyć bieżący napis z poprzednim.",
+    "setStart": "aby ustawić czas rozpoczęcia bieżącego napisu na pozycji odtwarzania (wewnątrz skraca napis; w luce przed nim wydłuża następny napis).",
+    "setStartHint": "Ustaw początek na pozycji odtwarzania ([)",
     "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
     "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
     "switchTrack": "aby przełączać ścieżki napisów (jeśli jest ich więcej).",

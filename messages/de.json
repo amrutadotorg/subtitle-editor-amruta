@@ -133,6 +133,8 @@
     "addSubtitle": "um beim Bearbeiten einen neuen Untertitel darunter hinzuzufügen.",
     "shiftAdd": "um einen 3-Sekunden-Untertitel hinzuzufügen.",
     "mergeSubtitle": "zum Zusammenführen des aktuellen Untertitels mit dem vorherigen.",
+    "setStart": "um die Startzeit des aktuellen Untertitels auf die Abspielposition zu setzen (innerhalb verkürzt er ihn; in der Lücke davor verlängert er den nächsten Untertitel).",
+    "setStartHint": "Start auf Abspielposition setzen ([)",
     "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
     "trimEndHint": "Ende auf Abspielposition kürzen (])",
     "switchTrack": "um zwischen Untertitelspuren zu wechseln, wenn mehrere vorhanden sind.",

@@ -101,6 +101,7 @@ function MainContent() {
     bulkShiftSubtitlesAction,
     addSubtitleAction,
     trimSubtitleEndAtPlayheadAction,
+    setSubtitleStartAtPlayheadAction,
   } = useSubtitleActionsContext();
   const { undoSubtitles, redoSubtitles, canUndoSubtitles, canRedoSubtitles } =
     useSubtitleHistory();
@@ -305,6 +306,7 @@ function MainContent() {
     redoSubtitles,
     addSubtitleAction,
     trimSubtitleEndAtPlayheadAction,
+    setSubtitleStartAtPlayheadAction,
   });
 
   const navigateToSubtitle = (uuid: string) => {

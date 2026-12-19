@@ -50,6 +50,12 @@ Shortening a cue's end time to the current playhead position. It applies only to
 the cue the playhead is inside and never lengthens that cue.
 _Avoid_: Set end, cut
 
+**Set start**:
+Moving a cue's start time to the current playhead position: shortening the cue
+when the playhead is inside it, or lengthening the next cue when the playhead
+sits in the gap before it.
+_Avoid_: Trim start, extend start
+
 **List focus**:
 Keyboard focus on a cue row in the list, distinct from the playhead. The two are
 kept in step when the user jumps to a cue.

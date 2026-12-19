@@ -112,6 +112,8 @@ export default function SubtitleTimeFields({
       ) : (
         <Button
           tabIndex={0}
+          title={t("shortcuts.setStartHint")}
+          aria-keyshortcuts="["
           onClick={() => {
             setEditingStartTimeId(subtitle.id);
             setEditStartTime(subtitle.startTime);

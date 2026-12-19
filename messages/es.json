@@ -133,6 +133,8 @@
     "addSubtitle": "para agregar un nuevo subtítulo abajo al editarlo.",
     "shiftAdd": "para agregar un subtítulo de 3 segundos.",
     "mergeSubtitle": "para fusionar el subtítulo actual con el anterior.",
+    "setStart": "para establecer el inicio del subtítulo actual en la posición de reproducción (dentro lo acorta; en el hueco anterior alarga el subtítulo siguiente).",
+    "setStartHint": "Establecer el inicio en la posición de reproducción ([)",
     "trimEnd": "para recortar el final del subtítulo actual hasta la posición de reproducción (la posición debe estar dentro del subtítulo).",
     "trimEndHint": "Recortar el final hasta la posición de reproducción (])",
     "switchTrack": "para cambiar de pista de subtítulos si tienes varias pistas.",

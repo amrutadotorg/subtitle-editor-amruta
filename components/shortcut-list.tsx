@@ -63,6 +63,9 @@ export default function ShortcutList() {
             {t("shortcuts.mergeSubtitle")}
           </li>
           <li>
+            <kbd>[</kbd> {t("shortcuts.setStart")}
+          </li>
+          <li>
             <kbd>]</kbd> {t("shortcuts.trimEnd")}
           </li>
           <li>

@@ -24,6 +24,7 @@ interface SubtitleShortcutsOptions {
     durationHint?: number,
   ) => string | undefined;
   trimSubtitleEndAtPlayheadAction?: (playheadSeconds: number) => void;
+  setSubtitleStartAtPlayheadAction?: (playheadSeconds: number) => void;
 }
 
 export function useSubtitleShortcuts({
@@ -40,6 +41,7 @@ export function useSubtitleShortcuts({
   redoSubtitles,
   addSubtitleAction,
   trimSubtitleEndAtPlayheadAction,
+  setSubtitleStartAtPlayheadAction,
 }: SubtitleShortcutsOptions) {
   useEffect(() => {
     const handlePlaybackKeys = (event: KeyboardEvent) => {
@@ -61,10 +63,11 @@ export function useSubtitleShortcuts({
         return;
       }
 
-      // Trim end to the playhead. Matching the produced character keeps the
-      // shortcut reachable through AltGr on layouts that need it for "]", and
-      // excludes "}" which Shift produces on US layouts.
-      if (event.key === "]") {
+      // Trim end / set start at the playhead. Matching the produced
+      // characters keeps the shortcuts reachable through AltGr on layouts
+      // that need them for "[" and "]", and excludes "{" / "}" which Shift
+      // produces on US layouts.
+      if (event.key === "[" || event.key === "]") {
         const activeElement = document.activeElement as HTMLElement | null;
         if (
           activeElement?.isContentEditable ||
@@ -73,12 +76,20 @@ export function useSubtitleShortcuts({
           return;
         }
 
-        if (!trimSubtitleEndAtPlayheadAction) {
+        if (event.key === "]") {
+          if (!trimSubtitleEndAtPlayheadAction) {
+            return;
+          }
+          event.preventDefault();
+          trimSubtitleEndAtPlayheadAction(playbackTime);
           return;
         }
 
+        if (!setSubtitleStartAtPlayheadAction) {
+          return;
+        }
         event.preventDefault();
-        trimSubtitleEndAtPlayheadAction(playbackTime);
+        setSubtitleStartAtPlayheadAction(playbackTime);
         return;
       }
 
@@ -140,6 +151,7 @@ export function useSubtitleShortcuts({
     setIsPlaying,
     subtitles,
     trimSubtitleEndAtPlayheadAction,
+    setSubtitleStartAtPlayheadAction,
   ]);
 
   useEffect(() => {

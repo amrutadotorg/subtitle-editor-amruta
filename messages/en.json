@@ -133,6 +133,8 @@
     "addSubtitle": "to add a new subtitle below when editing it.",
     "shiftAdd": "to add a 3-second subtitle.",
     "mergeSubtitle": "to merge the current subtitle with the previous one.",
+    "setStart": "to set the current subtitle's start time to the playhead (inside shortens it; in the gap before it lengthens the next subtitle).",
+    "setStartHint": "Set start to playhead ([)",
     "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
     "trimEndHint": "Trim end to playhead (])",
     "switchTrack": "to switch subtitle tracks if you have multiple tracks.",
