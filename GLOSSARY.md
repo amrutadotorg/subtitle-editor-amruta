@@ -60,3 +60,20 @@ _Avoid_: Trim start, extend start
 Keyboard focus on a cue row in the list, distinct from the playhead. The two are
 kept in step when the user jumps to a cue.
 _Avoid_: Selection (conflates focus with the edited cue)
+
+### Waveform
+
+**Waveform region**:
+The block on the waveform that represents one cue; its time span is the cue's
+start and end, and dragging or resizing it edits that cue.
+_Avoid_: Subtitle block, bar, lane
+
+**Preview overlay**:
+The translucent, non-interactive waveform overlay that shows a pending
+start/end offset for a cue during bulk offset preview; it is not a cue's region.
+_Avoid_: Preview region, ghost region
+
+**Track lane**:
+The horizontal band of the waveform in which one track's waveform regions are
+rendered.
+_Avoid_: Layer, stream, lane (when meaning track)
