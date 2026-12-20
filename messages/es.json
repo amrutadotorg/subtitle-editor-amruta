@@ -134,7 +134,7 @@
     "mergeSubtitle": "para fusionar el subtítulo actual con el anterior.",
     "setStart": "para establecer el inicio del subtítulo actual en la posición de reproducción (dentro lo acorta; en el hueco anterior alarga el subtítulo siguiente).",
     "setStartHint": "Establecer el inicio en la posición de reproducción ([)",
-    "trimEnd": "para recortar el final del subtítulo actual hasta la posición de reproducción (la posición debe estar dentro del subtítulo).",
+    "trimEnd": "para establecer el final del subtítulo actual en la posición de reproducción (dentro lo acorta; en el hueco posterior alarga el subtítulo anterior).",
     "trimEndHint": "Recortar el final hasta la posición de reproducción (])",
     "moveSubtitle": "para pasar al subtítulo anterior/siguiente durante la edición.",
     "cancelEditing": "para cancelar la edición del subtítulo actual.",

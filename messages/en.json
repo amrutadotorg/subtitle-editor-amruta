@@ -134,7 +134,7 @@
     "mergeSubtitle": "to merge the current subtitle with the previous one.",
     "setStart": "to set the current subtitle's start time to the playhead (inside shortens it; in the gap before it lengthens the next subtitle).",
     "setStartHint": "Set start to playhead ([)",
-    "trimEnd": "to trim the current subtitle's end time to the playhead (the playhead must be inside the subtitle).",
+    "trimEnd": "to set the current subtitle's end time to the playhead (inside shortens it; in the gap after it lengthens the previous subtitle).",
     "trimEndHint": "Trim end to playhead (])",
     "moveSubtitle": "to move to the previous/next subtitle while editing.",
     "cancelEditing": "to cancel editing the current subtitle.",

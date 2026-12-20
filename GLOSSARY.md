@@ -46,8 +46,9 @@ the playhead previews a cue without playing it.
 _Avoid_: Cursor, focus (when you mean time)
 
 **Trim end**:
-Shortening a cue's end time to the current playhead position. It applies only to
-the cue the playhead is inside and never lengthens that cue.
+Moving a cue's end time to the current playhead position: shortening the cue
+when the playhead is inside it, or lengthening the previous cue when the playhead
+sits in the gap after it.
 _Avoid_: Set end, cut
 
 **Set start**:

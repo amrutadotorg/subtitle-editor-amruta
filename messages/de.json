@@ -134,7 +134,7 @@
     "mergeSubtitle": "zum Zusammenführen des aktuellen Untertitels mit dem vorherigen.",
     "setStart": "um die Startzeit des aktuellen Untertitels auf die Abspielposition zu setzen (innerhalb verkürzt er ihn; in der Lücke davor verlängert er den nächsten Untertitel).",
     "setStartHint": "Start auf Abspielposition setzen ([)",
-    "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu kürzen (die Abspielposition muss im Untertitel liegen).",
+    "trimEnd": "um die Endzeit des aktuellen Untertitels auf die Abspielposition zu setzen (innerhalb verkürzt er ihn; in der Lücke danach verlängert er den vorherigen Untertitel).",
     "trimEndHint": "Ende auf Abspielposition kürzen (])",
     "moveSubtitle": "um beim Bearbeiten zum vorherigen/nächsten Untertitel zu wechseln.",
     "cancelEditing": "um die Bearbeitung des aktuellen Untertitels abzubrechen.",

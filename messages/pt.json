@@ -134,7 +134,7 @@
     "mergeSubtitle": "para mesclar a legenda atual com a anterior.",
     "setStart": "para definir o início da legenda atual na posição de reprodução (dentro encurta-a; no espaço antes alonga a legenda seguinte).",
     "setStartHint": "Definir início na posição de reprodução ([)",
-    "trimEnd": "para encurtar o fim da legenda atual até a posição de reprodução (a posição deve estar dentro da legenda).",
+    "trimEnd": "para definir o fim da legenda atual na posição de reprodução (dentro encurta-a; no espaço depois alonga a legenda anterior).",
     "trimEndHint": "Encurtar o fim até a posição de reprodução (])",
     "moveSubtitle": "para ir para a legenda anterior/seguinte durante a edição.",
     "cancelEditing": "para cancelar a edição da legenda atual.",

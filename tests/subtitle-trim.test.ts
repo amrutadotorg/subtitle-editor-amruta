@@ -50,20 +50,52 @@ test("rounds the playhead to milliseconds", () => {
   assert.equal(result[0].endTime, "00:00:01,235");
 });
 
-test("does nothing when the playhead sits in a gap", () => {
-  assert.equal(trimCueEndAtPlayhead(buildCues(), 4.5), null);
+test("extends the previous cue when the playhead sits in a gap", () => {
+  const cues = buildCues();
+  const result = trimCueEndAtPlayhead(cues, 4.5);
+
+  assert.ok(result);
+  assert.equal(result[0].endTime, "00:00:04,500");
+  assert.equal(result[0].startTime, "00:00:00,000");
+  assert.equal(result[1], cues[1]);
+  assert.equal(cues[0].endTime, "00:00:04,000");
+});
+
+test("extends the last cue when the playhead is after it", () => {
+  const cues = buildCues();
+  const result = trimCueEndAtPlayhead(cues, 20);
+
+  assert.ok(result);
+  assert.equal(result[0], cues[0]);
+  assert.equal(result[1].endTime, "00:00:20,000");
+  assert.equal(cues[1].endTime, "00:00:09,000");
+});
+
+test("allows extending the previous cue exactly to the next cue's start", () => {
+  const result = trimCueEndAtPlayhead(buildCues(), 4.9996);
+
+  assert.ok(result);
+  assert.equal(result[0].endTime, "00:00:05,000");
+  assert.equal(result[1].startTime, "00:00:05,000");
 });
 
 test("does nothing when the playhead is exactly on the cue end", () => {
   assert.equal(trimCueEndAtPlayhead(buildCues(), 4), null);
-});
-
-test("does nothing when the playhead is past the last cue", () => {
-  assert.equal(trimCueEndAtPlayhead(buildCues(), 20), null);
+  assert.equal(trimCueEndAtPlayhead(buildCues(), 9), null);
 });
 
 test("does nothing when the playhead sits on the cue start", () => {
   assert.equal(trimCueEndAtPlayhead(buildCues(), 5), null);
+});
+
+test("does nothing when the playhead is before the first cue", () => {
+  const cues = buildCues();
+  cues[0] = {
+    ...cues[0],
+    startTime: "00:00:01,000",
+  };
+
+  assert.equal(trimCueEndAtPlayhead(cues, 0.5), null);
 });
 
 test("does nothing when the trim would leave less than the minimum duration", () => {
@@ -83,8 +115,20 @@ test("allows a trim that lands exactly on the minimum duration", () => {
   assert.equal(result[0].endTime, "00:00:00,100");
 });
 
-test("does nothing when rounding would not shorten the cue", () => {
+test("does nothing when rounding would not move the end", () => {
   assert.equal(trimCueEndAtPlayhead(buildCues(), 3.9997), null);
+  assert.equal(trimCueEndAtPlayhead(buildCues(), 4.0004), null);
+});
+
+test("does nothing when extending would keep an invalid cue", () => {
+  const cues = buildCues();
+  cues[0] = {
+    ...cues[0],
+    startTime: "00:00:04,000",
+    endTime: "00:00:04,000",
+  };
+
+  assert.equal(trimCueEndAtPlayhead(cues, 4.5), null);
 });
 
 test("does nothing without cues or with an unusable playhead", () => {
@@ -94,4 +138,5 @@ test("does nothing without cues or with an unusable playhead", () => {
     trimCueEndAtPlayhead(buildCues(), Number.POSITIVE_INFINITY),
     null,
   );
+  assert.equal(trimCueEndAtPlayhead(buildCues(), -1), null);
 });

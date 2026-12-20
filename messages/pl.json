@@ -134,7 +134,7 @@
     "mergeSubtitle": "aby połączyć bieżący napis z poprzednim.",
     "setStart": "aby ustawić czas rozpoczęcia bieżącego napisu na pozycji odtwarzania (wewnątrz skraca napis; w luce przed nim wydłuża następny napis).",
     "setStartHint": "Ustaw początek na pozycji odtwarzania ([)",
-    "trimEnd": "aby przyciąć koniec bieżącego napisu do pozycji odtwarzania (playhead musi znajdować się w napisie).",
+    "trimEnd": "aby ustawić czas zakończenia bieżącego napisu na pozycji odtwarzania (wewnątrz skraca napis; w luce po nim wydłuża poprzedni napis).",
     "trimEndHint": "Przytnij koniec do pozycji odtwarzania (])",
     "moveSubtitle": "aby przejść do poprzedniego/następnego napisu podczas edycji.",
     "cancelEditing": "aby anulować edycję bieżącego napisu.",
