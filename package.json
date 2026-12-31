@@ -73,6 +73,7 @@
     "undici": "^7.30.1",
     "brace-expansion": "^5.0.12",
     "minimatch": "^11.0.3",
+    "glob": "^15.0.20",
     "ejs": "^6.0.1",
     "postcss": "^8.5.35",
     "flatted": "3.4.2",
