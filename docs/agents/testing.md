@@ -19,6 +19,8 @@ bun test tests/locales.test.ts                # one file
 
 Use Testing Library with jsdom via the helpers in `tests/helpers/`. Component tests in this suite assert rendering and interaction (`tests/subtitle-item-focus.test.ts`, `tests/narrow-screen-notice.test.ts`), not snapshots.
 
+Import `tests/helpers/render` **before any component module**. It installs JSDOM globals as a side effect; Radix UI utils loads at module import time and `@radix-ui/utils` ≥ 0.0.8 throws `Cannot access document outside of the DOM` if a component is imported first. The helper also mirrors `requestAnimationFrame`/`cancelAnimationFrame` onto the jsdom `window` (Radix `use-size` calls `window.cancelAnimationFrame` during cleanup). If a raw-jsdom test file adds its own globals, apply the same ordering and window mirrors there.
+
 ## Guardrail tests — do not weaken
 
 | Test                          | What it protects                                                          |
