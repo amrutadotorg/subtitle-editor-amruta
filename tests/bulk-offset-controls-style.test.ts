@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
-import { BulkOffsetControls } from "../components/bulk-offset/controls";
+// Must precede component imports so jsdom globals exist when Radix loads.
 import { cleanup, fireEvent, renderWithIntl } from "./helpers/render";
+import { BulkOffsetControls } from "../components/bulk-offset/controls";
 
 test.afterEach(() => cleanup());
 

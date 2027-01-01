@@ -1,11 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
+// Must precede component imports so jsdom globals exist when Radix loads.
+import { cleanup, fireEvent, renderWithIntl } from "./helpers/render";
 import { TooltipProvider } from "../components/ui/tooltip";
 import SubtitleItemDeleteButton from "../components/subtitle/subtitle-item-delete-button";
 import SubtitleItemMergeActions from "../components/subtitle/subtitle-item-merge-actions";
 import type { Subtitle } from "../types/subtitle";
-import { cleanup, fireEvent, renderWithIntl } from "./helpers/render";
 
 const subtitle: Subtitle = {
   uuid: "s1",

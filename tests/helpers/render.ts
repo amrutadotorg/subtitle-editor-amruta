@@ -61,6 +61,8 @@ globalThis.requestAnimationFrame =
   ((cb: FrameRequestCallback) => setTimeout(cb, 0));
 globalThis.cancelAnimationFrame =
   window.cancelAnimationFrame ?? ((id: number) => clearTimeout(id));
+window.requestAnimationFrame = globalThis.requestAnimationFrame;
+window.cancelAnimationFrame = globalThis.cancelAnimationFrame;
 globalThis.getComputedStyle = window.getComputedStyle.bind(window);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 

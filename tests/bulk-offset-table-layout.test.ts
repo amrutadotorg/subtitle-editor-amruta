@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
+// Must precede component imports so jsdom globals exist when Radix loads.
+import { cleanup, fireEvent, renderWithIntl, within } from "./helpers/render";
 import { BulkOffsetTable } from "../components/bulk-offset/table";
 import type { Subtitle } from "../types/subtitle";
-import { cleanup, fireEvent, renderWithIntl, within } from "./helpers/render";
 
 const subtitles: Subtitle[] = [
   {
